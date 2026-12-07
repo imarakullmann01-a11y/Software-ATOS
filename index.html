@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atos Compass – Prototype</title>
+<style>
+/* Atos brand: Atos Blue #0073e6, Deep Blue #00005c, Light Blue #3dc7ff, Light Atos #cde4ff, white */
+:root{--blue:#0073e6;--deep:#00005c;--lb:#3dc7ff;--bgl:#cde4ff;--tx:#00005c;--mu:#4a4f7a;--bd:#c3d3ea;--bg:#f3f7fd;--ok:#2d7a1a;--red:#c0143c;--pink:#ef5e82;--org:#f56a00}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45}
+header{background:var(--deep);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:4px solid var(--blue)}
+.brand{display:flex;align-items:center;gap:16px;padding-right:20px;border-right:1px solid rgba(255,255,255,.4)}
+.brand img{height:34px;width:auto;display:block}
+.brand .wm{font-weight:800;font-size:26px;letter-spacing:.5px;color:#fff}
+header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.3px}
+header .tag{display:block;font-size:12px;font-weight:500;color:var(--lb)}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);padding:8px 16px;border-radius:999px;cursor:pointer;font:600 13px Montserrat,"Segoe UI",Arial,sans-serif}
+nav button:hover{background:rgba(255,255,255,.12)}
+nav button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:28px 16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,92,.06)}
+h2{margin:0 0 6px;font-size:22px;font-weight:800;color:var(--deep)}
+h3{margin:18px 0 8px;font-size:12px;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+p.sub{margin:0 0 16px;color:var(--mu);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text],textarea{flex:1;min-width:220px;padding:13px 16px;border:2px solid var(--bd);border-radius:10px;font:500 16px Montserrat,"Segoe UI",Arial,sans-serif;color:var(--deep)}
+input[type=text]:focus{border-color:var(--blue)}
+input:focus,textarea:focus,button:focus-visible,select:focus,.chip:focus-visible{outline:3px solid var(--lb);outline-offset:2px}
+button.pri{background:var(--blue);color:#fff;border:0;padding:13px 26px;border-radius:999px;font:700 15px Montserrat,"Segoe UI",Arial,sans-serif;cursor:pointer}
+button.pri:hover{background:#005ec0}
+button.sec{background:#fff;color:var(--blue);border:2px solid var(--blue);padding:10px 20px;border-radius:999px;cursor:pointer;font:700 14px Montserrat,"Segoe UI",Arial,sans-serif}
+button.sec:hover{background:var(--bgl);color:var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bgl);color:var(--deep);border:1px solid #a9cdf5;padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
+.chip:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.steps{display:flex;gap:6px;margin:18px 0 0;flex-wrap:wrap}
+.steps div{flex:1;min-width:120px;background:var(--bgl);padding:10px 12px;border-radius:10px;font-size:12px;color:var(--deep)}
+.steps div b{display:block;color:var(--blue);font-size:12px;margin-bottom:2px;letter-spacing:.3px}
+.steps div.act{background:var(--blue);color:#fff}.steps div.act b{color:#fff}
+.banner{padding:12px 16px;border-radius:10px;margin-bottom:12px;font-size:14px;font-weight:500}
+.banner.warn{background:#fff1e6;border-left:5px solid var(--org);color:var(--deep)}
+.banner.info{background:var(--bgl);border-left:5px solid var(--blue);color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.kv{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kv b{display:block;font-size:12px;color:var(--blue);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
+ul,ol{margin:6px 0 0;padding-left:20px}li{margin:5px 0;font-size:14px}
+.badge{display:inline-block;background:var(--blue);color:#fff;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px}
+.badge.deep{background:var(--deep)}
+.conf{height:8px;background:var(--bgl);border-radius:4px;overflow:hidden;margin-top:6px;max-width:260px}.conf i{display:block;height:100%;background:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--blue);color:#fff;text-align:left;padding:9px 10px;font-weight:700}
+td{padding:9px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+tr:nth-child(even) td{background:var(--bg)}
+.pass{color:var(--ok);font-weight:800}.fail{color:var(--red);font-weight:800}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,92,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.win{background:#fff;border-radius:14px;max-width:640px;width:100%;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,40,.4)}
+.bar{background:var(--deep);color:#fff;padding:10px 16px;font-size:12px;display:flex;justify-content:space-between;font-weight:600}
+.win .body{padding:22px}.win label{display:block;font-size:12px;color:var(--blue);margin-top:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.win .fld{padding:10px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;font-size:14px}
+.timer{font-size:36px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+.small{font-size:13px;color:var(--mu)}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:8px 16px 28px}
+footer b{color:var(--blue)}
+</style></head><body>
+<header>
+ <div class="brand"><img id="logo" src="assets/atos-logo-white.png" alt="Atos" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wm',textContent:'Atos'}))"></div>
+ <div><h1>Compass</h1><span class="tag">Accelerating intelligence · Find the right process in seconds</span></div>
+<nav><button id="nHome" class="on" type="button">Home</button><button id="nCat" type="button">Categories</button><button id="nEv" type="button">Evidence</button></nav></header>
+<main>
+<section id="vHome">
+ <div class="card">
+  <h2>What do you need to get done?</h2>
+  <p class="sub">Describe your request in everyday language, e.g. “I need a new laptop”.</p>
+  <form id="form" class="row" autocomplete="off"><input type="text" id="q" aria-label="Your request" placeholder="Describe your request…"><button class="pri" type="submit">Find process</button></form>
+  <div style="margin-top:12px" class="chips" id="examples"></div>
+  <div class="steps" id="flow"></div>
+ </div>
+ <div id="result"></div>
+</section>
+<section id="vCat" class="hide"><div class="card"><h2>Ten process categories</h2><p class="sub">Select a category to see its verified record directly.</p><div class="grid" id="catGrid"></div></div></section>
+<section id="vEv" class="hide">
+ <div class="card"><h2>1 · Functional check</h2><p class="sub">10 labelled requests with expected process IDs. Pass if at least 9/10 IDs are correct and all required fields appear (process name, prerequisites, steps, destination).</p>
+  <button class="pri" id="runTests" type="button">Run all 10 requests</button><div id="testOut" style="margin-top:14px"></div></div>
+ <div class="card"><h2>2 · Quality check: interaction capability</h2><p class="sub">Five first-time users, same task, same home screen. Pass if at least 4/5 find the correct next step within 60 seconds without help.</p>
+  <div class="banner info"><b>Written task for participants:</b> “You need a laptop for a new project. Use Atos Compass to find the correct next action.”</div>
+  <div class="row" style="align-items:center"><div class="timer" id="timer">0.0 s</div>
+   <button class="pri" id="tStart" type="button">Start timing (task appears)</button>
+   <label class="small"><input type="checkbox" id="helped"> Moderator help was required</label></div>
+  <p class="small" id="tHint">Start the timer, switch to Home, let the participant solve the task. Timing stops when they confirm the correct action (“Confirm &amp; open tool”).</p>
+  <div class="row"><button class="sec" id="tManual" type="button">Stop manually (wrong / gave up)</button><button class="sec" id="tReset" type="button">Reset prototype</button></div>
+  <div id="usOut" style="margin-top:14px"></div></div>
+</section>
+</main>
+<footer><b>Atos Compass</b> · Prototype with synthetic data · No real systems connected</footer>
+<div id="modal" class="modal hide" role="dialog" aria-modal="true"></div>
+<script>
+const PROCESSES = [
+ {id:"P01",category:"IT Hardware",name:"Request a laptop or hardware",
+  prerequisites:["Approval from your line manager","Cost centre number","Valid employee ID"],
+  steps:["Open the Hardware Shop in the mock service portal","Select device type and enter your cost centre","Attach manager approval and submit the order","Collect the device at the IT pickup point after the confirmation email"],
+  tool:"Atos Hardware Shop (mock)",contact:"IT Service Desk – hardware team",
+  kw:["laptop","notebook","hardware","new device","monitor","docking","headset","keyboard","mouse","computer kaputt","neuer laptop","bildschirm"]},
+ {id:"P02",category:"Password & Access",name:"Reset password or MFA",
+  prerequisites:["Your employee ID","Access to your registered phone or recovery email"],
+  steps:["Open the self-service password page","Verify your identity with the one-time code","Choose a new password following the password policy","Re-register the authenticator app if MFA was lost"],
+  tool:"Self-Service Password Portal (mock)",contact:"IT Service Desk",
+  kw:["password","passwort","reset","locked out","locked","forgot","mfa","authenticator","two factor","2fa","cannot log in","can't log in","login","gesperrt","kennwort"]},
+ {id:"P03",category:"Software Access",name:"Request software or application access",
+  prerequisites:["Business justification","Line manager approval","Completed security awareness training"],
+  steps:["Open the Access Request catalogue","Search for the application, e.g. Salesforce or Power BI","Enter the business justification and select your manager as approver","Wait for approval; access is provisioned automatically"],
+  tool:"Access Request Catalogue (mock)",contact:"Application owner via catalogue",
+  kw:["software","application","app access","salesforce","power bi","licence","license","install","access to","permission","berechtigung","zugriff","tool access"]},
+ {id:"P04",category:"Leave",name:"Request vacation or leave",
+  prerequisites:["Remaining leave balance","Agreement with your team on coverage"],
+  steps:["Open the HR self-service leave module","Select leave type and dates","Check the team calendar for overlaps","Submit the request to your line manager for approval"],
+  tool:"HR Self-Service – Leave (mock)",contact:"Line manager / HR Service",
+  kw:["vacation","holiday","leave","day off","time off","urlaub","days off","sick","annual leave","freinehmen","free nehmen","sabbatical"]},
+ {id:"P05",category:"Expenses",name:"Submit an expense claim",
+  prerequisites:["Itemised receipts (scan or photo)","Project or cost centre number","Trip or event date"],
+  steps:["Open the Expense Tool","Create a new report and add each receipt","Assign the cost centre and a short description","Submit for manager approval; reimbursement follows with the next payroll"],
+  tool:"Expense Tool (mock)",contact:"Finance Service Centre",
+  kw:["expense","expenses","receipt","reimburse","reimbursement","refund","claim","spent","paid for","spesen","erstattung","taxi","meal","pay back"]},
+ {id:"P06",category:"Business Travel",name:"Book a business trip",
+  prerequisites:["Approved travel request","Project code","Valid passport or ID for the destination"],
+  steps:["Open the Travel Booking tool","Enter destination, dates and project code","Choose train/flight and hotel from the corporate offers","Submit for approval; tickets arrive by email"],
+  tool:"Corporate Travel Portal (mock)",contact:"Travel Desk",
+  kw:["business trip","travel","flight","train ticket","hotel","book a trip","dienstreise","customer visit","conference","trade fair","messe","fly to","reise"]},
+ {id:"P07",category:"Working Time",name:"Record working hours",
+  prerequisites:["Project or activity code","Assigned working-time model"],
+  steps:["Open the Time Tracking tool","Select the week and add hours per project code","Check for missing days or overtime flags","Submit the timesheet before the weekly deadline"],
+  tool:"Time Tracking (mock)",contact:"Line manager / HR Service",
+  kw:["timesheet","working hours","hours","time tracking","overtime","book my time","arbeitszeit","zeiterfassung","clock","track my time","stunden","worked"]},
+ {id:"P08",category:"Remote Access",name:"Set up VPN or remote access",
+  prerequisites:["Company laptop with current security patches","Active MFA registration"],
+  steps:["Open the Remote Access request form","Confirm your device and location","Install the VPN client from the software centre","Sign in with your account and MFA code to test the connection"],
+  tool:"Remote Access Portal (mock)",contact:"IT Service Desk – network team",
+  kw:["vpn","remote access","work from home","home office","connect from home","remote work","outside the office","homeoffice","from home"]},
+ {id:"P09",category:"IT Support",name:"Report an IT incident",
+  prerequisites:["Short description of the problem","Error message or screenshot if available","Affected device name"],
+  steps:["Open the IT Support portal and choose 'Report an incident'","Describe the problem and attach screenshots","Select urgency and affected service","Note the ticket number and follow the status updates"],
+  tool:"IT Support Portal (mock)",contact:"IT Service Desk",
+  kw:["not working","broken","error","crash","outlook","teams not","slow","freezes","incident","ticket","problem with","störung","funktioniert nicht","defect","bug"]},
+ {id:"P10",category:"Learning",name:"Book a training or course",
+  prerequisites:["Agreed development goal","Manager approval for external courses"],
+  steps:["Open the Learning Platform","Search the catalogue by topic or certificate","Select a session and confirm the time commitment","Submit; manager approval is requested automatically"],
+  tool:"Learning Platform (mock)",contact:"Learning & Development",
+  kw:["training","course","certification","certificate","learning","workshop","webinar","upskill","schulung","weiterbildung","learn","exam"]}
+];
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();}
+function matchRequest(text){
+  const t=" "+norm(text)+" ";
+  if(norm(text).length<3) return {status:"empty",ranking:[]};
+  const ranking=PROCESSES.map(p=>{
+    let score=0,hits=[];
+    p.kw.forEach(k=>{const n=norm(k);
+      if(t.includes(" "+n+" ")||(n.length>=5&&t.includes(n))){score+=n.includes(" ")?3:2;hits.push(k);}
+    });
+    return {p,score,hits};
+  }).sort((a,b)=>b.score-a.score);
+  const top=ranking[0],second=ranking[1];
+  if(top.score<2) return {status:"nomatch",ranking};
+  if(top.score-second.score<1) return {status:"ambiguous",ranking};
+  const confidence=Math.min(0.99,0.5+0.1*top.score-0.05*second.score);
+  return {status:"match",best:top.p,hits:top.hits,confidence,ranking};
+}
+const TESTS=[
+ ["T01","I need a new laptop for my project","P01"],
+ ["T02","I forgot my password and I'm locked out","P02"],
+ ["T03","How do I get access to Salesforce?","P03"],
+ ["T04","I want to take two weeks of vacation in July","P04"],
+ ["T05","I have receipts from a taxi and need to get my money back","P05"],
+ ["T06","I have to visit a customer in Munich and need a train and hotel","P06"],
+ ["T07","Where do I book my working hours for this week?","P07"],
+ ["T08","I want to connect to the company network from home with VPN","P08"],
+ ["T09","Outlook keeps crashing and shows an error","P09"],
+ ["T10","I would like to attend a certification training","P10"]
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const FLOW=["Describe","Interpret","Match","Review","Continue"];
+function setFlow(n){$("flow").innerHTML=FLOW.map((f,i)=>`<div class="${i+1===n?"act":""}"><b>${i+1} ${f.toUpperCase()}</b>${["Enter a request in everyday language.","Detect intent and category.","Compare with verified records.","Show process, prerequisites and steps.","Confirm and open the mock tool."][i]}</div>`).join("");}
+function show(v){["Home","Cat","Ev"].forEach(k=>{$("v"+k).classList.toggle("hide",k!==v);$("n"+k).classList.toggle("on",k===v)});}
+$("nHome").onclick=()=>show("Home");$("nCat").onclick=()=>show("Cat");$("nEv").onclick=()=>show("Ev");
+$("examples").innerHTML='<span class="small" style="align-self:center">Try:</span>'+["I need a new laptop","I forgot my password","I want to book vacation","Outlook is not working"].map(x=>`<span class="chip" tabindex="0" role="button">${x}</span>`).join("");
+$("examples").querySelectorAll(".chip").forEach(c=>{const go=()=>{$("q").value=c.textContent;submit();};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}}});
+function catChips(){return `<div class="chips">${PROCESSES.map(p=>`<span class="chip" tabindex="0" role="button" data-id="${p.id}">${esc(p.category)}</span>`).join("")}</div>`;}
+function bindCat(root){root.querySelectorAll("[data-id]").forEach(c=>{const go=()=>{show("Home");renderRecord(PROCESSES.find(p=>p.id===c.dataset.id),null,true);};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}}});}
+$("catGrid").innerHTML=PROCESSES.map(p=>`<div class="kv"><span class="badge">${p.id}</span><b style="display:inline">${esc(p.category)}</b><div style="margin:8px 0">${esc(p.name)}</div><button class="sec" type="button" data-id="${p.id}">Open record</button></div>`).join("");
+bindCat($("catGrid"));
+let current=null;
+function submit(){
+  const text=$("q").value;const r=matchRequest(text);setFlow(2);
+  const out=$("result");
+  if(r.status==="match"){setFlow(3);renderRecord(r.best,r);return;}
+  current=null;
+  const msg={empty:"Please enter a request first.",nomatch:"No verified match found for this request. Please rephrase it or select a category below. Atos Compass never invents instructions.",ambiguous:"Your request fits more than one process ("+(r.ranking?r.ranking.slice(0,2).map(x=>esc(x.p.category)).join(" / "):"")+"). Please rephrase it more specifically or select a category below."}[r.status];
+  out.innerHTML=`<div class="card"><div class="banner warn">${msg}</div><h3>Select a category</h3>${catChips()}</div>`;bindCat(out);
+}
+function renderRecord(p,r,direct){
+  current=p;setFlow(4);
+  $("result").innerHTML=`<div class="card" id="rec">
+   <div><span class="badge">${p.id}</span><span class="badge deep">${esc(p.category)}</span></div>
+   <h2 style="margin-top:10px">${esc(p.name)}</h2>
+   ${r?`<div class="small">Interpreted intent: <b>${esc(p.category)}</b> · matched on “${r.hits.map(esc).join("”, “")}” · confidence ${Math.round(r.confidence*100)}%<div class="conf"><i style="width:${Math.round(r.confidence*100)}%"></i></div></div>`:`<div class="small">Opened from category list.</div>`}
+   <div class="banner info" style="margin-top:14px">Verified record – this content comes from the synthetic database, not from generated text.</div>
+   <div class="grid">
+    <div class="kv"><b>Prerequisites</b><ul>${p.prerequisites.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="kv"><b>Next steps</b><ol>${p.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+    <div class="kv"><b>Destination</b>${esc(p.tool)}<br><span class="small">Contact: ${esc(p.contact)}</span></div>
+   </div>
+   <div class="row" style="margin-top:16px"><button class="pri" id="confirm" type="button">Confirm &amp; open tool</button><button class="sec" id="notMine" type="button">Not what I meant</button></div></div>`;
+  $("confirm").onclick=()=>confirmAction(p);
+  $("notMine").onclick=()=>{$("result").innerHTML=`<div class="card"><div class="banner warn">Okay – rephrase your request or select a category.</div>${catChips()}</div>`;bindCat($("result"));setFlow(1);$("q").focus();};
+  $("rec").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function confirmAction(p){
+  setFlow(5);stopTimer(p.id==="P01"?"Selected "+p.id+" (correct)":"Selected "+p.id+" (wrong)",p.id==="P01");
+  const m=$("modal");m.classList.remove("hide");
+  m.innerHTML=`<div class="win"><div class="bar"><span>mock://compass/${p.id.toLowerCase()}</span><span>MOCK – no real system</span></div><div class="body"><h2>${esc(p.tool)}</h2>
+  <div class="banner info">This is a simulated destination. Your request was passed on as a prefilled draft.</div>
+  <label>Process</label><div class="fld">${esc(p.id)} – ${esc(p.name)}</div>
+  <label>Request text</label><div class="fld">${esc($("q").value||"(category selection)")}</div>
+  <label>Checklist before submitting</label><div class="fld">${p.prerequisites.map(esc).join(" · ")}</div>
+  <div class="row" style="margin-top:16px"><button class="pri" id="mClose" type="button">Close mock tool</button></div></div></div>`;
+  $("mClose").onclick=()=>m.classList.add("hide");$("mClose").focus();
+}
+$("form").addEventListener("submit",e=>{e.preventDefault();submit();});
+/* Evidence: functional */
+const REQ=["name","prerequisites","steps","tool"];
+$("runTests").onclick=()=>{
+  let ok=0,rows="";
+  TESTS.forEach(([id,q,exp])=>{const r=matchRequest(q);const got=r.best?r.best.id:"–";
+    const fields=r.best&&REQ.every(f=>r.best[f]&&r.best[f].length);const pass=got===exp;if(pass)ok++;
+    rows+=`<tr><td>${id}</td><td>${esc(q)}</td><td>${exp}</td><td>${got}</td><td>${r.best?esc(r.best.name):"–"}</td><td>${fields?"yes":"no"}</td><td class="${pass&&fields?"pass":"fail"}">${pass&&fields?"PASS":"FAIL"}</td></tr>`;});
+  const allF=TESTS.every(t=>{const r=matchRequest(t[1]);return r.best&&REQ.every(f=>r.best[f]&&r.best[f].length)});
+  const verdict=ok>=9&&allF;
+  $("testOut").innerHTML=`<table><tr><th>ID</th><th>Request</th><th>Expected</th><th>Selected</th><th>Process name</th><th>Fields</th><th>Result</th></tr>${rows}</table><p><b>${ok}/10 correct IDs</b> – Decision: <span class="${verdict?"pass":"fail"}">${verdict?"PASS":"FAIL"}</span></p>`;
+};
+/* Evidence: usability */
+let t0=null,tick=null;const runs=[];
+function fmt(ms){return (ms/1000).toFixed(1)+" s";}
+$("tStart").onclick=()=>{t0=performance.now();clearInterval(tick);tick=setInterval(()=>{$("timer").textContent=fmt(performance.now()-t0)},100);$("helped").checked=false;$("tHint").textContent="Timer running – open Home and let the participant work.";};
+function stopTimer(action,correct){if(t0===null)return;clearInterval(tick);const ms=performance.now()-t0;t0=null;$("timer").textContent=fmt(ms);
+  const helped=$("helped").checked;runs.push({ms,action,correct,helped});renderRuns();$("tHint").textContent="Run recorded.";}
+$("tManual").onclick=()=>stopTimer("Wrong / no action",false);
+$("tReset").onclick=()=>{runs.length=0;t0=null;clearInterval(tick);$("timer").textContent="0.0 s";$("q").value="";$("result").innerHTML="";setFlow(1);renderRuns();$("tHint").textContent="Prototype reset.";show("Home");};
+function renderRuns(){
+  if(!runs.length){$("usOut").innerHTML="";return;}
+  const succ=runs.filter(r=>r.correct&&!r.helped&&r.ms<=60000).length;
+  $("usOut").innerHTML=`<table><tr><th>#</th><th>Time</th><th>Selected action</th><th>Help</th><th>Success</th></tr>${runs.map((r,i)=>{const s=r.correct&&!r.helped&&r.ms<=60000;return `<tr><td>${i+1}</td><td>${fmt(r.ms)}</td><td>${esc(r.action)}</td><td>${r.helped?"yes":"no"}</td><td class="${s?"pass":"fail"}">${s?"yes":"no"}</td></tr>`}).join("")}</table>
+  <p><b>${succ}/${runs.length}</b> successful (≤60 s, correct, no help)${runs.length>=5?` – Decision: <span class="${succ>=4?"pass":"fail"}">${succ>=4?"PASS":"FAIL"}</span>`:` – needs 5 participants (${5-runs.length} to go)`}</p>`;}
+setFlow(1);
+</script></body></html>
