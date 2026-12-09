@@ -26,7 +26,8 @@ would be shown as limitations.
 
 **Still open / signal for the next iteration:**
 - Only three context keywords down-weighted → re-check new generic phrases; the full object/context model (67baeda, ADR-01 option 2) is a candidate
-- Logo path broken (text fallback); 37b137b also removed the out-of-scope text and "further concerns" hint
+- Plural forms are not recognised since the whole-word fix 37b137b: "I need new laptops", "I need access to applications" and "book trainings" return no match (v1 matched them). Found in review #20, accepted for the demo (no further change to `prototype/`), fix candidate for the next iteration: also match keyword + "s"/"es".
+- The "further concerns" hint existed only in the rejected alternative 67baeda, never in v1; logo path fixed in #26
 - Synonyms (computer, PC, Rechner, MacBook) are not recognised (see AC-02 pilot)
 - Only Chromium tested
 - Process change: fixes go through a PR with review (v2 bypassed this)

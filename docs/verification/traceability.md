@@ -73,6 +73,17 @@ persona walkthrough in issue #12 are simulations with fictional personas and est
 are **not evidence** for TC-16 or AC-02. AC-02 stays **OPEN** until the real session has taken place
 and its results are recorded here.
 
+## Known limitation (accepted)
+
+| Probe | v1 `697324a` | current `main` | Status |
+| --- | --- | --- | --- |
+| "I need new laptops" | P01 | no match | known limitation |
+| "I need access to applications" | P03 | no match | known limitation |
+| "book trainings" | P10 | no match | known limitation |
+
+Found in review #20 (whole-word matching from 37b137b). Accepted for the demo without a further
+change to `prototype/`; not part of the automated suite. Probed in the browser on 09.12.2026.
+
 ## Open
 
 - TC-16 / AC-02: real session with five first-time users (#12)

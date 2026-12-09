@@ -23,7 +23,7 @@ Robot Framework suite or by manual review.
 - **AI generated:**
   - `37b137b` fix: one shared keyword list with reduced weight for "access to", "home office", "hours";
     whole-word matching; "won't turn on" added to P09. Malik notes the diff was broader than described:
-    it also removed the out-of-scope text, the "further concerns" hint, the earlier regression view and changed the logo path.
+    it also removed the out-of-scope text, the "further concerns" hint and the regression view that Annika's alternative 67baeda had added (none of them were in v1), and changed the logo path.
   - `a291c7b`: ten regression inputs with expected/actual/PASS-FAIL view; original ten requests and 9/10 rule unchanged.
   - `1ba552c` refactor: clearer names, single normalisation, unused state removed.
 - **Revised / rejected:** the AI proposed switching to event delegation and adding extra input-type checks
