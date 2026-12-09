@@ -1,7 +1,7 @@
 # Atos Compass – Projektplan, Lücken-Analyse und To-do bis zur Demo
 
 **Stand:** 09.12.2026, 12:15 (Tracker aktualisiert) · Plan erstellt 07.12.2026 (Midpoint) · **Abgabe:** 15.12.2026, 18:00 Uhr (Course Shared Folder) · **Demo:** 16.12.2026
-**Team:** Imara (Projektleitung) · Malik · Mehmet · Annika
+**Team:** Imara (Versionen, Doku, Release) · Malik · Mehmet · Annika
 
 > Quelle der Anforderungen: Folien „From vibe coding to a tested prototype“ (Semester Project, S. 1–9) und Vorlesungen 1–5.
 > Abgabe laut Folien (L3 S. 22, L5 S. 15): **15.12., 18:00** (im README korrigiert).
@@ -155,7 +155,7 @@ Wenn (b) scheitert, wird `v1-before-fix` gezeigt (Rollback), mit bekannten Defek
 
 Legende: ⏰ = Deadline · 🔗 = hängt ab von · ✔ = Definition of Done
 
-### 👩‍💼 Imara: Projektleitung, Versionen, Evidenz & Abgabe
+### 👩‍💼 Imara: Versionen, Evidenz, Doku & Abgabe
 
 **Heute/morgen (07.–08.12.)**
 - [ ] **I-1 Tag `v1-before-fix` setzen** auf **`697324a`** (gleiche `index.html` wie `Beforebug`). ⏰ 10.12.
