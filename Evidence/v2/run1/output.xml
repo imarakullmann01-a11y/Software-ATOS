@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.5.1 (Python 3.13.18 on linux)" generated="2026-12-09T10:45:40.668397" rpa="false" schemaversion="5">
+<robot generator="Robot 7.5.1 (Python 3.13.18 on linux)" generated="2026-12-09T10:59:23.985883" rpa="false" schemaversion="5">
 <suite id="s1" name="Tests" source="/home/user/Software-ATOS/tests">
 <suite id="s1-s1" name="Compass" source="/home/user/Software-ATOS/tests/compass.robot">
 <kw name="Open Compass Browser" type="SETUP">
@@ -7,985 +7,985 @@
 <arg>${URL}</arg>
 <arg>${BROWSER}</arg>
 <arg>options=${OPTIONS}</arg>
-<status status="PASS" start="2026-12-09T10:45:40.749736" elapsed="0.992750"/>
+<status status="PASS" start="2026-12-09T10:59:24.047225" elapsed="0.463216"/>
 </kw>
-<status status="PASS" start="2026-12-09T10:45:40.749307" elapsed="0.993400"/>
+<status status="PASS" start="2026-12-09T10:59:24.046813" elapsed="0.463874"/>
 </kw>
 <test id="s1-s1-t1" name="TC-01 Normal match shows verified record" line="20">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:41.743262" elapsed="0.035655"/>
+<status status="PASS" start="2026-12-09T10:59:24.511344" elapsed="0.017275"/>
 </kw>
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:41.779811" elapsed="0.080644"/>
+<status status="PASS" start="2026-12-09T10:59:24.529420" elapsed="0.053368"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:41.860689" elapsed="0.018416"/>
+<status status="PASS" start="2026-12-09T10:59:24.583005" elapsed="0.010886"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:41.879396" elapsed="0.043294"/>
+<status status="PASS" start="2026-12-09T10:59:24.594101" elapsed="0.040892"/>
 </kw>
 <arg>I need a new laptop</arg>
-<status status="PASS" start="2026-12-09T10:45:41.779372" elapsed="0.143442"/>
+<status status="PASS" start="2026-12-09T10:59:24.529073" elapsed="0.106056"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>P01</arg>
-<status status="PASS" start="2026-12-09T10:45:41.922943" elapsed="0.020811"/>
+<status status="PASS" start="2026-12-09T10:59:24.635267" elapsed="0.020066"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>Request a laptop or hardware</arg>
-<status status="PASS" start="2026-12-09T10:45:41.943903" elapsed="0.009092"/>
+<status status="PASS" start="2026-12-09T10:59:24.655599" elapsed="0.008395"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>confidence 70%</arg>
-<status status="PASS" start="2026-12-09T10:45:41.953210" elapsed="0.008857"/>
+<status status="PASS" start="2026-12-09T10:59:24.664196" elapsed="0.007409"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>Prerequisites</arg>
-<status status="PASS" start="2026-12-09T10:45:41.962228" elapsed="0.027539"/>
+<status status="PASS" start="2026-12-09T10:59:24.671773" elapsed="0.017271"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>Next steps</arg>
-<status status="PASS" start="2026-12-09T10:45:41.989949" elapsed="0.009185"/>
+<status status="PASS" start="2026-12-09T10:59:24.689237" elapsed="0.015506"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>Destination</arg>
-<status status="PASS" start="2026-12-09T10:45:41.999312" elapsed="0.008296"/>
+<status status="PASS" start="2026-12-09T10:59:24.704959" elapsed="0.008294"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:confirm</arg>
-<status status="PASS" start="2026-12-09T10:45:42.007740" elapsed="0.022207"/>
+<status status="PASS" start="2026-12-09T10:59:24.713452" elapsed="0.018317"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="CompassBrowser">
 <arg>id:modal</arg>
-<status status="PASS" start="2026-12-09T10:45:42.030144" elapsed="0.004842"/>
+<status status="PASS" start="2026-12-09T10:59:24.732004" elapsed="0.005225"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:modal</arg>
 <arg>Atos Hardware Shop (mock)</arg>
-<status status="PASS" start="2026-12-09T10:45:42.035150" elapsed="0.007819"/>
+<status status="PASS" start="2026-12-09T10:59:24.737454" elapsed="0.008722"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:42.108336" level="INFO" html="true">&lt;img src="screens/TC-01_Normal_match_shows_verified_record.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:24.808354" level="INFO" html="true">&lt;img src="screens/TC-01_Normal_match_shows_verified_record.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:42.043225" elapsed="0.065234"/>
+<status status="PASS" start="2026-12-09T10:59:24.746480" elapsed="0.062018"/>
 </kw>
 <tag>AC-01</tag>
 <tag>normal</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:41.742845" elapsed="0.365710"/>
+<status status="PASS" start="2026-12-09T10:59:24.510822" elapsed="0.297781"/>
 </test>
 <test id="s1-s1-t2" name="TC-02 Ambiguous request asks back" line="33">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:42.109132" elapsed="0.013970"/>
+<status status="PASS" start="2026-12-09T10:59:24.809245" elapsed="0.014702"/>
 </kw>
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:42.123658" elapsed="0.055811"/>
+<status status="PASS" start="2026-12-09T10:59:24.824608" elapsed="0.057035"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:42.179686" elapsed="0.006131"/>
+<status status="PASS" start="2026-12-09T10:59:24.881911" elapsed="0.009005"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:42.185977" elapsed="0.044908"/>
+<status status="PASS" start="2026-12-09T10:59:24.891147" elapsed="0.041414"/>
 </kw>
 <arg>I need to claim my travel costs</arg>
-<status status="PASS" start="2026-12-09T10:45:42.123349" elapsed="0.107668"/>
+<status status="PASS" start="2026-12-09T10:59:24.824307" elapsed="0.108380"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:result</arg>
 <arg>fits more than one process</arg>
-<status status="PASS" start="2026-12-09T10:45:42.231152" elapsed="0.017301"/>
+<status status="PASS" start="2026-12-09T10:59:24.932830" elapsed="0.019751"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:result</arg>
 <arg>Expenses / Business Travel</arg>
-<status status="PASS" start="2026-12-09T10:45:42.248668" elapsed="0.006378"/>
+<status status="PASS" start="2026-12-09T10:59:24.952811" elapsed="0.007053"/>
 </kw>
 <kw name="Page Should Not Contain Element" owner="CompassBrowser">
 <arg>id:rec</arg>
-<status status="PASS" start="2026-12-09T10:45:42.255218" elapsed="0.002084"/>
+<status status="PASS" start="2026-12-09T10:59:24.960063" elapsed="0.002128"/>
 </kw>
 <kw name="Category Chips Should Be Offered">
 <kw name="Get Element Count" owner="CompassBrowser">
-<msg time="2026-12-09T10:45:42.259607" level="INFO">${n} = 10</msg>
+<msg time="2026-12-09T10:59:24.966254" level="INFO">${n} = 10</msg>
 <var>${n}</var>
 <arg>css:#result .chip</arg>
-<status status="PASS" start="2026-12-09T10:45:42.257758" elapsed="0.001879"/>
+<status status="PASS" start="2026-12-09T10:59:24.962729" elapsed="0.003567"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
-<msg time="2026-12-09T10:45:42.260122" level="INFO">Argument types are:
+<msg time="2026-12-09T10:59:24.966821" level="INFO">Argument types are:
 &lt;class 'int'&gt;
 &lt;class 'str'&gt;</msg>
 <arg>${n}</arg>
 <arg>10</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-12-09T10:45:42.259734" elapsed="0.000438"/>
+<status status="PASS" start="2026-12-09T10:59:24.966431" elapsed="0.000446"/>
 </kw>
-<status status="PASS" start="2026-12-09T10:45:42.257538" elapsed="0.002680"/>
+<status status="PASS" start="2026-12-09T10:59:24.962450" elapsed="0.004479"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:42.315615" level="INFO" html="true">&lt;img src="screens/TC-02_Ambiguous_request_asks_back.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:25.010914" level="INFO" html="true">&lt;img src="screens/TC-02_Ambiguous_request_asks_back.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:42.260337" elapsed="0.055405"/>
+<status status="PASS" start="2026-12-09T10:59:24.967065" elapsed="0.043994"/>
 </kw>
 <tag>AC-01</tag>
 <tag>adverse</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:42.108844" elapsed="0.206967"/>
+<status status="PASS" start="2026-12-09T10:59:24.808933" elapsed="0.202199"/>
 </test>
 <test id="s1-s1-t3" name="TC-03 No match never invents instructions" line="41">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:42.316405" elapsed="0.014137"/>
+<status status="PASS" start="2026-12-09T10:59:25.011728" elapsed="0.014412"/>
 </kw>
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:42.331174" elapsed="0.049718"/>
+<status status="PASS" start="2026-12-09T10:59:25.026740" elapsed="0.057343"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:42.381152" elapsed="0.006335"/>
+<status status="PASS" start="2026-12-09T10:59:25.084297" elapsed="0.008363"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:42.387725" elapsed="0.046350"/>
+<status status="PASS" start="2026-12-09T10:59:25.092887" elapsed="0.044094"/>
 </kw>
 <arg>help</arg>
-<status status="PASS" start="2026-12-09T10:45:42.330901" elapsed="0.103301"/>
+<status status="PASS" start="2026-12-09T10:59:25.026421" elapsed="0.110703"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:result</arg>
 <arg>Atos Compass never invents instructions</arg>
-<status status="PASS" start="2026-12-09T10:45:42.434334" elapsed="0.020964"/>
+<status status="PASS" start="2026-12-09T10:59:25.137318" elapsed="0.022650"/>
 </kw>
 <kw name="Page Should Not Contain Element" owner="CompassBrowser">
 <arg>id:rec</arg>
-<status status="PASS" start="2026-12-09T10:45:42.455485" elapsed="0.002389"/>
+<status status="PASS" start="2026-12-09T10:59:25.160182" elapsed="0.002067"/>
 </kw>
 <kw name="Category Chips Should Be Offered">
 <kw name="Get Element Count" owner="CompassBrowser">
-<msg time="2026-12-09T10:45:42.462647" level="INFO">${n} = 10</msg>
+<msg time="2026-12-09T10:59:25.166693" level="INFO">${n} = 10</msg>
 <var>${n}</var>
 <arg>css:#result .chip</arg>
-<status status="PASS" start="2026-12-09T10:45:42.458537" elapsed="0.004142"/>
+<status status="PASS" start="2026-12-09T10:59:25.162871" elapsed="0.003865"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
-<msg time="2026-12-09T10:45:42.463066" level="INFO">Argument types are:
+<msg time="2026-12-09T10:59:25.167223" level="INFO">Argument types are:
 &lt;class 'int'&gt;
 &lt;class 'str'&gt;</msg>
 <arg>${n}</arg>
 <arg>10</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-12-09T10:45:42.462798" elapsed="0.000314"/>
+<status status="PASS" start="2026-12-09T10:59:25.166886" elapsed="0.000388"/>
 </kw>
-<status status="PASS" start="2026-12-09T10:45:42.458157" elapsed="0.005091"/>
+<status status="PASS" start="2026-12-09T10:59:25.162555" elapsed="0.004856"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:42.508862" level="INFO" html="true">&lt;img src="screens/TC-03_No_match_never_invents_instructions.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:25.211996" level="INFO" html="true">&lt;img src="screens/TC-03_No_match_never_invents_instructions.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:42.463396" elapsed="0.045618"/>
+<status status="PASS" start="2026-12-09T10:59:25.167699" elapsed="0.044437"/>
 </kw>
 <tag>AC-01</tag>
 <tag>adverse</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:42.316072" elapsed="0.193023"/>
+<status status="PASS" start="2026-12-09T10:59:25.011398" elapsed="0.200804"/>
 </test>
 <test id="s1-s1-t4" name="TC-04 Empty input and length boundary 2 vs 3" line="48">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:42.509934" elapsed="0.014289"/>
+<status status="PASS" start="2026-12-09T10:59:25.212777" elapsed="0.013764"/>
 </kw>
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:42.524993" elapsed="0.055113"/>
+<status status="PASS" start="2026-12-09T10:59:25.227285" elapsed="0.054749"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:42.580340" elapsed="0.008769"/>
+<status status="PASS" start="2026-12-09T10:59:25.282298" elapsed="0.009798"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:42.589295" elapsed="0.041125"/>
+<status status="PASS" start="2026-12-09T10:59:25.292327" elapsed="0.040086"/>
 </kw>
 <arg>${EMPTY}</arg>
-<status status="PASS" start="2026-12-09T10:45:42.524585" elapsed="0.106021"/>
+<status status="PASS" start="2026-12-09T10:59:25.226910" elapsed="0.105653"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:result</arg>
 <arg>Please enter a request first.</arg>
-<status status="PASS" start="2026-12-09T10:45:42.630729" elapsed="0.017897"/>
+<status status="PASS" start="2026-12-09T10:59:25.332703" elapsed="0.019212"/>
 </kw>
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:42.649266" elapsed="0.030150"/>
+<status status="PASS" start="2026-12-09T10:59:25.352474" elapsed="0.028365"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:42.679669" elapsed="0.006417"/>
+<status status="PASS" start="2026-12-09T10:59:25.381040" elapsed="0.007584"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:42.686272" elapsed="0.044820"/>
+<status status="PASS" start="2026-12-09T10:59:25.388791" elapsed="0.042926"/>
 </kw>
 <arg>ab</arg>
-<status status="PASS" start="2026-12-09T10:45:42.648916" elapsed="0.082286"/>
+<status status="PASS" start="2026-12-09T10:59:25.352220" elapsed="0.079624"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:result</arg>
 <arg>Please enter a request first.</arg>
-<status status="PASS" start="2026-12-09T10:45:42.731322" elapsed="0.007269"/>
+<status status="PASS" start="2026-12-09T10:59:25.431978" elapsed="0.008339"/>
 </kw>
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:42.739139" elapsed="0.039609"/>
+<status status="PASS" start="2026-12-09T10:59:25.440955" elapsed="0.040767"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:42.778946" elapsed="0.005367"/>
+<status status="PASS" start="2026-12-09T10:59:25.481909" elapsed="0.006250"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:42.784535" elapsed="0.028432"/>
+<status status="PASS" start="2026-12-09T10:59:25.488539" elapsed="0.044319"/>
 </kw>
 <arg>abc</arg>
-<status status="PASS" start="2026-12-09T10:45:42.738873" elapsed="0.074216"/>
+<status status="PASS" start="2026-12-09T10:59:25.440663" elapsed="0.092317"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:result</arg>
 <arg>No verified match found</arg>
-<status status="PASS" start="2026-12-09T10:45:42.813220" elapsed="0.007028"/>
+<status status="PASS" start="2026-12-09T10:59:25.533108" elapsed="0.009232"/>
 </kw>
 <kw name="Page Should Not Contain Element" owner="CompassBrowser">
 <arg>id:rec</arg>
-<status status="PASS" start="2026-12-09T10:45:42.820471" elapsed="0.002864"/>
+<status status="PASS" start="2026-12-09T10:59:25.542580" elapsed="0.002211"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:42.885805" level="INFO" html="true">&lt;img src="screens/TC-04_Empty_input_and_length_boundary_2_vs_3.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:25.593485" level="INFO" html="true">&lt;img src="screens/TC-04_Empty_input_and_length_boundary_2_vs_3.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:42.823631" elapsed="0.062330"/>
+<status status="PASS" start="2026-12-09T10:59:25.545111" elapsed="0.048568"/>
 </kw>
 <tag>AC-01</tag>
 <tag>adverse</tag>
 <tag>boundary</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:42.509484" elapsed="0.376557"/>
+<status status="PASS" start="2026-12-09T10:59:25.212454" elapsed="0.381302"/>
 </test>
 <test id="s1-s1-t5" name="TC-05 Category path opens record without confidence" line="58">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:42.886676" elapsed="0.017487"/>
+<status status="PASS" start="2026-12-09T10:59:25.594300" elapsed="0.016616"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nCat</arg>
-<status status="PASS" start="2026-12-09T10:45:42.904422" elapsed="0.044862"/>
+<status status="PASS" start="2026-12-09T10:59:25.611189" elapsed="0.055247"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#catGrid button[data-id="P06"]</arg>
-<status status="PASS" start="2026-12-09T10:45:42.949532" elapsed="0.032535"/>
+<status status="PASS" start="2026-12-09T10:59:25.666695" elapsed="0.049483"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>P06</arg>
-<status status="PASS" start="2026-12-09T10:45:42.982268" elapsed="0.019482"/>
+<status status="PASS" start="2026-12-09T10:59:25.716460" elapsed="0.020055"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>Opened from category list</arg>
-<status status="PASS" start="2026-12-09T10:45:43.001953" elapsed="0.008168"/>
+<status status="PASS" start="2026-12-09T10:59:25.736726" elapsed="0.010241"/>
 </kw>
 <kw name="Element Should Not Contain" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>confidence</arg>
-<status status="PASS" start="2026-12-09T10:45:43.010303" elapsed="0.006609"/>
+<status status="PASS" start="2026-12-09T10:59:25.747147" elapsed="0.005951"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:43.070189" level="INFO" html="true">&lt;img src="screens/TC-05_Category_path_opens_record_without_confidence.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:25.815858" level="INFO" html="true">&lt;img src="screens/TC-05_Category_path_opens_record_without_confidence.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:43.017208" elapsed="0.053105"/>
+<status status="PASS" start="2026-12-09T10:59:25.753310" elapsed="0.062690"/>
 </kw>
 <tag>AC-01</tag>
 <tag>normal</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:42.886327" elapsed="0.184047"/>
+<status status="PASS" start="2026-12-09T10:59:25.594010" elapsed="0.222063"/>
 </test>
 <test id="s1-s1-t6" name="TC-06 Correction returns to step 1" line="66">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:43.070918" elapsed="0.014285"/>
+<status status="PASS" start="2026-12-09T10:59:25.816717" elapsed="0.014031"/>
 </kw>
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:43.085848" elapsed="0.043630"/>
+<status status="PASS" start="2026-12-09T10:59:25.831566" elapsed="0.050364"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:43.129737" elapsed="0.007896"/>
+<status status="PASS" start="2026-12-09T10:59:25.882161" elapsed="0.006400"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:43.137831" elapsed="0.043898"/>
+<status status="PASS" start="2026-12-09T10:59:25.888744" elapsed="0.043195"/>
 </kw>
 <arg>I need a new laptop</arg>
-<status status="PASS" start="2026-12-09T10:45:43.085565" elapsed="0.096284"/>
+<status status="PASS" start="2026-12-09T10:59:25.831129" elapsed="0.100934"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:notMine</arg>
-<status status="PASS" start="2026-12-09T10:45:43.181987" elapsed="0.031858"/>
+<status status="PASS" start="2026-12-09T10:59:25.932200" elapsed="0.031374"/>
 </kw>
 <kw name="Page Should Not Contain Element" owner="CompassBrowser">
 <arg>id:rec</arg>
-<status status="PASS" start="2026-12-09T10:45:43.214089" elapsed="0.002288"/>
+<status status="PASS" start="2026-12-09T10:59:25.963782" elapsed="0.002376"/>
 </kw>
 <kw name="Category Chips Should Be Offered">
 <kw name="Get Element Count" owner="CompassBrowser">
-<msg time="2026-12-09T10:45:43.219236" level="INFO">${n} = 10</msg>
+<msg time="2026-12-09T10:59:25.968999" level="INFO">${n} = 10</msg>
 <var>${n}</var>
 <arg>css:#result .chip</arg>
-<status status="PASS" start="2026-12-09T10:45:43.216951" elapsed="0.002324"/>
+<status status="PASS" start="2026-12-09T10:59:25.966692" elapsed="0.002338"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
-<msg time="2026-12-09T10:45:43.219788" level="INFO">Argument types are:
+<msg time="2026-12-09T10:59:25.969367" level="INFO">Argument types are:
 &lt;class 'int'&gt;
 &lt;class 'str'&gt;</msg>
 <arg>${n}</arg>
 <arg>10</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-12-09T10:45:43.219418" elapsed="0.000430"/>
+<status status="PASS" start="2026-12-09T10:59:25.969138" elapsed="0.000268"/>
 </kw>
-<status status="PASS" start="2026-12-09T10:45:43.216660" elapsed="0.003250"/>
+<status status="PASS" start="2026-12-09T10:59:25.966411" elapsed="0.003034"/>
 </kw>
 <kw name="Element Text Should Be" owner="CompassBrowser">
 <arg>css:#flow div.act b</arg>
 <arg>1 DESCRIBE</arg>
-<status status="PASS" start="2026-12-09T10:45:43.219985" elapsed="0.020461"/>
+<status status="PASS" start="2026-12-09T10:59:25.969597" elapsed="0.018745"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:43.293034" level="INFO" html="true">&lt;img src="screens/TC-06_Correction_returns_to_step_1.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:26.043354" level="INFO" html="true">&lt;img src="screens/TC-06_Correction_returns_to_step_1.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:43.240818" elapsed="0.052362"/>
+<status status="PASS" start="2026-12-09T10:59:25.988649" elapsed="0.054838"/>
 </kw>
 <tag>AC-01</tag>
 <tag>adverse</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:43.070643" elapsed="0.222612"/>
+<status status="PASS" start="2026-12-09T10:59:25.816347" elapsed="0.227225"/>
 </test>
 <test id="s1-s1-t7" name="TC-07 Automated check with 10 labelled requests" line="75">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:43.293966" elapsed="0.012774"/>
+<status status="PASS" start="2026-12-09T10:59:26.044183" elapsed="0.012873"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nEv</arg>
-<status status="PASS" start="2026-12-09T10:45:43.306980" elapsed="0.060344"/>
+<status status="PASS" start="2026-12-09T10:59:26.057277" elapsed="0.058671"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:runTests</arg>
-<status status="PASS" start="2026-12-09T10:45:43.367605" elapsed="0.043275"/>
+<status status="PASS" start="2026-12-09T10:59:26.116156" elapsed="0.036558"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:testOut</arg>
 <arg>10/10 correct IDs</arg>
-<status status="PASS" start="2026-12-09T10:45:43.411078" elapsed="0.023530"/>
+<status status="PASS" start="2026-12-09T10:59:26.152934" elapsed="0.021046"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:testOut</arg>
 <arg>Decision: PASS</arg>
-<status status="PASS" start="2026-12-09T10:45:43.434815" elapsed="0.008125"/>
+<status status="PASS" start="2026-12-09T10:59:26.174185" elapsed="0.008252"/>
 </kw>
 <kw name="Get Element Count" owner="CompassBrowser">
-<msg time="2026-12-09T10:45:43.445367" level="INFO">${fails} = 0</msg>
+<msg time="2026-12-09T10:59:26.184823" level="INFO">${fails} = 0</msg>
 <var>${fails}</var>
 <arg>css:#testOut td.fail</arg>
-<status status="PASS" start="2026-12-09T10:45:43.443122" elapsed="0.002274"/>
+<status status="PASS" start="2026-12-09T10:59:26.182636" elapsed="0.002232"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
-<msg time="2026-12-09T10:45:43.445820" level="INFO">Argument types are:
+<msg time="2026-12-09T10:59:26.185377" level="INFO">Argument types are:
 &lt;class 'int'&gt;
 &lt;class 'str'&gt;</msg>
 <arg>${fails}</arg>
 <arg>0</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-12-09T10:45:43.445540" elapsed="0.000327"/>
+<status status="PASS" start="2026-12-09T10:59:26.185045" elapsed="0.000389"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:43.541599" level="INFO" html="true">&lt;img src="screens/TC-07_Automated_check_with_10_labelled_requests.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:26.264299" level="INFO" html="true">&lt;img src="screens/TC-07_Automated_check_with_10_labelled_requests.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:43.445987" elapsed="0.095730"/>
+<status status="PASS" start="2026-12-09T10:59:26.185639" elapsed="0.078802"/>
 </kw>
 <tag>AC-01</tag>
 <tag>component</tag>
 <tag>normal</tag>
-<status status="PASS" start="2026-12-09T10:45:43.293627" elapsed="0.248157"/>
+<status status="PASS" start="2026-12-09T10:59:26.043888" elapsed="0.220619"/>
 </test>
 <test id="s1-s1-t8" name="TC-08 Decision boundary 9 of 10 passes, 8 of 10 fails" line="84">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:43.542340" elapsed="0.015611"/>
+<status status="PASS" start="2026-12-09T10:59:26.265125" elapsed="0.017511"/>
 </kw>
 <kw name="Execute Javascript" owner="CompassBrowser">
 <arg>TESTS[0][2]="P99";</arg>
-<status status="PASS" start="2026-12-09T10:45:43.558154" elapsed="0.004253"/>
+<status status="PASS" start="2026-12-09T10:59:26.282825" elapsed="0.003580"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nEv</arg>
-<status status="PASS" start="2026-12-09T10:45:43.562628" elapsed="0.053621"/>
+<status status="PASS" start="2026-12-09T10:59:26.286588" elapsed="0.044581"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:runTests</arg>
-<status status="PASS" start="2026-12-09T10:45:43.616469" elapsed="0.031911"/>
+<status status="PASS" start="2026-12-09T10:59:26.331366" elapsed="0.034572"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:testOut</arg>
 <arg>9/10 correct IDs – Decision: PASS</arg>
-<status status="PASS" start="2026-12-09T10:45:43.648633" elapsed="0.021736"/>
+<status status="PASS" start="2026-12-09T10:59:26.366152" elapsed="0.018485"/>
 </kw>
 <kw name="Execute Javascript" owner="CompassBrowser">
 <arg>TESTS[1][2]="P99";</arg>
-<status status="PASS" start="2026-12-09T10:45:43.670581" elapsed="0.001623"/>
+<status status="PASS" start="2026-12-09T10:59:26.384859" elapsed="0.001812"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:runTests</arg>
-<status status="PASS" start="2026-12-09T10:45:43.672318" elapsed="0.026096"/>
+<status status="PASS" start="2026-12-09T10:59:26.386836" elapsed="0.028254"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:testOut</arg>
 <arg>8/10 correct IDs – Decision: FAIL</arg>
-<status status="PASS" start="2026-12-09T10:45:43.698649" elapsed="0.007478"/>
+<status status="PASS" start="2026-12-09T10:59:26.415300" elapsed="0.006585"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:43.807215" level="INFO" html="true">&lt;img src="screens/TC-08_Decision_boundary_9_of_10_passes_8_of_10_fails.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:26.514983" level="INFO" html="true">&lt;img src="screens/TC-08_Decision_boundary_9_of_10_passes_8_of_10_fails.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:43.706416" elapsed="0.100947"/>
+<status status="PASS" start="2026-12-09T10:59:26.422178" elapsed="0.092944"/>
 </kw>
 <tag>AC-01</tag>
 <tag>boundary</tag>
 <tag>component</tag>
-<status status="PASS" start="2026-12-09T10:45:43.542030" elapsed="0.265408"/>
+<status status="PASS" start="2026-12-09T10:59:26.264807" elapsed="0.250380"/>
 </test>
 <test id="s1-s1-t9" name="TC-09 German request (language class)" line="96">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:43.808137" elapsed="0.016719"/>
+<status status="PASS" start="2026-12-09T10:59:26.515791" elapsed="0.014621"/>
 </kw>
 <kw name="Request Should Open Process">
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:43.825772" elapsed="0.054210"/>
+<status status="PASS" start="2026-12-09T10:59:26.531075" elapsed="0.050900"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:43.880221" elapsed="0.008146"/>
+<status status="PASS" start="2026-12-09T10:59:26.582152" elapsed="0.011540"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:43.888608" elapsed="0.044146"/>
+<status status="PASS" start="2026-12-09T10:59:26.593928" elapsed="0.039188"/>
 </kw>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:43.825568" elapsed="0.107348"/>
+<status status="PASS" start="2026-12-09T10:59:26.530934" elapsed="0.102361"/>
 </kw>
 <kw name="Page Should Contain Element" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>message=No record shown for "${text}" (expected ${expected})</arg>
-<status status="PASS" start="2026-12-09T10:45:43.933082" elapsed="0.003116"/>
+<status status="PASS" start="2026-12-09T10:59:26.633586" elapsed="0.002845"/>
 </kw>
 <kw name="Get Text" owner="CompassBrowser">
-<msg time="2026-12-09T10:45:43.958063" level="INFO">${badge} = P02</msg>
+<msg time="2026-12-09T10:59:26.658090" level="INFO">${badge} = P02</msg>
 <var>${badge}</var>
 <arg>css:#rec .badge</arg>
-<status status="PASS" start="2026-12-09T10:45:43.936366" elapsed="0.021744"/>
+<status status="PASS" start="2026-12-09T10:59:26.636677" elapsed="0.021454"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${badge}</arg>
 <arg>${expected}</arg>
 <arg>msg="${text}" opened ${badge}, expected ${expected}</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-12-09T10:45:43.958302" elapsed="0.000600"/>
+<status status="PASS" start="2026-12-09T10:59:26.658299" elapsed="0.000486"/>
 </kw>
 <arg>Passwort gesperrt</arg>
 <arg>P02</arg>
-<status status="PASS" start="2026-12-09T10:45:43.825179" elapsed="0.133809"/>
+<status status="PASS" start="2026-12-09T10:59:26.530684" elapsed="0.128171"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:44.017539" level="INFO" html="true">&lt;img src="screens/TC-09_German_request_language_class.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:26.715692" level="INFO" html="true">&lt;img src="screens/TC-09_German_request_language_class.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:43.959155" elapsed="0.058536"/>
+<status status="PASS" start="2026-12-09T10:59:26.659003" elapsed="0.056834"/>
 </kw>
 <tag>AC-01</tag>
 <tag>normal</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:43.807775" elapsed="0.209988"/>
+<status status="PASS" start="2026-12-09T10:59:26.515453" elapsed="0.200453"/>
 </test>
 <test id="s1-s1-t10" name="TC-10 Risk: VPN access request (issue 1)" line="100">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.018429" elapsed="0.012975"/>
+<status status="PASS" start="2026-12-09T10:59:26.716550" elapsed="0.019534"/>
 </kw>
 <kw name="Request Should Open Process">
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:44.032366" elapsed="0.049312"/>
+<status status="PASS" start="2026-12-09T10:59:26.736915" elapsed="0.046798"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.081945" elapsed="0.006944"/>
+<status status="PASS" start="2026-12-09T10:59:26.783955" elapsed="0.009598"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:44.089083" elapsed="0.043097"/>
+<status status="PASS" start="2026-12-09T10:59:26.793805" elapsed="0.037366"/>
 </kw>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.032163" elapsed="0.100147"/>
+<status status="PASS" start="2026-12-09T10:59:26.736719" elapsed="0.094567"/>
 </kw>
 <kw name="Page Should Contain Element" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>message=No record shown for "${text}" (expected ${expected})</arg>
-<status status="PASS" start="2026-12-09T10:45:44.132478" elapsed="0.003043"/>
+<status status="PASS" start="2026-12-09T10:59:26.831417" elapsed="0.003185"/>
 </kw>
 <kw name="Get Text" owner="CompassBrowser">
-<msg time="2026-12-09T10:45:44.158092" level="INFO">${badge} = P08</msg>
+<msg time="2026-12-09T10:59:26.850880" level="INFO">${badge} = P08</msg>
 <var>${badge}</var>
 <arg>css:#rec .badge</arg>
-<status status="PASS" start="2026-12-09T10:45:44.135702" elapsed="0.022444"/>
+<status status="PASS" start="2026-12-09T10:59:26.834790" elapsed="0.016138"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${badge}</arg>
 <arg>${expected}</arg>
 <arg>msg="${text}" opened ${badge}, expected ${expected}</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-12-09T10:45:44.158373" elapsed="0.000590"/>
+<status status="PASS" start="2026-12-09T10:59:26.851124" elapsed="0.000473"/>
 </kw>
 <arg>I need access to the VPN</arg>
 <arg>P08</arg>
-<status status="PASS" start="2026-12-09T10:45:44.031769" elapsed="0.127282"/>
+<status status="PASS" start="2026-12-09T10:59:26.736378" elapsed="0.115281"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:44.221562" level="INFO" html="true">&lt;img src="screens/TC-10_Risk_VPN_access_request_issue_1.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:26.917582" level="INFO" html="true">&lt;img src="screens/TC-10_Risk_VPN_access_request_issue_1.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:44.159241" elapsed="0.062530"/>
+<status status="PASS" start="2026-12-09T10:59:26.851792" elapsed="0.066105"/>
 </kw>
 <tag>AC-01</tag>
 <tag>risk</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:44.018060" elapsed="0.203787"/>
+<status status="PASS" start="2026-12-09T10:59:26.716197" elapsed="0.202012"/>
 </test>
 <test id="s1-s1-t11" name="TC-11 Risk: two topics, laptop for home office" line="104">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.222484" elapsed="0.013606"/>
+<status status="PASS" start="2026-12-09T10:59:26.918864" elapsed="0.014872"/>
 </kw>
 <kw name="Request Should Open Process">
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:44.236986" elapsed="0.061563"/>
+<status status="PASS" start="2026-12-09T10:59:26.934490" elapsed="0.046392"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.298779" elapsed="0.007224"/>
+<status status="PASS" start="2026-12-09T10:59:26.981115" elapsed="0.006827"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:44.306226" elapsed="0.042679"/>
+<status status="PASS" start="2026-12-09T10:59:26.988136" elapsed="0.044321"/>
 </kw>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.236801" elapsed="0.112218"/>
+<status status="PASS" start="2026-12-09T10:59:26.934336" elapsed="0.098264"/>
 </kw>
 <kw name="Page Should Contain Element" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>message=No record shown for "${text}" (expected ${expected})</arg>
-<status status="PASS" start="2026-12-09T10:45:44.349150" elapsed="0.002633"/>
+<status status="PASS" start="2026-12-09T10:59:27.032728" elapsed="0.002439"/>
 </kw>
 <kw name="Get Text" owner="CompassBrowser">
-<msg time="2026-12-09T10:45:44.373968" level="INFO">${badge} = P01</msg>
+<msg time="2026-12-09T10:59:27.056093" level="INFO">${badge} = P01</msg>
 <var>${badge}</var>
 <arg>css:#rec .badge</arg>
-<status status="PASS" start="2026-12-09T10:45:44.351922" elapsed="0.022095"/>
+<status status="PASS" start="2026-12-09T10:59:27.035306" elapsed="0.020831"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${badge}</arg>
 <arg>${expected}</arg>
 <arg>msg="${text}" opened ${badge}, expected ${expected}</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-12-09T10:45:44.374213" elapsed="0.000422"/>
+<status status="PASS" start="2026-12-09T10:59:27.056320" elapsed="0.000472"/>
 </kw>
 <arg>I need a new laptop for home office</arg>
 <arg>P01</arg>
-<status status="PASS" start="2026-12-09T10:45:44.236426" elapsed="0.138261"/>
+<status status="PASS" start="2026-12-09T10:59:26.934043" elapsed="0.122808"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:44.444922" level="INFO" html="true">&lt;img src="screens/TC-11_Risk_two_topics_laptop_for_home_office.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:27.116209" level="INFO" html="true">&lt;img src="screens/TC-11_Risk_two_topics_laptop_for_home_office.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:44.374803" elapsed="0.070293"/>
+<status status="PASS" start="2026-12-09T10:59:27.056981" elapsed="0.059362"/>
 </kw>
 <tag>AC-01</tag>
 <tag>risk</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:44.222139" elapsed="0.223048"/>
+<status status="PASS" start="2026-12-09T10:59:26.918515" elapsed="0.197888"/>
 </test>
 <test id="s1-s1-t12" name="TC-12 Risk: out-of-scope question must not match" line="108">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.446147" elapsed="0.013948"/>
+<status status="PASS" start="2026-12-09T10:59:27.116969" elapsed="0.013523"/>
 </kw>
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:44.460664" elapsed="0.054500"/>
+<status status="PASS" start="2026-12-09T10:59:27.131164" elapsed="0.050423"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.515403" elapsed="0.008904"/>
+<status status="PASS" start="2026-12-09T10:59:27.181840" elapsed="0.006537"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:44.524547" elapsed="0.040210"/>
+<status status="PASS" start="2026-12-09T10:59:27.188592" elapsed="0.043149"/>
 </kw>
 <arg>What are the canteen opening hours?</arg>
-<status status="PASS" start="2026-12-09T10:45:44.460344" elapsed="0.104567"/>
+<status status="PASS" start="2026-12-09T10:59:27.130861" elapsed="0.101024"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:result</arg>
 <arg>No verified match found</arg>
-<status status="PASS" start="2026-12-09T10:45:44.565073" elapsed="0.018589"/>
+<status status="PASS" start="2026-12-09T10:59:27.232052" elapsed="0.019209"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:44.629313" level="INFO" html="true">&lt;img src="screens/TC-12_Risk_out-of-scope_question_must_not_match.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:27.310591" level="INFO" html="true">&lt;img src="screens/TC-12_Risk_out-of-scope_question_must_not_match.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:44.583918" elapsed="0.045518"/>
+<status status="PASS" start="2026-12-09T10:59:27.251659" elapsed="0.059077"/>
 </kw>
 <tag>AC-01</tag>
 <tag>risk</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:44.445682" elapsed="0.183851"/>
+<status status="PASS" start="2026-12-09T10:59:27.116683" elapsed="0.194116"/>
 </test>
 <test id="s1-s1-t13" name="TC-13 Risk: clear incident without a listed keyword" line="113">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.630048" elapsed="0.014296"/>
+<status status="PASS" start="2026-12-09T10:59:27.311362" elapsed="0.014374"/>
 </kw>
 <kw name="Request Should Open Process">
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:44.645210" elapsed="0.052026"/>
+<status status="PASS" start="2026-12-09T10:59:27.326717" elapsed="0.055147"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.697449" elapsed="0.007734"/>
+<status status="PASS" start="2026-12-09T10:59:27.382149" elapsed="0.006207"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:44.705454" elapsed="0.043022"/>
+<status status="PASS" start="2026-12-09T10:59:27.388557" elapsed="0.042693"/>
 </kw>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.645018" elapsed="0.103626"/>
+<status status="PASS" start="2026-12-09T10:59:27.326499" elapsed="0.104878"/>
 </kw>
 <kw name="Page Should Contain Element" owner="CompassBrowser">
 <arg>id:rec</arg>
 <arg>message=No record shown for "${text}" (expected ${expected})</arg>
-<status status="PASS" start="2026-12-09T10:45:44.748796" elapsed="0.002495"/>
+<status status="PASS" start="2026-12-09T10:59:27.431553" elapsed="0.002770"/>
 </kw>
 <kw name="Get Text" owner="CompassBrowser">
-<msg time="2026-12-09T10:45:44.771739" level="INFO">${badge} = P09</msg>
+<msg time="2026-12-09T10:59:27.453259" level="INFO">${badge} = P09</msg>
 <var>${badge}</var>
 <arg>css:#rec .badge</arg>
-<status status="PASS" start="2026-12-09T10:45:44.751435" elapsed="0.020358"/>
+<status status="PASS" start="2026-12-09T10:59:27.434541" elapsed="0.018767"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${badge}</arg>
 <arg>${expected}</arg>
 <arg>msg="${text}" opened ${badge}, expected ${expected}</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-12-09T10:45:44.772010" elapsed="0.000477"/>
+<status status="PASS" start="2026-12-09T10:59:27.453563" elapsed="0.000437"/>
 </kw>
 <arg>my computer won't turn on</arg>
 <arg>P09</arg>
-<status status="PASS" start="2026-12-09T10:45:44.644715" elapsed="0.127871"/>
+<status status="PASS" start="2026-12-09T10:59:27.326143" elapsed="0.127913"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:44.842335" level="INFO" html="true">&lt;img src="screens/TC-13_Risk_clear_incident_without_a_listed_keyword.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:27.515474" level="INFO" html="true">&lt;img src="screens/TC-13_Risk_clear_incident_without_a_listed_keyword.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:44.772738" elapsed="0.069729"/>
+<status status="PASS" start="2026-12-09T10:59:27.454184" elapsed="0.061462"/>
 </kw>
 <tag>AC-01</tag>
 <tag>risk</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:44.629796" elapsed="0.212774"/>
+<status status="PASS" start="2026-12-09T10:59:27.311061" elapsed="0.204645"/>
 </test>
 <test id="s1-s1-t14" name="TC-14 Timed run records correct P01 action" line="118">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:44.843149" elapsed="0.014289"/>
+<status status="PASS" start="2026-12-09T10:59:27.516238" elapsed="0.022595"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nEv</arg>
-<status status="PASS" start="2026-12-09T10:45:44.857786" elapsed="0.057516"/>
+<status status="PASS" start="2026-12-09T10:59:27.539048" elapsed="0.067748"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:tStart</arg>
-<status status="PASS" start="2026-12-09T10:45:44.915472" elapsed="0.032374"/>
+<status status="PASS" start="2026-12-09T10:59:27.607063" elapsed="0.040562"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:44.948076" elapsed="0.032022"/>
+<status status="PASS" start="2026-12-09T10:59:27.647871" elapsed="0.033869"/>
 </kw>
 <kw name="Submit Request">
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nHome</arg>
-<status status="PASS" start="2026-12-09T10:45:44.980957" elapsed="0.032292"/>
+<status status="PASS" start="2026-12-09T10:59:27.682542" elapsed="0.031706"/>
 </kw>
 <kw name="Input Text" owner="CompassBrowser">
 <arg>id:q</arg>
 <arg>${text}</arg>
-<status status="PASS" start="2026-12-09T10:45:45.013589" elapsed="0.008117"/>
+<status status="PASS" start="2026-12-09T10:59:27.714486" elapsed="0.008658"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>css:#form button[type="submit"]</arg>
-<status status="PASS" start="2026-12-09T10:45:45.021867" elapsed="0.043425"/>
+<status status="PASS" start="2026-12-09T10:59:27.723414" elapsed="0.042423"/>
 </kw>
 <arg>I need a laptop for a new project</arg>
-<status status="PASS" start="2026-12-09T10:45:44.980534" elapsed="0.084866"/>
+<status status="PASS" start="2026-12-09T10:59:27.682146" elapsed="0.083851"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:confirm</arg>
-<status status="PASS" start="2026-12-09T10:45:45.065578" elapsed="0.031265"/>
+<status status="PASS" start="2026-12-09T10:59:27.766160" elapsed="0.036210"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:mClose</arg>
-<status status="PASS" start="2026-12-09T10:45:45.097040" elapsed="0.032375"/>
+<status status="PASS" start="2026-12-09T10:59:27.802643" elapsed="0.047195"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nEv</arg>
-<status status="PASS" start="2026-12-09T10:45:45.129771" elapsed="0.034401"/>
+<status status="PASS" start="2026-12-09T10:59:27.850246" elapsed="0.052602"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:usOut</arg>
 <arg>Selected P01 (correct)</arg>
-<status status="PASS" start="2026-12-09T10:45:45.164337" elapsed="0.020065"/>
+<status status="PASS" start="2026-12-09T10:59:27.903202" elapsed="0.028845"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:usOut</arg>
 <arg>1/1</arg>
-<status status="PASS" start="2026-12-09T10:45:45.184656" elapsed="0.007647"/>
+<status status="PASS" start="2026-12-09T10:59:27.932327" elapsed="0.011460"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:usOut</arg>
 <arg>needs 5 participants (4 to go)</arg>
-<status status="PASS" start="2026-12-09T10:45:45.192463" elapsed="0.006447"/>
+<status status="PASS" start="2026-12-09T10:59:27.943983" elapsed="0.010248"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:45.265794" level="INFO" html="true">&lt;img src="screens/TC-14_Timed_run_records_correct_P01_action.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:28.016103" level="INFO" html="true">&lt;img src="screens/TC-14_Timed_run_records_correct_P01_action.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:45.199170" elapsed="0.066745"/>
+<status status="PASS" start="2026-12-09T10:59:27.954626" elapsed="0.061629"/>
 </kw>
 <tag>AC-02</tag>
 <tag>normal</tag>
 <tag>system</tag>
-<status status="PASS" start="2026-12-09T10:45:44.842861" elapsed="0.423110"/>
+<status status="PASS" start="2026-12-09T10:59:27.515955" elapsed="0.500375"/>
 </test>
 <test id="s1-s1-t15" name="TC-15 Success rule boundaries 60.0 s vs 60.1 s and 4 of 5" line="131">
 <kw name="Go To" owner="CompassBrowser" type="SETUP">
 <arg>${URL}</arg>
-<status status="PASS" start="2026-12-09T10:45:45.266442" elapsed="0.013538"/>
+<status status="PASS" start="2026-12-09T10:59:28.017004" elapsed="0.019805"/>
 </kw>
 <kw name="Click Button" owner="CompassBrowser">
 <arg>id:nEv</arg>
-<status status="PASS" start="2026-12-09T10:45:45.280183" elapsed="0.050099"/>
+<status status="PASS" start="2026-12-09T10:59:28.037067" elapsed="0.064209"/>
 </kw>
 <kw name="Set Runs">
 <kw name="Execute Javascript" owner="CompassBrowser">
 <arg>runs.length=0; ${list}.forEach(r=&gt;runs.push({ms:r[0],action:"injected",correct:!!r[1],helped:!!r[2]})); renderRuns();</arg>
-<status status="PASS" start="2026-12-09T10:45:45.330866" elapsed="0.002781"/>
+<status status="PASS" start="2026-12-09T10:59:28.102185" elapsed="0.004177"/>
 </kw>
 <arg>[[59900,1,0],[60000,1,0],[60100,1,0],[30000,1,1],[20000,0,0]]</arg>
-<status status="PASS" start="2026-12-09T10:45:45.330584" elapsed="0.003161"/>
+<status status="PASS" start="2026-12-09T10:59:28.101771" elapsed="0.004739"/>
 </kw>
 <kw name="Run Success Should Be">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-12-09T10:45:45.334735" level="INFO">${r} = 2</msg>
+<msg time="2026-12-09T10:59:28.108463" level="INFO">${r} = 2</msg>
 <var>${r}</var>
 <arg>${row} + 1</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-12-09T10:45:45.334245" elapsed="0.000520"/>
+<status status="PASS" start="2026-12-09T10:59:28.107493" elapsed="0.001018"/>
 </kw>
 <kw name="Element Text Should Be" owner="CompassBrowser">
 <arg>xpath:(//div[@id="usOut"]//tr)[${r}]/td[5]</arg>
 <arg>${expected}</arg>
-<status status="PASS" start="2026-12-09T10:45:45.334854" elapsed="0.023626"/>
+<status status="PASS" start="2026-12-09T10:59:28.108718" elapsed="0.027207"/>
 </kw>
 <arg>1</arg>
 <arg>yes</arg>
-<status status="PASS" start="2026-12-09T10:45:45.333923" elapsed="0.024708"/>
+<status status="PASS" start="2026-12-09T10:59:28.106866" elapsed="0.029186"/>
 </kw>
 <kw name="Run Success Should Be">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-12-09T10:45:45.359593" level="INFO">${r} = 3</msg>
+<msg time="2026-12-09T10:59:28.137054" level="INFO">${r} = 3</msg>
 <var>${r}</var>
 <arg>${row} + 1</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-12-09T10:45:45.359174" elapsed="0.000445"/>
+<status status="PASS" start="2026-12-09T10:59:28.136663" elapsed="0.000419"/>
 </kw>
 <kw name="Element Text Should Be" owner="CompassBrowser">
 <arg>xpath:(//div[@id="usOut"]//tr)[${r}]/td[5]</arg>
 <arg>${expected}</arg>
-<status status="PASS" start="2026-12-09T10:45:45.359696" elapsed="0.007424"/>
+<status status="PASS" start="2026-12-09T10:59:28.137159" elapsed="0.008723"/>
 </kw>
 <arg>2</arg>
 <arg>yes</arg>
-<status status="PASS" start="2026-12-09T10:45:45.358838" elapsed="0.008374"/>
+<status status="PASS" start="2026-12-09T10:59:28.136291" elapsed="0.009755"/>
 </kw>
 <kw name="Run Success Should Be">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-12-09T10:45:45.368051" level="INFO">${r} = 4</msg>
+<msg time="2026-12-09T10:59:28.147715" level="INFO">${r} = 4</msg>
 <var>${r}</var>
 <arg>${row} + 1</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-12-09T10:45:45.367728" elapsed="0.000346"/>
+<status status="PASS" start="2026-12-09T10:59:28.146949" elapsed="0.000818"/>
 </kw>
 <kw name="Element Text Should Be" owner="CompassBrowser">
 <arg>xpath:(//div[@id="usOut"]//tr)[${r}]/td[5]</arg>
 <arg>${expected}</arg>
-<status status="PASS" start="2026-12-09T10:45:45.368141" elapsed="0.006693"/>
+<status status="PASS" start="2026-12-09T10:59:28.147929" elapsed="0.008767"/>
 </kw>
 <arg>3</arg>
 <arg>no</arg>
-<status status="PASS" start="2026-12-09T10:45:45.367393" elapsed="0.007531"/>
+<status status="PASS" start="2026-12-09T10:59:28.146354" elapsed="0.010443"/>
 </kw>
 <kw name="Run Success Should Be">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-12-09T10:45:45.375863" level="INFO">${r} = 5</msg>
+<msg time="2026-12-09T10:59:28.157874" level="INFO">${r} = 5</msg>
 <var>${r}</var>
 <arg>${row} + 1</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-12-09T10:45:45.375424" elapsed="0.000465"/>
+<status status="PASS" start="2026-12-09T10:59:28.157326" elapsed="0.000578"/>
 </kw>
 <kw name="Element Text Should Be" owner="CompassBrowser">
 <arg>xpath:(//div[@id="usOut"]//tr)[${r}]/td[5]</arg>
 <arg>${expected}</arg>
-<status status="PASS" start="2026-12-09T10:45:45.375969" elapsed="0.006833"/>
+<status status="PASS" start="2026-12-09T10:59:28.157992" elapsed="0.008902"/>
 </kw>
 <arg>4</arg>
 <arg>no</arg>
-<status status="PASS" start="2026-12-09T10:45:45.375102" elapsed="0.007795"/>
+<status status="PASS" start="2026-12-09T10:59:28.156994" elapsed="0.010034"/>
 </kw>
 <kw name="Run Success Should Be">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-12-09T10:45:45.383803" level="INFO">${r} = 6</msg>
+<msg time="2026-12-09T10:59:28.168439" level="INFO">${r} = 6</msg>
 <var>${r}</var>
 <arg>${row} + 1</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-12-09T10:45:45.383391" elapsed="0.000437"/>
+<status status="PASS" start="2026-12-09T10:59:28.167835" elapsed="0.000650"/>
 </kw>
 <kw name="Element Text Should Be" owner="CompassBrowser">
 <arg>xpath:(//div[@id="usOut"]//tr)[${r}]/td[5]</arg>
 <arg>${expected}</arg>
-<status status="PASS" start="2026-12-09T10:45:45.383897" elapsed="0.005963"/>
+<status status="PASS" start="2026-12-09T10:59:28.168665" elapsed="0.007892"/>
 </kw>
 <arg>5</arg>
 <arg>no</arg>
-<status status="PASS" start="2026-12-09T10:45:45.383082" elapsed="0.006853"/>
+<status status="PASS" start="2026-12-09T10:59:28.167295" elapsed="0.009375"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:usOut</arg>
 <arg>2/5 successful</arg>
-<status status="PASS" start="2026-12-09T10:45:45.390026" elapsed="0.006602"/>
+<status status="PASS" start="2026-12-09T10:59:28.176808" elapsed="0.007450"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:usOut</arg>
 <arg>Decision: FAIL</arg>
-<status status="PASS" start="2026-12-09T10:45:45.396753" elapsed="0.005732"/>
+<status status="PASS" start="2026-12-09T10:59:28.184415" elapsed="0.006849"/>
 </kw>
 <kw name="Set Runs">
 <kw name="Execute Javascript" owner="CompassBrowser">
 <arg>runs.length=0; ${list}.forEach(r=&gt;runs.push({ms:r[0],action:"injected",correct:!!r[1],helped:!!r[2]})); renderRuns();</arg>
-<status status="PASS" start="2026-12-09T10:45:45.402964" elapsed="0.001828"/>
+<status status="PASS" start="2026-12-09T10:59:28.191820" elapsed="0.002949"/>
 </kw>
 <arg>[[10000,1,0],[20000,1,0],[30000,1,0],[60000,1,0],[60100,1,0]]</arg>
-<status status="PASS" start="2026-12-09T10:45:45.402714" elapsed="0.002158"/>
+<status status="PASS" start="2026-12-09T10:59:28.191546" elapsed="0.003330"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:usOut</arg>
 <arg>4/5 successful</arg>
-<status status="PASS" start="2026-12-09T10:45:45.404969" elapsed="0.006314"/>
+<status status="PASS" start="2026-12-09T10:59:28.194991" elapsed="0.010257"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:usOut</arg>
 <arg>Decision: PASS</arg>
-<status status="PASS" start="2026-12-09T10:45:45.411391" elapsed="0.005867"/>
+<status status="PASS" start="2026-12-09T10:59:28.205411" elapsed="0.009858"/>
 </kw>
 <kw name="Set Runs">
 <kw name="Execute Javascript" owner="CompassBrowser">
 <arg>runs.length=0; ${list}.forEach(r=&gt;runs.push({ms:r[0],action:"injected",correct:!!r[1],helped:!!r[2]})); renderRuns();</arg>
-<status status="PASS" start="2026-12-09T10:45:45.417788" elapsed="0.001739"/>
+<status status="PASS" start="2026-12-09T10:59:28.215870" elapsed="0.003131"/>
 </kw>
 <arg>[[10000,1,0],[20000,1,0],[30000,1,0],[60100,1,0],[60100,1,0]]</arg>
-<status status="PASS" start="2026-12-09T10:45:45.417460" elapsed="0.002145"/>
+<status status="PASS" start="2026-12-09T10:59:28.215514" elapsed="0.003590"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:usOut</arg>
 <arg>3/5 successful</arg>
-<status status="PASS" start="2026-12-09T10:45:45.419691" elapsed="0.008398"/>
+<status status="PASS" start="2026-12-09T10:59:28.219219" elapsed="0.010577"/>
 </kw>
 <kw name="Element Should Contain" owner="CompassBrowser">
 <arg>id:usOut</arg>
 <arg>Decision: FAIL</arg>
-<status status="PASS" start="2026-12-09T10:45:45.428201" elapsed="0.005707"/>
+<status status="PASS" start="2026-12-09T10:59:28.229963" elapsed="0.010256"/>
 </kw>
 <kw name="Capture Page Screenshot" owner="CompassBrowser" type="TEARDOWN">
-<msg time="2026-12-09T10:45:45.532340" level="INFO" html="true">&lt;img src="screens/TC-15_Success_rule_boundaries_60.0_s_vs_60.1_s_and_4_of_5.png" width="700"&gt;</msg>
+<msg time="2026-12-09T10:59:28.313389" level="INFO" html="true">&lt;img src="screens/TC-15_Success_rule_boundaries_60.0_s_vs_60.1_s_and_4_of_5.png" width="700"&gt;</msg>
 <arg>screens/${TEST NAME}.png</arg>
-<status status="PASS" start="2026-12-09T10:45:45.434134" elapsed="0.098408"/>
+<status status="PASS" start="2026-12-09T10:59:28.240572" elapsed="0.073076"/>
 </kw>
 <tag>AC-02</tag>
 <tag>boundary</tag>
 <tag>component</tag>
-<status status="PASS" start="2026-12-09T10:45:45.266189" elapsed="0.266437"/>
+<status status="PASS" start="2026-12-09T10:59:28.016680" elapsed="0.297061"/>
 </test>
 <kw name="Close All Browsers" owner="CompassBrowser" type="TEARDOWN">
-<status status="PASS" start="2026-12-09T10:45:45.533317" elapsed="0.058586"/>
+<status status="PASS" start="2026-12-09T10:59:28.314605" elapsed="0.066442"/>
 </kw>
 <doc>Verification suite for Atos Compass, core workflow "Find the right process".
 Source of truth: prototype/index.html (prototype v1, tag v1-before-fix).
 Setup once: pip install robotframework playwright &amp;&amp; playwright install chromium
 Run:  robot --outputdir results tests/
 Other URL (e.g. GitHub Pages):  robot --variable URL:https://&lt;user&gt;.github.io/&lt;repo&gt;/ --outputdir results tests</doc>
-<status status="PASS" start="2026-12-09T10:45:40.696440" elapsed="4.895559"/>
+<status status="PASS" start="2026-12-09T10:59:24.008993" elapsed="4.372168"/>
 </suite>
-<status status="PASS" start="2026-12-09T10:45:40.669081" elapsed="4.923856"/>
+<status status="PASS" start="2026-12-09T10:59:23.986666" elapsed="4.395746"/>
 </suite>
 <statistics>
 <total>
