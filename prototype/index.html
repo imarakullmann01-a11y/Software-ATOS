@@ -81,6 +81,8 @@ footer b{color:var(--blue)}
 <section id="vEv" class="hide">
  <div class="card"><h2>1 · Functional check</h2><p class="sub">10 labelled requests with expected process IDs. Pass if at least 9/10 IDs are correct and all required fields appear (process name, prerequisites, steps, destination).</p>
   <button class="pri" id="runTests" type="button">Run all 10 requests</button><div id="testOut" style="margin-top:14px"></div></div>
+ <div class="card"><h2>Regression check: edge cases</h2><p class="sub">Checks ambiguity, language, short and unsupported requests, and specific keywords with generic context. Every expected outcome is defined explicitly.</p>
+  <button class="pri" id="runRegression" type="button">Run regression checks</button><div id="regressionOut" style="margin-top:14px"></div></div>
  <div class="card"><h2>2 · Quality check: interaction capability</h2><p class="sub">Five first-time users, same task, same home screen. Pass if at least 4/5 find the correct next step within 60 seconds without help.</p>
   <div class="banner info"><b>Written task for participants:</b> “You need a laptop for a new project. Use Atos Compass to find the correct next action.”</div>
   <div class="row" style="align-items:center"><div class="timer" id="timer">0.0 s</div>
@@ -146,23 +148,24 @@ const PROCESSES = [
   tool:"Learning Platform (mock)",contact:"Learning & Development",
   kw:["training","course","certification","certificate","learning","workshop","webinar","upskill","schulung","weiterbildung","learn","exam"]}
 ];
-function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();}
+function normalizeText(text){return (text||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();}
 const CONTEXT_KEYWORDS=new Set(["access to","home office","hours"]);
 function matchRequest(text){
-  const t=" "+norm(text)+" ";
-  if(norm(text).length<3) return {status:"empty",ranking:[]};
-  const ranking=PROCESSES.map(p=>{
+  const normalizedText=normalizeText(text);
+  if(normalizedText.length<3) return {status:"empty",ranking:[]};
+  const requestText=" "+normalizedText+" ";
+  const ranking=PROCESSES.map(process=>{
     let score=0,hits=[];
-    p.kw.forEach(k=>{const n=norm(k);
-      if(t.includes(" "+n+" ")){score+=CONTEXT_KEYWORDS.has(n)?1:n.includes(" ")?3:2;hits.push(k);}
+    process.kw.forEach(keyword=>{const normalizedKeyword=normalizeText(keyword);
+      if(requestText.includes(" "+normalizedKeyword+" ")){score+=CONTEXT_KEYWORDS.has(normalizedKeyword)?1:normalizedKeyword.includes(" ")?3:2;hits.push(keyword);}
     });
-    return {p,score,hits};
+    return {p:process,score,hits};
   }).sort((a,b)=>b.score-a.score);
-  const top=ranking[0],second=ranking[1];
-  if(top.score<2) return {status:"nomatch",ranking};
-  if(top.score-second.score<1) return {status:"ambiguous",ranking};
-  const confidence=Math.min(0.99,0.5+0.1*top.score-0.05*second.score);
-  return {status:"match",best:top.p,hits:top.hits,confidence,ranking};
+  const bestMatch=ranking[0],runnerUp=ranking[1];
+  if(bestMatch.score<2) return {status:"nomatch",ranking};
+  if(bestMatch.score-runnerUp.score<1) return {status:"ambiguous",ranking};
+  const confidence=Math.min(0.99,0.5+0.1*bestMatch.score-0.05*runnerUp.score);
+  return {status:"match",best:bestMatch.p,hits:bestMatch.hits,confidence,ranking};
 }
 const TESTS=[
  ["T01","I need a new laptop for my project","P01"],
@@ -186,32 +189,30 @@ $("nHome").onclick=()=>show("Home");$("nCat").onclick=()=>show("Cat");$("nEv").o
 $("examples").innerHTML='<span class="small" style="align-self:center">Try:</span>'+["I need a new laptop","I forgot my password","I want to book vacation","Outlook is not working"].map(x=>`<span class="chip" tabindex="0" role="button">${x}</span>`).join("");
 $("examples").querySelectorAll(".chip").forEach(c=>{const go=()=>{$("q").value=c.textContent;submit();};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}}});
 function catChips(){return `<div class="chips">${PROCESSES.map(p=>`<span class="chip" tabindex="0" role="button" data-id="${p.id}">${esc(p.category)}</span>`).join("")}</div>`;}
-function bindCat(root){root.querySelectorAll("[data-id]").forEach(c=>{const go=()=>{show("Home");renderRecord(PROCESSES.find(p=>p.id===c.dataset.id),null,true);};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}}});}
+function bindCat(root){root.querySelectorAll("[data-id]").forEach(c=>{const go=()=>{show("Home");renderRecord(PROCESSES.find(p=>p.id===c.dataset.id),null);};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}}});}
 $("catGrid").innerHTML=PROCESSES.map(p=>`<div class="kv"><span class="badge">${p.id}</span><b style="display:inline">${esc(p.category)}</b><div style="margin:8px 0">${esc(p.name)}</div><button class="sec" type="button" data-id="${p.id}">Open record</button></div>`).join("");
 bindCat($("catGrid"));
-let current=null;
 function submit(){
-  const text=$("q").value;const r=matchRequest(text);setFlow(2);
+  const requestText=$("q").value;const result=matchRequest(requestText);setFlow(2);
   const out=$("result");
-  if(r.status==="match"){setFlow(3);renderRecord(r.best,r);return;}
-  current=null;
-  const msg={empty:"Please enter a request first.",nomatch:"No verified match found for this request. Please rephrase it or select a category below. Atos Compass never invents instructions.",ambiguous:"Your request fits more than one process ("+(r.ranking?r.ranking.slice(0,2).map(x=>esc(x.p.category)).join(" / "):"")+"). Please rephrase it more specifically or select a category below."}[r.status];
+  if(result.status==="match"){setFlow(3);renderRecord(result.best,result);return;}
+  const msg={empty:"Please enter a request first.",nomatch:"No verified match found for this request. Please rephrase it or select a category below. Atos Compass never invents instructions.",ambiguous:"Your request fits more than one process ("+(result.ranking?result.ranking.slice(0,2).map(x=>esc(x.p.category)).join(" / "):"")+"). Please rephrase it more specifically or select a category below."}[result.status];
   out.innerHTML=`<div class="card"><div class="banner warn">${msg}</div><h3>Select a category</h3>${catChips()}</div>`;bindCat(out);
 }
-function renderRecord(p,r,direct){
-  current=p;setFlow(4);
+function renderRecord(processRecord,matchResult){
+  setFlow(4);
   $("result").innerHTML=`<div class="card" id="rec">
-   <div><span class="badge">${p.id}</span><span class="badge deep">${esc(p.category)}</span></div>
-   <h2 style="margin-top:10px">${esc(p.name)}</h2>
-   ${r?`<div class="small">Interpreted intent: <b>${esc(p.category)}</b> · matched on “${r.hits.map(esc).join("”, “")}” · confidence ${Math.round(r.confidence*100)}%<div class="conf"><i style="width:${Math.round(r.confidence*100)}%"></i></div></div>`:`<div class="small">Opened from category list.</div>`}
+   <div><span class="badge">${processRecord.id}</span><span class="badge deep">${esc(processRecord.category)}</span></div>
+   <h2 style="margin-top:10px">${esc(processRecord.name)}</h2>
+   ${matchResult?`<div class="small">Interpreted intent: <b>${esc(processRecord.category)}</b> · matched on “${matchResult.hits.map(esc).join("”, “")}” · confidence ${Math.round(matchResult.confidence*100)}%<div class="conf"><i style="width:${Math.round(matchResult.confidence*100)}%"></i></div></div>`:`<div class="small">Opened from category list.</div>`}
    <div class="banner info" style="margin-top:14px">Verified record – this content comes from the synthetic database, not from generated text.</div>
    <div class="grid">
-    <div class="kv"><b>Prerequisites</b><ul>${p.prerequisites.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-    <div class="kv"><b>Next steps</b><ol>${p.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
-    <div class="kv"><b>Destination</b>${esc(p.tool)}<br><span class="small">Contact: ${esc(p.contact)}</span></div>
+    <div class="kv"><b>Prerequisites</b><ul>${processRecord.prerequisites.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="kv"><b>Next steps</b><ol>${processRecord.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+    <div class="kv"><b>Destination</b>${esc(processRecord.tool)}<br><span class="small">Contact: ${esc(processRecord.contact)}</span></div>
    </div>
    <div class="row" style="margin-top:16px"><button class="pri" id="confirm" type="button">Confirm &amp; open tool</button><button class="sec" id="notMine" type="button">Not what I meant</button></div></div>`;
-  $("confirm").onclick=()=>confirmAction(p);
+  $("confirm").onclick=()=>confirmAction(processRecord);
   $("notMine").onclick=()=>{$("result").innerHTML=`<div class="card"><div class="banner warn">Okay – rephrase your request or select a category.</div>${catChips()}</div>`;bindCat($("result"));setFlow(1);$("q").focus();};
   $("rec").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
@@ -229,14 +230,47 @@ function confirmAction(p){
 $("form").addEventListener("submit",e=>{e.preventDefault();submit();});
 /* Evidence: functional */
 const REQ=["name","prerequisites","steps","tool"];
+const REGRESSION_TESTS=[
+ ["R01","I need to claim my travel costs","ambiguous",["P05","P06"]],
+ ["R02","Passwort gesperrt","match",["P02"]],
+ ["R03","I forgot my password and I'm locked out","match",["P02"]],
+ ["R04","","empty",[]],
+ ["R05","ab","empty",[]],
+ ["R06","abc","nomatch",[]],
+ ["R07","What are the canteen opening hours?","nomatch",[]],
+ ["R08","Will it rain tomorrow?","nomatch",[]],
+ ["R09","I need access to the VPN","match",["P08"]],
+ ["R10","I need a new laptop for home office","match",["P01"]]
+];
 $("runTests").onclick=()=>{
-  let ok=0,rows="";
-  TESTS.forEach(([id,q,exp])=>{const r=matchRequest(q);const got=r.best?r.best.id:"–";
-    const fields=r.best&&REQ.every(f=>r.best[f]&&r.best[f].length);const pass=got===exp;if(pass)ok++;
-    rows+=`<tr><td>${id}</td><td>${esc(q)}</td><td>${exp}</td><td>${got}</td><td>${r.best?esc(r.best.name):"–"}</td><td>${fields?"yes":"no"}</td><td class="${pass&&fields?"pass":"fail"}">${pass&&fields?"PASS":"FAIL"}</td></tr>`;});
-  const allF=TESTS.every(t=>{const r=matchRequest(t[1]);return r.best&&REQ.every(f=>r.best[f]&&r.best[f].length)});
-  const verdict=ok>=9&&allF;
-  $("testOut").innerHTML=`<table><tr><th>ID</th><th>Request</th><th>Expected</th><th>Selected</th><th>Process name</th><th>Fields</th><th>Result</th></tr>${rows}</table><p><b>${ok}/10 correct IDs</b> – Decision: <span class="${verdict?"pass":"fail"}">${verdict?"PASS":"FAIL"}</span></p>`;
+  let correctIds=0,allFieldsPresent=true,rows="";
+  TESTS.forEach(([id,request,expectedId])=>{
+    const result=matchRequest(request),processRecord=result.best;
+    const actualId=processRecord?processRecord.id:"–";
+    const hasRequiredFields=Boolean(processRecord&&REQ.every(field=>processRecord[field]&&processRecord[field].length));
+    const pass=actualId===expectedId;
+    if(pass)correctIds++;
+    allFieldsPresent=allFieldsPresent&&hasRequiredFields;
+    rows+=`<tr><td>${id}</td><td>${esc(request)}</td><td>${expectedId}</td><td>${actualId}</td><td>${processRecord?esc(processRecord.name):"–"}</td><td>${hasRequiredFields?"yes":"no"}</td><td class="${pass&&hasRequiredFields?"pass":"fail"}">${pass&&hasRequiredFields?"PASS":"FAIL"}</td></tr>`;
+  });
+  const verdict=correctIds>=9&&allFieldsPresent;
+  $("testOut").innerHTML=`<table><tr><th>ID</th><th>Request</th><th>Expected</th><th>Selected</th><th>Process name</th><th>Fields</th><th>Result</th></tr>${rows}</table><p><b>${correctIds}/10 correct IDs</b> – Decision: <span class="${verdict?"pass":"fail"}">${verdict?"PASS":"FAIL"}</span></p>`;
+};
+$("runRegression").onclick=()=>{
+  let passed=0,rows="";
+  REGRESSION_TESTS.forEach(([id,q,expectedStatus,expectedIds])=>{
+    const result=matchRequest(q);
+    let actualIds=[];
+    if(result.status==="match")actualIds=[result.best.id];
+    else if(result.status==="ambiguous")actualIds=result.ranking.slice(0,2).map(item=>item.p.id);
+    const expected=`${expectedStatus}${expectedIds.length?" · "+expectedIds.join(" / "):""}`;
+    const actual=`${result.status}${actualIds.length?" · "+actualIds.join(" / "):""}`;
+    const pass=expected===actual;
+    if(pass)passed++;
+    rows+=`<tr><td>${id}</td><td>${esc(q||"(empty input)")}</td><td>${expected}</td><td>${actual}</td><td class="${pass?"pass":"fail"}">${pass?"PASS":"FAIL"}</td></tr>`;
+  });
+  const verdict=passed===REGRESSION_TESTS.length;
+  $("regressionOut").innerHTML=`<table><tr><th>ID</th><th>Request</th><th>Expected outcome</th><th>Actual outcome</th><th>Result</th></tr>${rows}</table><p><b>${passed}/${REGRESSION_TESTS.length} passed</b> – Decision: <span class="${verdict?"pass":"fail"}">${verdict?"PASS":"FAIL"}</span></p>`;
 };
 /* Evidence: usability */
 let t0=null,tick=null;const runs=[];
