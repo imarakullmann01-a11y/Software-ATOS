@@ -10,7 +10,7 @@ Robot Framework suite or by manual review.
 > Entries marked **missing** must be filled in by the named member with the real prompt, the real
 > AI output and their own decision. Nothing on this page may be invented.
 
-## Imara (project lead)
+## Imara (versioning, documentation, release)
 - **AI generated:** project plan and task split (`docs/PROJEKTPLAN_TODO.md`), repository restructure
   and templates (PR #2), GitHub Actions workflow `robot-tests.yml`, ADR/evidence drafts (ATOS-07) — Claude Code.
 - **Revised / rejected:** **missing** — Imara adds one real suggestion she changed or rejected
