@@ -8,7 +8,7 @@
 
 ---
 
-## ★ Aufgaben-Tracker (Stand 09.12.2026, 12:20)
+## ★ Aufgaben-Tracker (Stand 09.12.2026, 12:45)
 
 **Legende:** ✅ erledigt · 🔄 in Arbeit / PR offen · ⏳ offen · ⚠️ erledigt, aber Prozess verletzt
 
@@ -16,15 +16,15 @@
 
 | Ticket | Inhalt | Wer | GitHub-Issue | PR | Meilenstein | Status |
 |---|---|---|---|---|---|---|
-| ATOS-01 | Fix Issue #1 (Matching) | Malik | #6 (geschlossen) | – (direkt auf `main`: 37b137b) | Phase 1–2 (11.12.) | ⚠️ fertig, 15/15, **ohne PR/Review** |
-| ATOS-02 | Regressionsabdeckung | Malik | #7 | – (direkt auf `main`: a291c7b, Regressions-Panel 10/10) | Phase 1–2 (11.12.) | ⚠️ Teil erledigt, **ohne PR** |
-| ATOS-03 | Code-Qualität / Refactor | Malik | #10 | – | Phase 1–2 (11.12.) | ⏳ |
+| ATOS-01 | Fix Issue #1 (Matching) | Malik | #6 (geschlossen) | – (direkt auf `main`: 37b137b) | Phase 1–2 (11.12.) | ⚠️ fertig, 15/15, **ohne PR/Review** (#20) |
+| ATOS-02 | Regressionsabdeckung | Malik | #7 (geschlossen) | – (direkt auf `main`: a291c7b, Regressions-Ansicht 10/10) | Phase 1–2 (11.12.) | ⚠️ fertig, **ohne PR** |
+| ATOS-03 | Code-Qualität / Refactor | Malik | #10 (geschlossen) | – (direkt auf `main`: 1ba552c) | Phase 1–2 (11.12.) | ⚠️ fertig, **ohne PR** |
 | ATOS-04 | Robot-Suite verifizieren | Mehmet | #15 | – | Phase 1–2 (11.12.) | 🔄 Suite läuft (v1 11/4, v2 15/15); Reproduktion auf eigenem Rechner offen |
 | ATOS-05 | GitHub Actions CI | Mehmet | #16 | – | Phase 1–2 (11.12.) | 🔄 Workflow läuft (rot auf v1, grün auf v2); Review offen |
 | ATOS-06 | Vorher/Nachher-Evidenz, Traceability | Mehmet | #17 | – | Phase 3 (13.12.) | ⏳ `Evidence/v2/run2` + v2-Spalte in `traceability.md` |
 | ATOS-07 | Versionierung, ADR-01, Evidence Record | Imara | #3 (geschlossen) | #8 ✅ gemergt | Phase 1–2 (11.12.) | ✅ ADR-01 + Evidence Record auf `main`; ⏳ Tags fehlen |
-| ATOS-08 | KI-Nutzung, Contribution Summary | Imara | #4 (geschlossen) | #9 ✅ gemergt | Phase 3 (13.12.) | 🔄 Gerüst auf `main`; Einträge aller 4 fehlen (als *missing* markiert) |
-| ATOS-09 | README, Release-Entscheidung, Abgabe | Imara | #5 | #11 (Draft) | Submission (15.12.) | 🔄 Entwurf „needs another check“ |
+| ATOS-08 | KI-Nutzung, Contribution Summary | Imara | #4 (wieder offen) | #9 ✅ · #24 (Malik) | Phase 3 (13.12.) | 🔄 Malik ✅ (#21, Prompts fehlen) · Mehmet #22 ⏳ · Annika ⏳ · Imara ⏳ |
+| ATOS-09 | README, Release-Entscheidung, Abgabe | Imara | #5 | #11 (Draft) | Submission (15.12.) | 🔄 Entwurf „needs another check“, Demo-Kandidat 1ba552c |
 | ATOS-10 | Usability AC-02 (5 Erstnutzer) | Annika | #12 | #19 (Protokoll + Pilot) | Phase 3 (13.12.) | 🔄 Protokoll fertig; 5 echte Sessions bis 12.12. offen |
 | ATOS-11 | Folien (10–12, PDF) | Annika | #13 | – | Submission (15.12.) | ⏳ |
 | ATOS-12 | Demo-Skript + Generalprobe | Annika | #14 | – | Final Session (16.12.) | ⏳ |
@@ -35,18 +35,18 @@
 |---|---|---|---|
 | v1 (vorher) | `697324a` (= `Beforebug` 73a663a) | `v1-before-fix` ⏳ **fehlt** | 11 pass / 4 fail (CI 48277801734) |
 | v2 (Fix, Team-Entscheidung 09.12.) | `37b137b` (Malik) | `v2-after-fix` ⏳ nach Review | 15/15 (CI 48285847333, 48286419375) |
-| `main` | `a291c7b` (+ Regressions-Panel) → `1ba552c` (Refactor, gleiche Antworten) | – | CI grün |
+| **Demo-Version** (Malik, #23) | `1ba552c` (Fix + Regressions-Ansicht a291c7b + Refactor) | `v2-after-fix` ⏳ nach Review #20 | 15/15 (CI 48288480065, `Evidence/v2/demo-1ba552c`) |
 | verworfene Alternative | `67baeda` (Annika, Objekt/Kontext-Modell) | – | 15/15, siehe ADR-01 Option 2 |
 
 ### Nächste 5 Schritte (kritischer Pfad)
 
 1. ⏳ **Imara:** Tag `v1-before-fix` auf `697324a` setzen (GitHub → Releases → Draft a new release → Target 697324a).
-2. ⏳ **Mehmet:** Review von `697324a..37b137b` (+ a291c7b) als Kommentar auf PR #8, mit Bezug auf AC-01.
-3. 🔄 **Imara:** PR #8 und #9 ✅ gemergt. Nach dem Review Tag `v2-after-fix` auf `37b137b`. Demo-Version in `RELEASE_DECISION.md` festlegen (Kandidat: `a291c7b`).
+2. ⏳ **Mehmet:** Review von `697324a..1ba552c` mit Bezug auf AC-01 als Kommentar in **#20** (bis 11.12.).
+3. 🔄 **Imara:** PR #8 und #9 ✅ gemergt. Nach dem Review (#20) Tag `v2-after-fix` auf **`1ba552c`** (Demo-Version). Demo-Version in `RELEASE_DECISION.md` festlegen (Kandidat: `a291c7b`).
 4. ⏳ **Annika:** AC-02-Session mit 5 Erstnutzern bis 12.12. → `docs/verification/usability-AC-02.md`.
 5. ⏳ **Alle:** KI-Beispiel pro Person an Imara (PR #9) bis 13.12.
 
-> ⚠️ **Teamregel (I-4):** Am 09.12. wurde viermal direkt auf `main` gepusht (2df9d64/67baeda, 37b137b, a291c7b, 1ba552c). Jede weitere Änderung **nur über Branch + PR**, sonst verschiebt sich die Demo-Version und die Traceability-Kette bricht.
+> ⚠️ **Teamregel (I-4):** Am 09.12. wurde viermal direkt auf `main` gepusht (2df9d64/67baeda, 37b137b, a291c7b, 1ba552c). Malik hat in #23 zugesagt: ab jetzt nur Branch + PR + Review. Jede weitere Änderung **nur über Branch + PR**, sonst verschiebt sich die Demo-Version und die Traceability-Kette bricht.
 
 ---
 
@@ -250,7 +250,7 @@ Legende: ⏰ = Deadline · 🔗 = hängt ab von · ✔ = Definition of Done
 - [ ] 🔄 *(PR #9)* **G-1 Contribution Summary** (½ Seite): wer hat was gemacht, inkl. **ein KI-Beispiel pro Person**. Was hat die KI vorgeschlagen, was hat die Person geändert, wie wurde es geprüft? → Imara fügt zusammen. ⏰ 14.12.
 - [ ] **G-2 Reproduktion durch Teammitglied (L5 S. 14 Punkt 3):** Annika führt die Verify-Schritte aus dem README auf **ihrem eigenen Rechner** aus, ohne Hilfe. Klappt das nicht, ist das README noch nicht fertig. ⏰ 13.12.
 - [ ] **G-3 Kurze Session-5-Gruppen-PDF**, falls noch nicht abgegeben: beide Revisionen, Vorher/Nachher-Evidenz, Entscheidung (L5 S. 14 Punkt 4). Inhalt = Evidence Record + Release-Entscheidung.
-- [ ] **G-4 Tag:** Nach Review setzt Imara `v2-after-fix` auf **`37b137b`** (es gibt keinen Merge-Commit, weil der Fix direkt auf `main` kam). ⏰ 12.12.
+- [ ] **G-4 Tag:** Nach Review (#20) setzt Imara `v2-after-fix` auf die Demo-Version **`1ba552c`** (es gibt keinen Merge-Commit, weil die Änderungen direkt auf `main` kamen). ⏰ 12.12.
 - [ ] *(Optional, laut eurer Notiz „skip“)* individuelle Reflexion L5 S. 15 Punkt 01.
 
 ---
