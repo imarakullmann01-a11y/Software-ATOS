@@ -5,10 +5,10 @@
 | **Criterion (AC-02)** | ≥ 4 of 5 first-time users find the correct next action within 60 s without assistance |
 | **Quality characteristic** | ISO/IEC 25010 Interaction capability (learnability, operability) |
 | **Correct action** | Confirm process **P01** ("Request a laptop or hardware") via *Confirm & open tool* |
-| **Revision under test** | tag `v2-after-fix` – if not yet set: commit ID of `main` on the session day: `…` |
+| **Revision under test** | commit [`1ba552c`](https://github.com/imarakullmann01-a11y/Software-ATOS/commit/1ba552ca5a5d0a4c611202910ebf95a693a60b78) (demo version, current `main`) – replace with tag `v2-after-fix` once it is set |
 | **Date / place** | … |
 | **Moderator** | … (Annika) · **Note-taker:** … |
-| **Procedure source** | this file + `docs/verification/run-instruction.pdf` (section "Quality") |
+| **Procedure source** | this file only – `run-instruction.pdf` describes v1 and is outdated for this session |
 | **Preparation** | `usability-AC-02-simulated-pilot.md` (simulation, **not evidence**) |
 
 ## Quality scenario (Lecture 2)
