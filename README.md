@@ -30,7 +30,7 @@ Open [`prototype/index.html`](prototype/index.html) in any browser – no instal
 | --- | --- | --- |
 | v1 – before the fix | commit `697324a` (tag `Beforebug` = `73a663a`, tag `v1-before-fix` to be created) | 4 known defects D-1 – D-4 |
 | v2 – after the fix | commit `37b137b` on `main` (tag `v2-after-fix` after review) | D-1 – D-4 fixed |
-| **Demo version** | decided in [`RELEASE_DECISION.md`](docs/submission/RELEASE_DECISION.md) | open |
+| **Demo version** | commit `1ba552c` (fix + regression view + refactor), tag `v2-after-fix` after review | see [`RELEASE_DECISION.md`](docs/submission/RELEASE_DECISION.md) |
 
 To run an older version: `git checkout <tag or commit>` and open `prototype/index.html` again.
 
@@ -46,7 +46,7 @@ Open `results/report.html` for the result.
 | Revision | Expected result |
 | --- | --- |
 | v1 (`697324a`) | 15 tests, 11 passed, 4 failed (TC-10 – TC-13 = known defects of issue #1) |
-| v2 (`37b137b`, current `main`) | 15 tests, 15 passed |
+| v2 (`37b137b` fix, `1ba552c` demo version = current `main`) | 15 tests, 15 passed |
 
 TC-16 (AC-02) is a manual usability session and is not part of the automated suite.
 GitHub Actions ([workflow](.github/workflows/robot-tests.yml)) runs the same command on every push and pull request; the report is attached to each run under *Artifacts*. Details: [`tests/README.md`](tests/README.md).
@@ -68,6 +68,6 @@ GitHub Actions ([workflow](.github/workflows/robot-tests.yml)) runs the same com
 - Automated tests run in Chromium only; TC-08 and TC-15 inject test data in memory.
 
 ## Next steps
-1. Review the v2 change (`697324a..37b137b`), set tags `v1-before-fix` and `v2-after-fix`
+1. Review the v2 change (`697324a..1ba552c`, #20), set tags `v1-before-fix` and `v2-after-fix`
 2. Run the usability check (AC-02) with 5 participants on `v2-after-fix`
 3. Final submission 15.12.2026, 18:00 (course shared folder) · demo 16.12.2026
