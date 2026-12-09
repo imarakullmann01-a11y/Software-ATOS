@@ -182,22 +182,94 @@ const TESTS=[
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const FLOW=["Describe","Interpret","Match","Review","Continue"];
-function setFlow(n){$("flow").innerHTML=FLOW.map((f,i)=>`<div class="${i+1===n?"act":""}"><b>${i+1} ${f.toUpperCase()}</b>${["Enter a request in everyday language.","Detect intent and category.","Compare with verified records.","Show process, prerequisites and steps.","Confirm and open the mock tool."][i]}</div>`).join("");}
-function show(v){["Home","Cat","Ev"].forEach(k=>{$("v"+k).classList.toggle("hide",k!==v);$("n"+k).classList.toggle("on",k===v)});}
-$("nHome").onclick=()=>show("Home");$("nCat").onclick=()=>show("Cat");$("nEv").onclick=()=>show("Ev");
-$("examples").innerHTML='<span class="small" style="align-self:center">Try:</span>'+["I need a new laptop","I forgot my password","I want to book vacation","Outlook is not working"].map(x=>`<span class="chip" tabindex="0" role="button">${x}</span>`).join("");
-$("examples").querySelectorAll(".chip").forEach(c=>{const go=()=>{$("q").value=c.textContent;submit();};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}}});
-function catChips(){return `<div class="chips">${PROCESSES.map(p=>`<span class="chip" tabindex="0" role="button" data-id="${p.id}">${esc(p.category)}</span>`).join("")}</div>`;}
-function bindCat(root){root.querySelectorAll("[data-id]").forEach(c=>{const go=()=>{show("Home");renderRecord(PROCESSES.find(p=>p.id===c.dataset.id),null);};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}}});}
-$("catGrid").innerHTML=PROCESSES.map(p=>`<div class="kv"><span class="badge">${p.id}</span><b style="display:inline">${esc(p.category)}</b><div style="margin:8px 0">${esc(p.name)}</div><button class="sec" type="button" data-id="${p.id}">Open record</button></div>`).join("");
+
+const FLOW=[
+ ["Describe","Enter a request in everyday language."],
+ ["Interpret","Detect intent and category."],
+ ["Match","Compare with verified records."],
+ ["Review","Show process, prerequisites and steps."],
+ ["Continue","Confirm and open the mock tool."]
+];
+function setFlow(n){
+  $("flow").innerHTML=FLOW.map(([label,description],i)=>`
+    <div class="${i+1===n?"act":""}">
+      <b>${i+1} ${label.toUpperCase()}</b>${description}
+    </div>`).join("");
+}
+function show(view){
+  ["Home","Cat","Ev"].forEach(key=>{
+    $("v"+key).classList.toggle("hide",key!==view);
+    $("n"+key).classList.toggle("on",key===view);
+  });
+}
+["nHome","nCat","nEv"].forEach(buttonId=>{
+  $(buttonId).onclick=()=>show(buttonId==="nHome"?"Home":buttonId==="nCat"?"Cat":"Ev");
+});
+
+function bindAction(element,action){
+  element.onclick=action;
+  element.onkeydown=event=>{
+    if(event.key==="Enter"||event.key===" "){
+      event.preventDefault();
+      action();
+    }
+  };
+}
+
+function catChips(){
+  return `<div class="chips">${PROCESSES.map(p=>
+    `<span class="chip" tabindex="0" role="button" data-id="${p.id}">${esc(p.category)}</span>`
+  ).join("")}</div>`;
+}
+function bindCat(root){
+  root.querySelectorAll("[data-id]").forEach(element=>{
+    bindAction(element,()=>{
+      show("Home");
+      renderRecord(PROCESSES.find(p=>p.id===element.dataset.id),null);
+    });
+  });
+}
+function renderCategoryPrompt(message){
+  $("result").innerHTML=`
+    <div class="card">
+      <div class="banner warn">${message}</div>
+      <h3>Select a category</h3>${catChips()}
+    </div>`;
+  bindCat($("result"));
+}
+
+$("examples").innerHTML='<span class="small" style="align-self:center">Try:</span>'+
+  ["I need a new laptop","I forgot my password","I want to book vacation","Outlook is not working"]
+    .map(text=>`<span class="chip" tabindex="0" role="button">${esc(text)}</span>`).join("");
+$("examples").querySelectorAll(".chip").forEach(chip=>{
+  bindAction(chip,()=>{$("q").value=chip.textContent;submit();});
+});
+
+$("catGrid").innerHTML=PROCESSES.map(p=>`
+  <div class="kv">
+    <span class="badge">${p.id}</span>
+    <b style="display:inline">${esc(p.category)}</b>
+    <div style="margin:8px 0">${esc(p.name)}</div>
+    <button class="sec" type="button" data-id="${p.id}">Open record</button>
+  </div>`).join("");
 bindCat($("catGrid"));
+
 function submit(){
-  const requestText=$("q").value;const result=matchRequest(requestText);setFlow(2);
-  const out=$("result");
-  if(result.status==="match"){setFlow(3);renderRecord(result.best,result);return;}
-  const msg={empty:"Please enter a request first.",nomatch:"No verified match found for this request. Please rephrase it or select a category below. Atos Compass never invents instructions.",ambiguous:"Your request fits more than one process ("+(result.ranking?result.ranking.slice(0,2).map(x=>esc(x.p.category)).join(" / "):"")+"). Please rephrase it more specifically or select a category below."}[result.status];
-  out.innerHTML=`<div class="card"><div class="banner warn">${msg}</div><h3>Select a category</h3>${catChips()}</div>`;bindCat(out);
+  const result=matchRequest($("q").value);
+  setFlow(2);
+  if(result.status==="match"){
+    setFlow(3);
+    renderRecord(result.best,result);
+    return;
+  }
+  const msg={
+    empty:"Please enter a request first.",
+    nomatch:"No verified match found for this request. Please rephrase it or select a category below. Atos Compass never invents instructions.",
+    ambiguous:"Your request fits more than one process ("+
+      result.ranking.slice(0,2).map(x=>esc(x.p.category)).join(" / ")+
+      "). Please rephrase it more specifically or select a category below."
+  }[result.status];
+  renderCategoryPrompt(msg);
 }
 function renderRecord(processRecord,matchResult){
   setFlow(4);
@@ -213,7 +285,11 @@ function renderRecord(processRecord,matchResult){
    </div>
    <div class="row" style="margin-top:16px"><button class="pri" id="confirm" type="button">Confirm &amp; open tool</button><button class="sec" id="notMine" type="button">Not what I meant</button></div></div>`;
   $("confirm").onclick=()=>confirmAction(processRecord);
-  $("notMine").onclick=()=>{$("result").innerHTML=`<div class="card"><div class="banner warn">Okay – rephrase your request or select a category.</div>${catChips()}</div>`;bindCat($("result"));setFlow(1);$("q").focus();};
+  $("notMine").onclick=()=>{
+    renderCategoryPrompt("Okay – rephrase your request or select a category.");
+    setFlow(1);
+    $("q").focus();
+  };
   $("rec").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function confirmAction(p){
@@ -230,6 +306,14 @@ function confirmAction(p){
 $("form").addEventListener("submit",e=>{e.preventDefault();submit();});
 /* Evidence: functional */
 const REQ=["name","prerequisites","steps","tool"];
+function hasRequiredFields(processRecord){
+  return Boolean(processRecord&&REQ.every(field=>processRecord[field]&&processRecord[field].length));
+}
+function outcomeIds(result){
+  if(result.status==="match")return [result.best.id];
+  if(result.status==="ambiguous")return result.ranking.slice(0,2).map(item=>item.p.id);
+  return [];
+}
 const REGRESSION_TESTS=[
  ["R01","I need to claim my travel costs","ambiguous",["P05","P06"]],
  ["R02","Passwort gesperrt","match",["P02"]],
@@ -247,11 +331,12 @@ $("runTests").onclick=()=>{
   TESTS.forEach(([id,request,expectedId])=>{
     const result=matchRequest(request),processRecord=result.best;
     const actualId=processRecord?processRecord.id:"–";
-    const hasRequiredFields=Boolean(processRecord&&REQ.every(field=>processRecord[field]&&processRecord[field].length));
-    const pass=actualId===expectedId;
-    if(pass)correctIds++;
-    allFieldsPresent=allFieldsPresent&&hasRequiredFields;
-    rows+=`<tr><td>${id}</td><td>${esc(request)}</td><td>${expectedId}</td><td>${actualId}</td><td>${processRecord?esc(processRecord.name):"–"}</td><td>${hasRequiredFields?"yes":"no"}</td><td class="${pass&&hasRequiredFields?"pass":"fail"}">${pass&&hasRequiredFields?"PASS":"FAIL"}</td></tr>`;
+    const fieldsPresent=hasRequiredFields(processRecord);
+    const idMatches=actualId===expectedId;
+    const pass=idMatches&&fieldsPresent;
+    if(idMatches)correctIds++;
+    allFieldsPresent=allFieldsPresent&&fieldsPresent;
+    rows+=`<tr><td>${id}</td><td>${esc(request)}</td><td>${expectedId}</td><td>${actualId}</td><td>${processRecord?esc(processRecord.name):"–"}</td><td>${fieldsPresent?"yes":"no"}</td><td class="${pass?"pass":"fail"}">${pass?"PASS":"FAIL"}</td></tr>`;
   });
   const verdict=correctIds>=9&&allFieldsPresent;
   $("testOut").innerHTML=`<table><tr><th>ID</th><th>Request</th><th>Expected</th><th>Selected</th><th>Process name</th><th>Fields</th><th>Result</th></tr>${rows}</table><p><b>${correctIds}/10 correct IDs</b> – Decision: <span class="${verdict?"pass":"fail"}">${verdict?"PASS":"FAIL"}</span></p>`;
@@ -260,9 +345,7 @@ $("runRegression").onclick=()=>{
   let passed=0,rows="";
   REGRESSION_TESTS.forEach(([id,q,expectedStatus,expectedIds])=>{
     const result=matchRequest(q);
-    let actualIds=[];
-    if(result.status==="match")actualIds=[result.best.id];
-    else if(result.status==="ambiguous")actualIds=result.ranking.slice(0,2).map(item=>item.p.id);
+    const actualIds=outcomeIds(result);
     const expected=`${expectedStatus}${expectedIds.length?" · "+expectedIds.join(" / "):""}`;
     const actual=`${result.status}${actualIds.length?" · "+actualIds.join(" / "):""}`;
     const pass=expected===actual;
@@ -275,6 +358,7 @@ $("runRegression").onclick=()=>{
 /* Evidence: usability */
 let t0=null,tick=null;const runs=[];
 function fmt(ms){return (ms/1000).toFixed(1)+" s";}
+function isSuccessfulRun(run){return run.correct&&!run.helped&&run.ms<=60000;}
 $("tStart").onclick=()=>{t0=performance.now();clearInterval(tick);tick=setInterval(()=>{$("timer").textContent=fmt(performance.now()-t0)},100);$("helped").checked=false;$("tHint").textContent="Timer running – open Home and let the participant work.";};
 function stopTimer(action,correct){if(t0===null)return;clearInterval(tick);const ms=performance.now()-t0;t0=null;$("timer").textContent=fmt(ms);
   const helped=$("helped").checked;runs.push({ms,action,correct,helped});renderRuns();$("tHint").textContent="Run recorded.";}
@@ -282,8 +366,8 @@ $("tManual").onclick=()=>stopTimer("Wrong / no action",false);
 $("tReset").onclick=()=>{runs.length=0;t0=null;clearInterval(tick);$("timer").textContent="0.0 s";$("q").value="";$("result").innerHTML="";setFlow(1);renderRuns();$("tHint").textContent="Prototype reset.";show("Home");};
 function renderRuns(){
   if(!runs.length){$("usOut").innerHTML="";return;}
-  const succ=runs.filter(r=>r.correct&&!r.helped&&r.ms<=60000).length;
-  $("usOut").innerHTML=`<table><tr><th>#</th><th>Time</th><th>Selected action</th><th>Help</th><th>Success</th></tr>${runs.map((r,i)=>{const s=r.correct&&!r.helped&&r.ms<=60000;return `<tr><td>${i+1}</td><td>${fmt(r.ms)}</td><td>${esc(r.action)}</td><td>${r.helped?"yes":"no"}</td><td class="${s?"pass":"fail"}">${s?"yes":"no"}</td></tr>`}).join("")}</table>
+  const succ=runs.filter(isSuccessfulRun).length;
+  $("usOut").innerHTML=`<table><tr><th>#</th><th>Time</th><th>Selected action</th><th>Help</th><th>Success</th></tr>${runs.map((r,i)=>{const s=isSuccessfulRun(r);return `<tr><td>${i+1}</td><td>${fmt(r.ms)}</td><td>${esc(r.action)}</td><td>${r.helped?"yes":"no"}</td><td class="${s?"pass":"fail"}">${s?"yes":"no"}</td></tr>`}).join("")}</table>
   <p><b>${succ}/${runs.length}</b> successful (≤60 s, correct, no help)${runs.length>=5?` – Decision: <span class="${succ>=4?"pass":"fail"}">${succ>=4?"PASS":"FAIL"}</span>`:` – needs 5 participants (${5-runs.length} to go)`}</p>`;}
 setFlow(1);
 </script></body></html>
