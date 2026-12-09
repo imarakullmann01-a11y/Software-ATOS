@@ -21,16 +21,18 @@ Robot Framework suite or by manual review.
 - **AI generated:** **missing** (drafts in `archive/malik-drafts-2026-12-09/`)
 - **Revised / rejected:** **missing** — the v2 draft only added `.hide{display:none!important}` and still scored 11/4, so it was not used as the fix.
 - **Verified by:** Robot suite run on the drafts (11 passed / 4 failed).
+- **Fix 37b137b (chosen as v2, ADR-01 option 1):** AI involvement **missing**; commit message states
+  the four reported cases, all ten labelled requests and the full suite (15/15) were verified.
 
 ## Mehmet (tests, CI, review)
 - **AI generated:** **missing** (Robot suite `tests/compass.robot`, `tests/CompassBrowser.py`?)
 - **Revised / rejected:** **missing**
 - **Verified by:** **missing**
 
-## Annika (usability AC-02, slides, demo; v2 change in 2df9d64 / 67baeda)
+## Annika (usability AC-02, slides, demo; alternative fix 2df9d64 / 67baeda)
 - **AI generated:** **missing** — who/what generated the `strong`/`ctx` rule set and the regression panel?
 - **Revised / rejected:** **missing**
-- **Verified by:** CI runs 48279239283 and 48279905904 (15/15 passed). Human review of the diff still missing (see ADR-01).
+- **Verified by:** CI runs 48279239283 and 48279905904 (15/15 passed). Rejected as v2 in favour of the smaller change 37b137b (ADR-01 option 2).
 
 ## Rules we followed
 1. No AI output is merged without a human reading the diff.
