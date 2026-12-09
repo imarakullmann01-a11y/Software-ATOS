@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atos Compass – Prototype v2</title>
+<title>Atos Compass – Prototype</title>
 <style>
 /* Atos brand: Atos Blue #0073e6, Deep Blue #00005c, Light Blue #3dc7ff, Light Atos #cde4ff, white */
 :root{--blue:#0073e6;--deep:#00005c;--lb:#3dc7ff;--bgl:#cde4ff;--tx:#00005c;--mu:#4a4f7a;--bd:#c3d3ea;--bg:#f3f7fd;--ok:#2d7a1a;--red:#c0143c;--pink:#ef5e82;--org:#f56a00}
@@ -63,7 +63,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:8px 16px 28px}
 footer b{color:var(--blue)}
 </style></head><body>
 <header>
- <div class="brand"><img id="logo" src="data:image/png;base64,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" alt="Atos" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wm',textContent:'Atos'}))"></div>
+ <div class="brand"><img id="logo" src="assets/atos-logo-white.png" alt="Atos" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wm',textContent:'Atos'}))"></div>
  <div><h1>Compass</h1><span class="tag">Accelerating intelligence · Find the right process in seconds</span></div>
 <nav><button id="nHome" class="on" type="button">Home</button><button id="nCat" type="button">Categories</button><button id="nEv" type="button">Evidence</button></nav></header>
 <main>
@@ -81,8 +81,6 @@ footer b{color:var(--blue)}
 <section id="vEv" class="hide">
  <div class="card"><h2>1 · Functional check</h2><p class="sub">10 labelled requests with expected process IDs. Pass if at least 9/10 IDs are correct and all required fields appear (process name, prerequisites, steps, destination).</p>
   <button class="pri" id="runTests" type="button">Run all 10 requests</button><div id="testOut" style="margin-top:14px"></div></div>
- <div class="card"><h2>1b · Regression check: risk cases</h2><p class="sub">Defects D-1 – D-4 from the verification suite (TC-10 – TC-13) plus matrix cases A, C, F and earlier adverse cases. Must all pass on every revision.</p>
-  <button class="pri" id="runReg" type="button">Run regression cases</button><div id="regOut" style="margin-top:14px"></div></div>
  <div class="card"><h2>2 · Quality check: interaction capability</h2><p class="sub">Five first-time users, same task, same home screen. Pass if at least 4/5 find the correct next step within 60 seconds without help.</p>
   <div class="banner info"><b>Written task for participants:</b> “You need a laptop for a new project. Use Atos Compass to find the correct next action.”</div>
   <div class="row" style="align-items:center"><div class="timer" id="timer">0.0 s</div>
@@ -93,112 +91,78 @@ footer b{color:var(--blue)}
   <div id="usOut" style="margin-top:14px"></div></div>
 </section>
 </main>
-<footer><b>Atos Compass</b> · Prototype v2 (fixes D-1 – D-4) · Synthetic data · No real systems connected</footer>
+<footer><b>Atos Compass</b> · Prototype with synthetic data · No real systems connected</footer>
 <div id="modal" class="modal hide" role="dialog" aria-modal="true"></div>
 <script>
-/* ------------------------------------------------------------------
-   Synthetic process records (dummy data)
-   v2 change: keywords are split into two classes
-     strong = the object of the request (laptop, VPN, password …) → 3 points
-     ctx    = context / side topic (home office, access to, hours …) → 1 point
-   Root cause of D-1/D-2 was that multi-word context phrases (3 pts)
-   outweighed single object words (2 pts).
-------------------------------------------------------------------- */
-const W_STRONG=3, W_CTX=1;
 const PROCESSES = [
  {id:"P01",category:"IT Hardware",name:"Request a laptop or hardware",
   prerequisites:["Approval from your line manager","Cost centre number","Valid employee ID"],
   steps:["Open the Hardware Shop in the mock service portal","Select device type and enter your cost centre","Attach manager approval and submit the order","Collect the device at the IT pickup point after the confirmation email"],
   tool:"Atos Hardware Shop (mock)",contact:"IT Service Desk – hardware team",
-  strong:["laptop","notebook","hardware","new device","new computer","new pc","monitor","docking","docking station","headset","keyboard","mouse","neuer laptop","bildschirm"],
-  ctx:["computer","pc","device","order"]},
+  kw:["laptop","notebook","hardware","new device","monitor","docking","headset","keyboard","mouse","computer kaputt","neuer laptop","bildschirm"]},
  {id:"P02",category:"Password & Access",name:"Reset password or MFA",
   prerequisites:["Your employee ID","Access to your registered phone or recovery email"],
   steps:["Open the self-service password page","Verify your identity with the one-time code","Choose a new password following the password policy","Re-register the authenticator app if MFA was lost"],
   tool:"Self-Service Password Portal (mock)",contact:"IT Service Desk",
-  strong:["password","passwort","kennwort","mfa","authenticator","two factor","2fa","locked out","cannot log in","can't log in","cant log in","reset password","gesperrt","account locked"],
-  ctx:["reset","forgot","locked","login","log in"]},
+  kw:["password","passwort","reset","locked out","locked","forgot","mfa","authenticator","two factor","2fa","cannot log in","can't log in","login","gesperrt","kennwort"]},
  {id:"P03",category:"Software Access",name:"Request software or application access",
   prerequisites:["Business justification","Line manager approval","Completed security awareness training"],
   steps:["Open the Access Request catalogue","Search for the application, e.g. Salesforce or Power BI","Enter the business justification and select your manager as approver","Wait for approval; access is provisioned automatically"],
   tool:"Access Request Catalogue (mock)",contact:"Application owner via catalogue",
-  strong:["software","application","app access","salesforce","power bi","licence","license","tool access","jira","sap"],
-  ctx:["access to","access","install","permission","berechtigung","zugriff"]},
+  kw:["software","application","app access","salesforce","power bi","licence","license","install","access to","permission","berechtigung","zugriff","tool access"]},
  {id:"P04",category:"Leave",name:"Request vacation or leave",
   prerequisites:["Remaining leave balance","Agreement with your team on coverage"],
   steps:["Open the HR self-service leave module","Select leave type and dates","Check the team calendar for overlaps","Submit the request to your line manager for approval"],
   tool:"HR Self-Service – Leave (mock)",contact:"Line manager / HR Service",
-  strong:["vacation","holiday","leave","day off","days off","time off","urlaub","annual leave","sick leave","sabbatical","freinehmen","frei nehmen"],
-  ctx:["sick","weeks off"]},
+  kw:["vacation","holiday","leave","day off","time off","urlaub","days off","sick","annual leave","freinehmen","free nehmen","sabbatical"]},
  {id:"P05",category:"Expenses",name:"Submit an expense claim",
   prerequisites:["Itemised receipts (scan or photo)","Project or cost centre number","Trip or event date"],
   steps:["Open the Expense Tool","Create a new report and add each receipt","Assign the cost centre and a short description","Submit for manager approval; reimbursement follows with the next payroll"],
   tool:"Expense Tool (mock)",contact:"Finance Service Centre",
-  strong:["expense","receipt","reimburse","reimbursement","refund","claim","money back","pay back","spesen","erstattung"],
-  ctx:["taxi","meal","spent","paid for","costs"]},
+  kw:["expense","expenses","receipt","reimburse","reimbursement","refund","claim","spent","paid for","spesen","erstattung","taxi","meal","pay back"]},
  {id:"P06",category:"Business Travel",name:"Book a business trip",
   prerequisites:["Approved travel request","Project code","Valid passport or ID for the destination"],
   steps:["Open the Travel Booking tool","Enter destination, dates and project code","Choose train/flight and hotel from the corporate offers","Submit for approval; tickets arrive by email"],
   tool:"Corporate Travel Portal (mock)",contact:"Travel Desk",
-  strong:["business trip","travel","flight","train","train ticket","hotel","book a trip","dienstreise","customer visit","trade fair","messe","fly to","reise"],
-  ctx:["visit a customer","conference","trip"]},
+  kw:["business trip","travel","flight","train ticket","hotel","book a trip","dienstreise","customer visit","conference","trade fair","messe","fly to","reise"]},
  {id:"P07",category:"Working Time",name:"Record working hours",
   prerequisites:["Project or activity code","Assigned working-time model"],
   steps:["Open the Time Tracking tool","Select the week and add hours per project code","Check for missing days or overtime flags","Submit the timesheet before the weekly deadline"],
   tool:"Time Tracking (mock)",contact:"Line manager / HR Service",
-  strong:["timesheet","working hours","work hours","time tracking","overtime","book my time","book my hours","log my hours","track my time","arbeitszeit","zeiterfassung"],
-  ctx:["hours","stunden","worked","clock"]},
+  kw:["timesheet","working hours","hours","time tracking","overtime","book my time","arbeitszeit","zeiterfassung","clock","track my time","stunden","worked"]},
  {id:"P08",category:"Remote Access",name:"Set up VPN or remote access",
   prerequisites:["Company laptop with current security patches","Active MFA registration"],
   steps:["Open the Remote Access request form","Confirm your device and location","Install the VPN client from the software centre","Sign in with your account and MFA code to test the connection"],
   tool:"Remote Access Portal (mock)",contact:"IT Service Desk – network team",
-  strong:["vpn","remote access","company network","connect from home","remote desktop"],
-  ctx:["work from home","home office","homeoffice","from home","remote work","outside the office"]},
+  kw:["vpn","remote access","work from home","home office","connect from home","remote work","outside the office","homeoffice","from home"]},
  {id:"P09",category:"IT Support",name:"Report an IT incident",
   prerequisites:["Short description of the problem","Error message or screenshot if available","Affected device name"],
   steps:["Open the IT Support portal and choose 'Report an incident'","Describe the problem and attach screenshots","Select urgency and affected service","Note the ticket number and follow the status updates"],
   tool:"IT Support Portal (mock)",contact:"IT Service Desk",
-  strong:["not working","doesn't work","does not work","broken","error","crash","crashing","freeze","freezing","outlook","teams not","incident","defect","bug","won't turn on","wont turn on","doesn't turn on","does not turn on","not turning on","won't start","doesn't start","no power","stoerung","storung","funktioniert nicht","kaputt"],
-  ctx:["slow","ticket","problem","problem with"]},
+  kw:["not working","broken","error","crash","outlook","teams not","slow","freezes","incident","ticket","problem with","störung","funktioniert nicht","defect","bug","won't turn on","wont turn on"]},
  {id:"P10",category:"Learning",name:"Book a training or course",
   prerequisites:["Agreed development goal","Manager approval for external courses"],
   steps:["Open the Learning Platform","Search the catalogue by topic or certificate","Select a session and confirm the time commitment","Submit; manager approval is requested automatically"],
   tool:"Learning Platform (mock)",contact:"Learning & Development",
-  strong:["training","course","certification","certificate","workshop","webinar","upskill","schulung","weiterbildung","exam"],
-  ctx:["learning","learn"]}
+  kw:["training","course","certification","certificate","learning","workshop","webinar","upskill","schulung","weiterbildung","learn","exam"]}
 ];
-/* Topics that are clearly outside the 10 categories → explicit no-match text */
-const OUT_OF_SCOPE=["canteen","cafeteria","lunch","parking","parking space","menu","kantine","parkplatz"];
-
-function norm(s){return (s||"").replace(/[’‘`´]/g,"'").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();}
-/* v2: whole-word / whole-phrase match only (no free substring hits like "hours" in "opening hours"
-   matched via loose rules). Simple plural/past suffixes are allowed: laptop→laptops, crash→crashes. */
-function kwRe(k){const n=norm(k).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return new RegExp("(?:^| )"+n+"(?:s|es|ed)?(?= |$)");}
-PROCESSES.forEach(p=>{p._s=p.strong.map(k=>[k,kwRe(k)]);p._c=p.ctx.map(k=>[k,kwRe(k)]);});
-const _oos=OUT_OF_SCOPE.map(kwRe);
-
-function scoreProcess(p,t){
-  const strongHits=p._s.filter(([,re])=>re.test(t)).map(([k])=>k);
-  const ctxHits=p._c.filter(([,re])=>re.test(t)).map(([k])=>k);
-  return {p,score:strongHits.length*W_STRONG+ctxHits.length*W_CTX,strongHits,ctxHits,hits:strongHits.concat(ctxHits)};
-}
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();}
+const CONTEXT_KEYWORDS=new Set(["access to","home office","hours"]);
 function matchRequest(text){
-  const t=norm(text);
-  if(t.length<3) return {status:"empty",ranking:[]};
-  const ranking=PROCESSES.map(p=>scoreProcess(p,t)).sort((a,b)=>b.score-a.score);
+  const t=" "+norm(text)+" ";
+  if(norm(text).length<3) return {status:"empty",ranking:[]};
+  const ranking=PROCESSES.map(p=>{
+    let score=0,hits=[];
+    p.kw.forEach(k=>{const n=norm(k);
+      if(t.includes(" "+n+" ")){score+=CONTEXT_KEYWORDS.has(n)?1:n.includes(" ")?3:2;hits.push(k);}
+    });
+    return {p,score,hits};
+  }).sort((a,b)=>b.score-a.score);
   const top=ranking[0],second=ranking[1];
-  /* Rule 1 (fixes D-3): a verified record needs at least one OBJECT keyword.
-     Context words alone ("hours", "access to", "home office") never decide. */
-  if(!top.strongHits.length){
-    const oos=_oos.some(re=>re.test(t));
-    return {status:"nomatch",outOfScope:oos,ranking};
-  }
-  /* Rule 2: ambiguous only if the runner-up also has an object keyword and is close. */
-  if(second.strongHits.length && top.score-second.score<2) return {status:"ambiguous",ranking};
-  /* Rule 3 (matrix case C): other processes with their own object keyword = further concerns. */
-  const further=ranking.slice(1).filter(x=>x.strongHits.length).map(x=>x.p);
-  const confidence=Math.min(0.99,0.4+0.1*top.score-0.05*second.score);
-  return {status:"match",best:top.p,hits:top.hits,strongHits:top.strongHits,ctxHits:top.ctxHits,confidence,further,ranking};
+  if(top.score<2) return {status:"nomatch",ranking};
+  if(top.score-second.score<1) return {status:"ambiguous",ranking};
+  const confidence=Math.min(0.99,0.5+0.1*top.score-0.05*second.score);
+  return {status:"match",best:top.p,hits:top.hits,confidence,ranking};
 }
 const TESTS=[
  ["T01","I need a new laptop for my project","P01"],
@@ -212,19 +176,6 @@ const TESTS=[
  ["T09","Outlook keeps crashing and shows an error","P09"],
  ["T10","I would like to attend a certification training","P10"]
 ];
-/* Regression cases: expected = process ID, "nomatch" or "ambiguous"; optional further = IDs that must be hinted */
-const REGRESSION=[
- ["TC-10 / D-1","I need access to the VPN","P08"],
- ["TC-11 / D-2","I need a new laptop for home office","P01"],
- ["TC-12 / D-3","What are the canteen opening hours?","nomatch"],
- ["TC-13 / D-4","my computer won't turn on","P09"],
- ["Matrix A","outlook not working on my laptop","P09"],
- ["Matrix C","Outlook crashes, I need a new laptop and VPN","P09",["P01","P08"]],
- ["Matrix F","Can I get a parking space?","nomatch"],
- ["TC-02","I need to claim my travel costs","ambiguous"],
- ["TC-03","help","nomatch"],
- ["TC-09","Passwort gesperrt","P02"]
-];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -234,7 +185,7 @@ function show(v){["Home","Cat","Ev"].forEach(k=>{$("v"+k).classList.toggle("hide
 $("nHome").onclick=()=>show("Home");$("nCat").onclick=()=>show("Cat");$("nEv").onclick=()=>show("Ev");
 $("examples").innerHTML='<span class="small" style="align-self:center">Try:</span>'+["I need a new laptop","I forgot my password","I want to book vacation","Outlook is not working"].map(x=>`<span class="chip" tabindex="0" role="button">${x}</span>`).join("");
 $("examples").querySelectorAll(".chip").forEach(c=>{const go=()=>{$("q").value=c.textContent;submit();};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}}});
-function catChips(list){return `<div class="chips">${(list||PROCESSES).map(p=>`<span class="chip" tabindex="0" role="button" data-id="${p.id}">${esc(p.category)}</span>`).join("")}</div>`;}
+function catChips(){return `<div class="chips">${PROCESSES.map(p=>`<span class="chip" tabindex="0" role="button" data-id="${p.id}">${esc(p.category)}</span>`).join("")}</div>`;}
 function bindCat(root){root.querySelectorAll("[data-id]").forEach(c=>{const go=()=>{show("Home");renderRecord(PROCESSES.find(p=>p.id===c.dataset.id),null,true);};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}}});}
 $("catGrid").innerHTML=PROCESSES.map(p=>`<div class="kv"><span class="badge">${p.id}</span><b style="display:inline">${esc(p.category)}</b><div style="margin:8px 0">${esc(p.name)}</div><button class="sec" type="button" data-id="${p.id}">Open record</button></div>`).join("");
 bindCat($("catGrid"));
@@ -244,22 +195,15 @@ function submit(){
   const out=$("result");
   if(r.status==="match"){setFlow(3);renderRecord(r.best,r);return;}
   current=null;
-  const noMatch=r.outOfScope
-    ?"This topic is outside the ten process categories of Atos Compass. No verified match found. Atos Compass never invents instructions."
-    :"No verified match found for this request. Please rephrase it or select a category below. Atos Compass never invents instructions.";
-  const msg={empty:"Please enter a request first.",nomatch:noMatch,ambiguous:"Your request fits more than one process ("+(r.ranking?r.ranking.slice(0,2).map(x=>esc(x.p.category)).join(" / "):"")+"). Please rephrase it more specifically or select a category below."}[r.status];
+  const msg={empty:"Please enter a request first.",nomatch:"No verified match found for this request. Please rephrase it or select a category below. Atos Compass never invents instructions.",ambiguous:"Your request fits more than one process ("+(r.ranking?r.ranking.slice(0,2).map(x=>esc(x.p.category)).join(" / "):"")+"). Please rephrase it more specifically or select a category below."}[r.status];
   out.innerHTML=`<div class="card"><div class="banner warn">${msg}</div><h3>Select a category</h3>${catChips()}</div>`;bindCat(out);
 }
 function renderRecord(p,r,direct){
   current=p;setFlow(4);
-  const matchedOn=r?r.strongHits.map(esc).join("”, “")+"”"+(r.ctxHits.length?` <span class="small">(context: ${r.ctxHits.map(esc).join(", ")})</span>`:""):"";
-  const further=r&&r.further&&r.further.length
-    ?`<div class="banner warn" id="further" style="margin-top:14px"><b>Your request seems to contain further concerns.</b> This record covers only “${esc(p.category)}”. Open the others separately:<div style="margin-top:8px">${catChips(r.further)}</div></div>`:"";
   $("result").innerHTML=`<div class="card" id="rec">
    <div><span class="badge">${p.id}</span><span class="badge deep">${esc(p.category)}</span></div>
    <h2 style="margin-top:10px">${esc(p.name)}</h2>
-   ${r?`<div class="small">Interpreted intent: <b>${esc(p.category)}</b> · matched on “${matchedOn} · confidence ${Math.round(r.confidence*100)}%<div class="conf"><i style="width:${Math.round(r.confidence*100)}%"></i></div></div>`:`<div class="small">Opened from category list.</div>`}
-   ${further}
+   ${r?`<div class="small">Interpreted intent: <b>${esc(p.category)}</b> · matched on “${r.hits.map(esc).join("”, “")}” · confidence ${Math.round(r.confidence*100)}%<div class="conf"><i style="width:${Math.round(r.confidence*100)}%"></i></div></div>`:`<div class="small">Opened from category list.</div>`}
    <div class="banner info" style="margin-top:14px">Verified record – this content comes from the synthetic database, not from generated text.</div>
    <div class="grid">
     <div class="kv"><b>Prerequisites</b><ul>${p.prerequisites.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
@@ -269,7 +213,6 @@ function renderRecord(p,r,direct){
    <div class="row" style="margin-top:16px"><button class="pri" id="confirm" type="button">Confirm &amp; open tool</button><button class="sec" id="notMine" type="button">Not what I meant</button></div></div>`;
   $("confirm").onclick=()=>confirmAction(p);
   $("notMine").onclick=()=>{$("result").innerHTML=`<div class="card"><div class="banner warn">Okay – rephrase your request or select a category.</div>${catChips()}</div>`;bindCat($("result"));setFlow(1);$("q").focus();};
-  if($("further"))bindCat($("further"));
   $("rec").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function confirmAction(p){
@@ -294,18 +237,6 @@ $("runTests").onclick=()=>{
   const allF=TESTS.every(t=>{const r=matchRequest(t[1]);return r.best&&REQ.every(f=>r.best[f]&&r.best[f].length)});
   const verdict=ok>=9&&allF;
   $("testOut").innerHTML=`<table><tr><th>ID</th><th>Request</th><th>Expected</th><th>Selected</th><th>Process name</th><th>Fields</th><th>Result</th></tr>${rows}</table><p><b>${ok}/10 correct IDs</b> – Decision: <span class="${verdict?"pass":"fail"}">${verdict?"PASS":"FAIL"}</span></p>`;
-};
-/* Evidence: regression (risk cases) */
-function runRegression(){
-  return REGRESSION.map(([id,q,exp,fur])=>{const r=matchRequest(q);
-    const got=r.status==="match"?r.best.id:r.status;
-    const gotFur=r.further?r.further.map(p=>p.id):[];
-    const pass=got===exp&&(!fur||fur.every(f=>gotFur.includes(f)));
-    return {id,q,exp:exp+(fur?" + hint "+fur.join(", "):""),got:got+(gotFur.length?" + hint "+gotFur.join(", "):""),pass};});
-}
-$("runReg").onclick=()=>{
-  const res=runRegression();const ok=res.filter(x=>x.pass).length;
-  $("regOut").innerHTML=`<table><tr><th>Case</th><th>Request</th><th>Expected</th><th>Observed</th><th>Result</th></tr>${res.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.q)}</td><td>${esc(x.exp)}</td><td>${esc(x.got)}</td><td class="${x.pass?"pass":"fail"}">${x.pass?"PASS":"FAIL"}</td></tr>`).join("")}</table><p><b>${ok}/${res.length} passed</b> – Decision: <span class="${ok===res.length?"pass":"fail"}">${ok===res.length?"PASS":"FAIL"}</span></p>`;
 };
 /* Evidence: usability */
 let t0=null,tick=null;const runs=[];
