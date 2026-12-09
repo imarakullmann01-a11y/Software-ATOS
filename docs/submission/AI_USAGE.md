@@ -19,7 +19,7 @@ Robot Framework suite or by manual review.
 
 ## Malik (driver, fix issue #1)
 *Source: Malik's answer in issue #21 (09.12.2026), summarised.*
-- **AI tool:** GitHub Copilot (Copilot SDK in VS Code). **Prompts: missing** – announced in #21 but not included yet.
+- **AI tool:** GitHub Copilot (Copilot SDK in VS Code). **Prompts: missing** – #21 says "the following texts are the original task prompts", but no prompt text follows (checked 09.12.2026, 12:55).
 - **AI generated:**
   - `37b137b` fix: one shared keyword list with reduced weight for "access to", "home office", "hours";
     whole-word matching; "won't turn on" added to P09. Malik notes the diff was broader than described:
@@ -28,7 +28,7 @@ Robot Framework suite or by manual review.
   - `1ba552c` refactor: clearer names, single normalisation, unused state removed.
 - **Revised / rejected:** the AI proposed switching to event delegation and adding extra input-type checks
   during the refactor → **not implemented**, because the text inputs and the existing empty/short-input
-  boundaries did not need it and it would have widened the refactor. *(Open: Malik to confirm that this was his own decision.)*
+  boundaries did not need it and it would have widened the refactor. Malik states this as his own decision (#21: "I decided not to implement").
 - **Verified by:** locally – Evidence view 10/10, regression table 10/10 (0 FAIL), Robot suite 15/15
   (`python -m robot --outputdir <temp> tests`), category navigation and browser console checked.
   Malik did not check CI himself; it is green: [run 48288480065](https://github.com/imarakullmann01-a11y/Software-ATOS/actions/runs/48288480065) on 1ba552c.
