@@ -18,11 +18,22 @@ Robot Framework suite or by manual review.
 - **Verified by:** CI run 48277801734 reproduced the expected v1 result (11 passed / 4 failed); PR #2 reviewed before merge.
 
 ## Malik (driver, fix issue #1)
-- **AI generated:** **missing** (drafts in `archive/malik-drafts-2026-12-09/`)
-- **Revised / rejected:** **missing** — the v2 draft only added `.hide{display:none!important}` and still scored 11/4, so it was not used as the fix.
-- **Verified by:** Robot suite run on the drafts (11 passed / 4 failed).
-- **Fix 37b137b (chosen as v2, ADR-01 option 1):** AI involvement **missing**; commit message states
-  the four reported cases, all ten labelled requests and the full suite (15/15) were verified.
+*Source: Malik's answer in issue #21 (09.12.2026), summarised.*
+- **AI tool:** GitHub Copilot (Copilot SDK in VS Code). **Prompts: missing** – announced in #21 but not included yet.
+- **AI generated:**
+  - `37b137b` fix: one shared keyword list with reduced weight for "access to", "home office", "hours";
+    whole-word matching; "won't turn on" added to P09. Malik notes the diff was broader than described:
+    it also removed the out-of-scope text, the "further concerns" hint, the earlier regression view and changed the logo path.
+  - `a291c7b`: ten regression inputs with expected/actual/PASS-FAIL view; original ten requests and 9/10 rule unchanged.
+  - `1ba552c` refactor: clearer names, single normalisation, unused state removed.
+- **Revised / rejected:** the AI proposed switching to event delegation and adding extra input-type checks
+  during the refactor → **not implemented**, because the text inputs and the existing empty/short-input
+  boundaries did not need it and it would have widened the refactor. *(Open: Malik to confirm that this was his own decision.)*
+- **Verified by:** locally – Evidence view 10/10, regression table 10/10 (0 FAIL), Robot suite 15/15
+  (`python -m robot --outputdir <temp> tests`), category navigation and browser console checked.
+  Malik did not check CI himself; it is green: [run 48288480065](https://github.com/imarakullmann01-a11y/Software-ATOS/actions/runs/48288480065) on 1ba552c.
+- **Engineering judgment visible:** Malik corrected his own first commit description, which understated the change.
+- Earlier drafts in `archive/malik-drafts-2026-12-09/` (v2 draft only added `.hide{display:none!important}`, still 11/4) were not used.
 
 ## Mehmet (tests, CI, review)
 - **AI generated:** **missing** (Robot suite `tests/compass.robot`, `tests/CompassBrowser.py`?)

@@ -49,7 +49,8 @@ The core problem: the **context** of a request ("access to", "home office") outw
 - Regression: TC-01 – TC-09, TC-14, TC-15 still pass.
 - Risk: only three context keywords are down-weighted. A new generic phrase (e.g. "from home")
   can cause the same defect again → each new keyword must be checked against `CONTEXT_KEYWORDS`.
-- 37b137b removed the in-page regression panel "1b" and the embedded logo that 67baeda had added;
+- 37b137b also removed the out-of-scope text, the "further concerns" hint, the in-page regression panel "1b" and the embedded logo that 67baeda had added (confirmed by Malik in #21); a new regression view followed in a291c7b;
   the logo path `assets/atos-logo-white.png` does not exist (same as in v1), so the header shows the text fallback.
-- Open: a second team member must review the diff `697324a..37b137b` before tag `v2-after-fix` is set.
+- Demo version: `1ba552c` (regression view a291c7b + refactor 1ba552c on top of the fix, same matching results; confirmed by Malik in #23).
+- Open: a second team member must review the diff `697324a..1ba552c` (#20) before tag `v2-after-fix` is set on `1ba552c`.
 - Open: whether AI generated either fix is recorded in `AI_USAGE.md` (ATOS-08).
