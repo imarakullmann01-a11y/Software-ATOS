@@ -14,7 +14,7 @@
 |---|---|---|---|
 | A1 | Team 3–4 Personen, KI-Coding-Assistent, **ein** Core-Workflow (Projekt S. 2) | ✅ Atos Compass, 4 Personen, Workflow *Describe → Interpret → Match → Review → Continue* | – |
 | A2 | ≥ 2 Use Cases, 1 Core-Workflow, 2 testbare Akzeptanzkriterien (S. 4) | ✅ UC1, UC2, AC-01, AC-02 | – |
-| A3 | Lauffähige erste Version (S. 4) | ✅ `prototyp1/index.html` – **aber kein Git-Tag `v1-before-fix`** | Imara |
+| A3 | Lauffähige erste Version (S. 4) | ✅ `prototype/index.html` – **aber kein Git-Tag `v1-before-fix`** | Imara |
 | A4 | Ein Issue/Feedback, das zu einer sinnvollen Änderung führt (S. 4) | 🟡 Issue #1 existiert, **Fix fehlt** | Malik |
 | A5 | Prototyp **vorher und nachher** zeigen (S. 4) | ❌ es gibt nur v1 | Malik + Mehmet |
 | A6 | Wiederholbarer Check, verknüpft mit einem AC (S. 4) | 🟡 Robot-Suite existiert lokal (2 Läufe), **CI ist kaputt** | Mehmet |
@@ -36,17 +36,17 @@ Bewertung (S. 9): 20 % Problem & Scope · **35 % Verifikation & Evidenz** · 25 
 
 | # | Problem | Beleg | Folge |
 |---|---|---|---|
-| P1 | **`.github/workflows/robot-tests.yml` ist leer** | Datei hat 0 Zeichen; die Actions-Runs zu `c6f0db5` und `dfef05c` sind beide *failure* | „GitHub Actions runs the same tests on every push“ im README stimmt nicht. Tool 2 liefert keine Evidenz. |
-| P2 | **Zwei verschiedene Testsuiten, keine läuft im Repo** | `Tests/` nutzt SeleniumLibrary und erwartet `${EXECDIR}/index.html`, die Datei liegt aber in `prototyp1/`. Die neue Suite (16 TCs, Playwright, `CompassBrowser.py`) steckt nur in `07.12.26/Compass_Verification_Suite.zip`. | Kein reproduzierbarer Lauf aus dem Repo heraus |
+| P1 ✅ erledigt 09.12. | **`.github/workflows/robot-tests.yml` ist leer** | Datei hat 0 Zeichen; die Actions-Runs zu `c6f0db5` und `dfef05c` sind beide *failure* | „GitHub Actions runs the same tests on every push“ im README stimmt nicht. Tool 2 liefert keine Evidenz. |
+| P2 ✅ erledigt 09.12. | **Zwei verschiedene Testsuiten, keine läuft im Repo** | `Tests/` nutzt SeleniumLibrary und erwartet `${EXECDIR}/index.html`, die Datei liegt aber in `prototyp1/`. Die neue Suite (16 TCs, Playwright, `CompassBrowser.py`) steckt nur in `07.12.26/Compass_Verification_Suite.zip`. | Kein reproduzierbarer Lauf aus dem Repo heraus |
 | P3 | **Tag heißt anders als in den Dokumenten** | Es gibt nur den Tag `Beforebug` (Commit `73a663a`, enthält genau die getestete `index.html`). README, Run Instruction und Verification Suite nennen aber `v1-before-fix`. | Reviewer findet die genannte Version nicht → Tag `v1-before-fix` auf denselben Commit zusätzlich setzen |
-| P4 | **Fix für Issue #1 fehlt** (D-1 VPN→P03, D-2 Laptop+Home-Office→P08) | `matchRequest()` in `prototyp1/index.html`: Mehrwort-Keyword = 3 Punkte, Einzelwort = 2 | Kern der Bewertung („meaningful change“) fehlt |
+| P4 | **Fix für Issue #1 fehlt** (D-1 VPN→P03, D-2 Laptop+Home-Office→P08) | `matchRequest()` in `prototype/index.html`: Mehrwort-Keyword = 3 Punkte, Einzelwort = 2 | Kern der Bewertung („meaningful change“) fehlt |
 | P5 | D-3 („hours“ als Teilstring → P07) und D-4 („computer won't turn on“ → kein Treffer) offen | Verification Suite S. 3 | Optional, aber gute Regressionstests |
-| P6 | Run Instruction nur als `prototyp1/workflow.pdf` | `Tests/workflow.robot` verweist auf `docs/run-instruction.md`, die Datei gibt es nicht. Inhalt (inkl. Aufgabenkarte für 5 Nutzer) steckt in `prototyp1/workflow.pdf`. | Verweis anpassen oder PDF nach `docs/run-instruction.pdf` verschieben |
-| P7 | Platzhalter-Dateien | `Tests/decdedd`, `Evidence/ewlelwkew`, `07.12.26/results/ss`, `07.12.26/tests/dwdw`, `docs/Assignment-1/Assignment-1/read.me/hh` | wirkt unordentlich, verwirrt Reviewer |
-| P8 | Nachweise nur als ZIP | `log.html`/`report.html` und Screenshots liegen im ZIP | Reviewer kann Evidenz nicht direkt verlinken |
+| P6 ✅ erledigt 09.12. | Run Instruction nur als `prototyp1/workflow.pdf` | `Tests/workflow.robot` verweist auf `docs/run-instruction.md`, die Datei gibt es nicht. Inhalt (inkl. Aufgabenkarte für 5 Nutzer) steckt in `prototyp1/workflow.pdf`. | Verweis anpassen oder PDF nach `docs/run-instruction.pdf` verschieben |
+| P7 ✅ erledigt 09.12. | Platzhalter-Dateien | `Tests/decdedd`, `Evidence/ewlelwkew`, `07.12.26/results/ss`, `07.12.26/tests/dwdw`, `docs/Assignment-1/Assignment-1/read.me/hh` | wirkt unordentlich, verwirrt Reviewer |
+| P8 ✅ erledigt 09.12. | Nachweise nur als ZIP | `log.html`/`report.html` und Screenshots liegen im ZIP | Reviewer kann Evidenz nicht direkt verlinken |
 | P9 | Keine KI-Dokumentation, kein ADR, keine Release-Entscheidung | – | 20 % „AI use & engineering judgment“ gefährdet |
 
-**Gut zu wissen:** Der SHA-256 der aktuellen `prototyp1/index.html` ist `da958ba0e516…`. Das ist genau die Revision, die in der Verification Suite getestet wurde. Wir können `v1-before-fix` also direkt auf den aktuellen `main` setzen, bevor jemand `index.html` ändert.
+**Gut zu wissen:** Der SHA-256 der aktuellen `prototype/index.html` ist `da958ba0e516…`. Das ist genau die Revision, die in der Verification Suite getestet wurde. Wir können `v1-before-fix` also direkt auf den aktuellen `main` setzen, bevor jemand `index.html` ändert.
 
 **Tools:** Robot Framework (Tool 1) und GitHub Actions (Tool 2) reichen. Laut Folie S. 2 sind 1–2 Tools gefordert. SonarQube ist **nicht nötig**; wir lassen es weg und begründen das, statt halb fertig drei Tools zu zeigen.
 
@@ -119,7 +119,7 @@ Legende: ⏰ = Deadline · 🔗 = hängt ab von · ✔ = Definition of Done
 - [ ] **I-1 Tag `v1-before-fix` setzen** (zusätzlich zu `Beforebug`, gleicher Commit, damit die Dokumente stimmen). ⏰ 10.12.
   `git tag -a v1-before-fix 73a663a -m "Prototype v1, Midpoint 07.12., index.html sha256 da958ba0e516" && git push origin v1-before-fix`
   ✔ Tag ist auf GitHub unter *Releases/Tags* sichtbar.
-- [ ] **I-2 Repo aufräumen:** Platzhalter löschen (`Tests/decdedd`, `Evidence/ewlelwkew`, `07.12.26/results/ss`, `07.12.26/tests/dwdw`, `docs/Assignment-1/Assignment-1/read.me/hh`, `prototyp_v1` (leer, seit 09.12.)). ✔ `git ls-files` zeigt nur sinnvolle Dateien.
+- [x] ✅ *(erledigt 09.12.)* **I-2 Repo aufräumen:** Platzhalter löschen (`Tests/decdedd`, `Evidence/ewlelwkew`, `07.12.26/results/ss`, `07.12.26/tests/dwdw`, `docs/Assignment-1/Assignment-1/read.me/hh`, `prototyp_v1` (leer, seit 09.12.)). ✔ `git ls-files` zeigt nur sinnvolle Dateien.
 - [ ] **I-3 Issue #1 sauber ausformulieren:** Titel „Confident wrong match: context keyword outweighs object keyword“, mit Expected/Observed/Steps/Severity (L4 S. 11, Defect Report), Link auf TC-10/TC-11 und auf die Screenshots. Malik zuweisen.
 - [ ] **I-4 Team-Regeln festlegen:** Ab jetzt **keine Uploads direkt auf `main`** mehr. Jede Änderung kommt über Branch + Pull Request, damit CI läuft und Traceability entsteht (L1 S. 15).
 
@@ -144,7 +144,7 @@ Legende: ⏰ = Deadline · 🔗 = hängt ab von · ✔ = Definition of Done
 🔗 startet erst, wenn **I-1 (Tag)** gesetzt ist.
 
 - [ ] **M-1 Branch anlegen:** `git checkout -b fix/issue-1-keyword-weighting` (nicht auf `main` arbeiten).
-- [ ] **M-2 Locate / Understand (L5 S. 4):** In `prototyp1/index.html` die Funktion `matchRequest()` (≈ Zeile 150) und die Keyword-Listen der 10 Prozesse lesen. In 3 Sätzen notieren, warum „access to“ (3) „vpn“ (2) schlägt.
+- [ ] **M-2 Locate / Understand (L5 S. 4):** In `prototype/index.html` die Funktion `matchRequest()` (≈ Zeile 150) und die Keyword-Listen der 10 Prozesse lesen. In 3 Sätzen notieren, warum „access to“ (3) „vpn“ (2) schlägt.
 - [ ] **M-3 KI-Prompt (L3-Stil) verwenden und speichern**, z. B.:
   > „Here is our review finding: ‚I need access to the VPN' opens P03 instead of P08 and ‚I need a new laptop for home office' opens P08 instead of P01, because multi-word context keywords score 3 and single object keywords score 2. Make the smallest code change in matchRequest() so that object keywords outweigh context keywords. The 10 labelled requests T01–T10 must still return the same IDs. Show a unified diff and suggest a commit message.“
   Prompt + Antwort in `docs/AI_USAGE.md` (Abschnitt Malik) festhalten.
@@ -163,9 +163,9 @@ Legende: ⏰ = Deadline · 🔗 = hängt ab von · ✔ = Definition of Done
 
 🔗 M-Aufgaben von Malik werden von Mehmet reviewt.
 
-- [ ] **T-1 Eine einzige Suite festlegen:** Die neue Playwright-Suite (16 TCs) aus dem ZIP nach `tests/` im Repo-Root entpacken (`tests/compass.robot`, `tests/CompassBrowser.py`). Den **URL-Pfad** auf `file://${CURDIR}/../prototyp1/index.html` anpassen. Die alte Selenium-Suite `Tests/` löschen oder nach `archive/` verschieben. Begründung kommt ins README.
-- [ ] **T-2 `requirements.txt`** anlegen, mit gepinnten Versionen wie im PDF: `robotframework==7.5.1`, `playwright==1.63.0`.
-- [ ] **T-3 GitHub-Actions-Workflow schreiben** (`.github/workflows/robot-tests.yml`, die Datei ist aktuell **leer**):
+- [x] ✅ *(erledigt 09.12.)* **T-1 Eine einzige Suite festlegen:** Die neue Playwright-Suite (16 TCs) aus dem ZIP nach `tests/` im Repo-Root entpacken (`tests/compass.robot`, `tests/CompassBrowser.py`). Den **URL-Pfad** auf `file://${CURDIR}/../prototyp1/index.html` anpassen. Die alte Selenium-Suite `Tests/` löschen oder nach `archive/` verschieben. Begründung kommt ins README.
+- [x] ✅ *(erledigt 09.12.)* **T-2 `requirements.txt`** anlegen, mit gepinnten Versionen wie im PDF: `robotframework==7.5.1`, `playwright==1.63.0`.
+- [x] ✅ *(erledigt 09.12.)* **T-3 GitHub-Actions-Workflow schreiben** (`.github/workflows/robot-tests.yml`, die Datei ist aktuell **leer**):
   Trigger `push` + `pull_request`. Schritte: checkout → setup-python → `pip install -r requirements.txt` → `playwright install --with-deps chromium` → `robot --outputdir results tests/` → `actions/upload-artifact` für `results/` (immer hochladen, auch bei Fehlschlag).
   Danach ein **Commit-Status-Badge** ins README einfügen.
 - [ ] **T-4 Vorher-Lauf:** Workflow auf dem Stand `v1-before-fix` laufen lassen. ✔ Ergebnis 15 Tests, 11 pass, 4 fail (TC-10 bis TC-13), Artefakt-Link notieren. **Das ist die „Vorher“-Evidenz.**
@@ -228,25 +228,26 @@ Legende: ⏰ = Deadline · 🔗 = hängt ab von · ✔ = Definition of Done
 
 ---
 
-## 7 · Ziel-Struktur des Repos bei Abgabe
+## 7 · Repo-Struktur (umgebaut am 09.12., so verlangt es die Abgabe-Checkliste)
 
 ```
-.github/workflows/robot-tests.yml   ← CI (Tool 2)
-prototyp1/index.html                ← Prototyp (v1 = Tag v1-before-fix, v2 = Tag v2-after-fix)
-tests/compass.robot                 ← Robot-Suite (Tool 1), 16+ TCs
-tests/CompassBrowser.py
-requirements.txt
-Evidence/v1/ … Evidence/v2/         ← Screenshots + report/log vorher/nachher
+.github/workflows/robot-tests.yml   ← Tool 2: CI, führt tests/ bei jedem Push/PR aus
+requirements.txt                    ← gepinnte Tool-Versionen
+prototype/index.html                ← Prototyp + synthetische Daten (P01–P10). v1/v2 über Tags, EIN Pfad (L3)
+tests/compass.robot                 ← Tool 1: Robot-Suite (15 automatisierte TCs)
+tests/CompassBrowser.py · tests/README.md
+Evidence/v1/run1, run2              ← vorher (11/15), Screenshots je TC
+Evidence/v2/                        ← nachher (nach dem Fix füllen)
 docs/
-  Assignment-1/                     ← Brief + Reflexionen (✅ vorhanden)
-  run-instruction.md                ← Aufgabenkarte AC-02
-  ADR-01-keyword-weighting.md
-  traceability.md
-  usability-AC-02.md
-  EVIDENCE_RECORD.md
-  AI_USAGE.md
-  RELEASE_DECISION.md
-  DEMO_SCRIPT.md
+  Assignment-1/                     ← Brief + Reflexionen
+  verification/                     ← Lecture-4-PDF, run-instruction.pdf, traceability.md, usability-AC-02.md
+  adr/ADR-01-keyword-weighting.md   ← Designentscheidung zum Fix (L1 Traceability)
+  submission/                       ← EVIDENCE_RECORD, AI_USAGE, CONTRIBUTION_SUMMARY, RELEASE_DECISION
+  presentation/                     ← slides.pdf, DEMO_SCRIPT.md, Link Fallback-Video
   PROJEKTPLAN_TODO.md               ← diese Datei
+archive/selenium-tests-v0/          ← alte Selenium-Suite, nur zur Nachvollziehbarkeit
 README.md                           ← Setup / Run / Verify / Links / Team
 ```
+
+**Umbenennungen:** `prototyp1/` → `prototype/` · `prototyp1/workflow.pdf` → `docs/verification/run-instruction.pdf` · `Tests/` → `archive/selenium-tests-v0/` · ZIP `07.12.26/…` → entpackt nach `tests/` + `Evidence/v1/` · Platzhalter gelöscht.
+**Achtung bei Pfaden in den To-dos oben:** überall `prototyp1/` als `prototype/` lesen.

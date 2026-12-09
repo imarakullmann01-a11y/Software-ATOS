@@ -1,0 +1,2 @@
+robotframework==7.5.1
+playwright==1.63.0
