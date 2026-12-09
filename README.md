@@ -10,7 +10,7 @@ Employees describe a workplace need in everyday language. Atos Compass matches i
 | **Course** | Werkzeuge und Methoden der Softwareentwicklung · DHBW Mannheim |
 | **Lecturer** | Dr.-Ing. Pablo Antonino |
 | **Team** | Imara (project manager) · Malik · Mehmet · Annika |
-| **Status** | Midpoint 07.12.2026 · version `v1-before-fix` (tag `Beforebug`) |
+| **Status** | v2 (fix for issue #1) on `main` since 09.12.2026 · review, tags and AC-02 still open — see [release decision](docs/submission/RELEASE_DECISION.md) |
 
 ## Core workflow
 **Describe → Interpret → Match → Review → Continue**
@@ -26,19 +26,33 @@ Employees describe a workplace need in everyday language. Atos Compass matches i
 
 ## Run the prototype
 Open [`prototype/index.html`](prototype/index.html) in any browser – no installation needed.
-The version is chosen by tag: `v1-before-fix` (= `Beforebug`) before the fix, `v2-after-fix` after the fix.
+| Version | Revision | Status |
+| --- | --- | --- |
+| v1 – before the fix | commit `697324a` (tag `Beforebug` = `73a663a`, tag `v1-before-fix` to be created) | 4 known defects D-1 – D-4 |
+| v2 – after the fix | commit `67baeda` on `main` (tag `v2-after-fix` after review) | D-1 – D-4 fixed |
+| **Demo version** | decided in [`RELEASE_DECISION.md`](docs/submission/RELEASE_DECISION.md) | open |
+
+To run an older version: `git checkout <tag or commit>` and open `prototype/index.html` again.
 
 ## Verify
+Requirements: Python 3.12, Git. From the repository root:
 ```bash
-pip install -r requirements.txt
-python -m playwright install chromium
+pip install -r requirements.txt          # Robot Framework 7.5.1 + Playwright 1.63.0
+python -m playwright install chromium    # on Linux CI: --with-deps chromium
 robot --outputdir results tests/
 ```
-Expected on `v1-before-fix`: 15 tests, 11 passed, 4 failed (TC-10 – TC-13 = known defects of issue #1).
+Open `results/report.html` for the result.
+
+| Revision | Expected result |
+| --- | --- |
+| v1 (`697324a`) | 15 tests, 11 passed, 4 failed (TC-10 – TC-13 = known defects of issue #1) |
+| v2 (`67baeda`, current `main`) | 15 tests, 15 passed |
+
+TC-16 (AC-02) is a manual usability session and is not part of the automated suite.
 GitHub Actions ([workflow](.github/workflows/robot-tests.yml)) runs the same command on every push and pull request; the report is attached to each run under *Artifacts*. Details: [`tests/README.md`](tests/README.md).
 
 ## Evidence & known issues
-- 🐞 [Issue #1](../../issues/1) – Confident wrong match: generic keywords outweigh specific ones
+- 🐞 [Issue #1](../../issues/1) – Confident wrong match: generic keywords outweigh specific ones (fixed in v2, see [ADR-01](docs/adr/ADR-01-keyword-weighting.md))
 - 📁 Screenshots and reports: [`Evidence/`](Evidence/) (`v1/` before, `v2/` after the fix)
 - ✅ Verification (Lecture 4): [`docs/verification/`](docs/verification/) – verification suite PDF, traceability matrix, run instruction, AC-02 session
 - 🧭 Design decision: [`docs/adr/`](docs/adr/)
@@ -47,7 +61,12 @@ GitHub Actions ([workflow](.github/workflows/robot-tests.yml)) runs the same com
 - 📄 Assignment 1 (project brief + reflections): [`docs/Assignment-1/`](docs/Assignment-1/)
 - 🗂️ Team plan and to-do: [`docs/PROJEKTPLAN_TODO.md`](docs/PROJEKTPLAN_TODO.md)
 
+## Known limitations
+- Synthetic data only; matching is rule-based keyword scoring (no AI at runtime).
+- Keywords are classified manually as object (`strong`) or context (`ctx`); a request without an object keyword returns "no match".
+- Automated tests run in Chromium only; TC-08 and TC-15 inject test data in memory.
+
 ## Next steps
-1. Fix keyword weighting (issue #1) → pipeline green → tag `v2-after-fix`
-2. Run the usability check (AC2) with 5 participants
+1. Review the v2 change (`697324a..67baeda`), set tags `v1-before-fix` and `v2-after-fix`
+2. Run the usability check (AC-02) with 5 participants on `v2-after-fix`
 3. Final submission 15.12.2026, 18:00 (course shared folder) · demo 16.12.2026
