@@ -83,7 +83,7 @@ archive/                   earlier drafts and the old Selenium suite (not used)
 - Synthetic data only; matching is rule-based keyword scoring.
 - Only three generic context keywords ("access to", "home office", "hours") are down-weighted; new generic phrases can cause wrong matches again.
 - Synonyms such as "computer", "PC", "Rechner" or "MacBook" are not recognised; users then need the category list.
-- The header logo path `assets/atos-logo-white.png` does not exist, so the text "Atos" is shown instead.
+- Plural forms are not recognised since the whole-word fix 37b137b: "I need new laptops", "I need access to applications" and "book trainings" return no match (v1 matched them). Found in review #20, accepted for the demo (no further change to `prototype/`), fix candidate for the next iteration: also match keyword + "s"/"es".
 - Automated tests run in Chromium only; TC-08 and TC-15 inject test data in memory.
 
 ## Team
