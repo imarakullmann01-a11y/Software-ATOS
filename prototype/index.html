@@ -81,6 +81,8 @@ footer b{color:var(--blue)}
 <section id="vEv" class="hide">
  <div class="card"><h2>1 · Functional check</h2><p class="sub">10 labelled requests with expected process IDs. Pass if at least 9/10 IDs are correct and all required fields appear (process name, prerequisites, steps, destination).</p>
   <button class="pri" id="runTests" type="button">Run all 10 requests</button><div id="testOut" style="margin-top:14px"></div></div>
+ <div class="card"><h2>Regression check: edge cases</h2><p class="sub">Checks ambiguity, language, short and unsupported requests, and specific keywords with generic context. Every expected outcome is defined explicitly.</p>
+  <button class="pri" id="runRegression" type="button">Run regression checks</button><div id="regressionOut" style="margin-top:14px"></div></div>
  <div class="card"><h2>2 · Quality check: interaction capability</h2><p class="sub">Five first-time users, same task, same home screen. Pass if at least 4/5 find the correct next step within 60 seconds without help.</p>
   <div class="banner info"><b>Written task for participants:</b> “You need a laptop for a new project. Use Atos Compass to find the correct next action.”</div>
   <div class="row" style="align-items:center"><div class="timer" id="timer">0.0 s</div>
@@ -229,6 +231,18 @@ function confirmAction(p){
 $("form").addEventListener("submit",e=>{e.preventDefault();submit();});
 /* Evidence: functional */
 const REQ=["name","prerequisites","steps","tool"];
+const REGRESSION_TESTS=[
+ ["R01","I need to claim my travel costs","ambiguous",["P05","P06"]],
+ ["R02","Passwort gesperrt","match",["P02"]],
+ ["R03","I forgot my password and I'm locked out","match",["P02"]],
+ ["R04","","empty",[]],
+ ["R05","ab","empty",[]],
+ ["R06","abc","nomatch",[]],
+ ["R07","What are the canteen opening hours?","nomatch",[]],
+ ["R08","Will it rain tomorrow?","nomatch",[]],
+ ["R09","I need access to the VPN","match",["P08"]],
+ ["R10","I need a new laptop for home office","match",["P01"]]
+];
 $("runTests").onclick=()=>{
   let ok=0,rows="";
   TESTS.forEach(([id,q,exp])=>{const r=matchRequest(q);const got=r.best?r.best.id:"–";
@@ -237,6 +251,20 @@ $("runTests").onclick=()=>{
   const allF=TESTS.every(t=>{const r=matchRequest(t[1]);return r.best&&REQ.every(f=>r.best[f]&&r.best[f].length)});
   const verdict=ok>=9&&allF;
   $("testOut").innerHTML=`<table><tr><th>ID</th><th>Request</th><th>Expected</th><th>Selected</th><th>Process name</th><th>Fields</th><th>Result</th></tr>${rows}</table><p><b>${ok}/10 correct IDs</b> – Decision: <span class="${verdict?"pass":"fail"}">${verdict?"PASS":"FAIL"}</span></p>`;
+};
+$("runRegression").onclick=()=>{
+  let passed=0,rows="";
+  REGRESSION_TESTS.forEach(([id,q,expectedStatus,expectedIds])=>{
+    const r=matchRequest(q);
+    const actualIds=r.status==="match"?[r.best.id]:r.status==="ambiguous"?r.ranking.slice(0,2).map(x=>x.p.id):[];
+    const expected=`${expectedStatus}${expectedIds.length?" · "+expectedIds.join(" / "):""}`;
+    const actual=`${r.status}${actualIds.length?" · "+actualIds.join(" / "):""}`;
+    const pass=expected===actual;
+    if(pass)passed++;
+    rows+=`<tr><td>${id}</td><td>${esc(q||"(empty input)")}</td><td>${expected}</td><td>${actual}</td><td class="${pass?"pass":"fail"}">${pass?"PASS":"FAIL"}</td></tr>`;
+  });
+  const verdict=passed===REGRESSION_TESTS.length;
+  $("regressionOut").innerHTML=`<table><tr><th>ID</th><th>Request</th><th>Expected outcome</th><th>Actual outcome</th><th>Result</th></tr>${rows}</table><p><b>${passed}/${REGRESSION_TESTS.length} passed</b> – Decision: <span class="${verdict?"pass":"fail"}">${verdict?"PASS":"FAIL"}</span></p>`;
 };
 /* Evidence: usability */
 let t0=null,tick=null;const runs=[];
