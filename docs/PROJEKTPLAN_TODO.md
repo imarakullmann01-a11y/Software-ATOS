@@ -8,7 +8,7 @@
 
 ---
 
-## ★ Aufgaben-Tracker (Stand 09.12.2026, 12:15)
+## ★ Aufgaben-Tracker (Stand 09.12.2026, 12:20)
 
 **Legende:** ✅ erledigt · 🔄 in Arbeit / PR offen · ⏳ offen · ⚠️ erledigt, aber Prozess verletzt
 
@@ -22,10 +22,10 @@
 | ATOS-04 | Robot-Suite verifizieren | Mehmet | #15 | – | Phase 1–2 (11.12.) | 🔄 Suite läuft (v1 11/4, v2 15/15); Reproduktion auf eigenem Rechner offen |
 | ATOS-05 | GitHub Actions CI | Mehmet | #16 | – | Phase 1–2 (11.12.) | 🔄 Workflow läuft (rot auf v1, grün auf v2); Review offen |
 | ATOS-06 | Vorher/Nachher-Evidenz, Traceability | Mehmet | #17 | – | Phase 3 (13.12.) | ⏳ `Evidence/v2/run2` + v2-Spalte in `traceability.md` |
-| ATOS-07 | Versionierung, ADR-01, Evidence Record | Imara | #3 | #8 | Phase 1–2 (11.12.) | 🔄 PR grün, wartet auf Review; Tags fehlen |
-| ATOS-08 | KI-Nutzung, Contribution Summary | Imara | #4 | #9 | Phase 3 (13.12.) | 🔄 PR grün; Einträge aller 4 fehlen |
+| ATOS-07 | Versionierung, ADR-01, Evidence Record | Imara | #3 (geschlossen) | #8 ✅ gemergt | Phase 1–2 (11.12.) | ✅ ADR-01 + Evidence Record auf `main`; ⏳ Tags fehlen |
+| ATOS-08 | KI-Nutzung, Contribution Summary | Imara | #4 (geschlossen) | #9 ✅ gemergt | Phase 3 (13.12.) | 🔄 Gerüst auf `main`; Einträge aller 4 fehlen (als *missing* markiert) |
 | ATOS-09 | README, Release-Entscheidung, Abgabe | Imara | #5 | #11 (Draft) | Submission (15.12.) | 🔄 Entwurf „needs another check“ |
-| ATOS-10 | Usability AC-02 (5 Erstnutzer) | Annika | #12 | – | Phase 3 (13.12.) | ⏳ nicht mehr blockiert, v2 existiert |
+| ATOS-10 | Usability AC-02 (5 Erstnutzer) | Annika | #12 | #19 (Protokoll + Pilot) | Phase 3 (13.12.) | 🔄 Protokoll fertig; 5 echte Sessions bis 12.12. offen |
 | ATOS-11 | Folien (10–12, PDF) | Annika | #13 | – | Submission (15.12.) | ⏳ |
 | ATOS-12 | Demo-Skript + Generalprobe | Annika | #14 | – | Final Session (16.12.) | ⏳ |
 
@@ -35,18 +35,18 @@
 |---|---|---|---|
 | v1 (vorher) | `697324a` (= `Beforebug` 73a663a) | `v1-before-fix` ⏳ **fehlt** | 11 pass / 4 fail (CI 48277801734) |
 | v2 (Fix, Team-Entscheidung 09.12.) | `37b137b` (Malik) | `v2-after-fix` ⏳ nach Review | 15/15 (CI 48285847333, 48286419375) |
-| `main` aktuell | `a291c7b` (+ Regressions-Panel, Matching unverändert) | – | CI grün |
+| `main` | `a291c7b` (+ Regressions-Panel) → `1ba552c` (Refactor, gleiche Antworten) | – | CI grün |
 | verworfene Alternative | `67baeda` (Annika, Objekt/Kontext-Modell) | – | 15/15, siehe ADR-01 Option 2 |
 
 ### Nächste 5 Schritte (kritischer Pfad)
 
 1. ⏳ **Imara:** Tag `v1-before-fix` auf `697324a` setzen (GitHub → Releases → Draft a new release → Target 697324a).
 2. ⏳ **Mehmet:** Review von `697324a..37b137b` (+ a291c7b) als Kommentar auf PR #8, mit Bezug auf AC-01.
-3. ⏳ **Imara:** PR #8 und #9 mergen, danach Tag `v2-after-fix` auf `37b137b`. Demo-Version in `RELEASE_DECISION.md` festlegen (Kandidat: `a291c7b`).
+3. 🔄 **Imara:** PR #8 und #9 ✅ gemergt. Nach dem Review Tag `v2-after-fix` auf `37b137b`. Demo-Version in `RELEASE_DECISION.md` festlegen (Kandidat: `a291c7b`).
 4. ⏳ **Annika:** AC-02-Session mit 5 Erstnutzern bis 12.12. → `docs/verification/usability-AC-02.md`.
 5. ⏳ **Alle:** KI-Beispiel pro Person an Imara (PR #9) bis 13.12.
 
-> ⚠️ **Teamregel (I-4):** Seit 09.12. wurde dreimal direkt auf `main` gepusht (2df9d64/67baeda, 37b137b, a291c7b). Jede weitere Änderung **nur über Branch + PR**, sonst verschiebt sich die Demo-Version und die Traceability-Kette bricht.
+> ⚠️ **Teamregel (I-4):** Am 09.12. wurde viermal direkt auf `main` gepusht (2df9d64/67baeda, 37b137b, a291c7b, 1ba552c). Jede weitere Änderung **nur über Branch + PR**, sonst verschiebt sich die Demo-Version und die Traceability-Kette bricht.
 
 ---
 
