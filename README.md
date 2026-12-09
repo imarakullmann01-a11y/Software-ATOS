@@ -3,14 +3,20 @@
 **Find the right internal process in seconds.**
 Employees describe a workplace need in everyday language. Atos Compass matches it to a verified process record and shows prerequisites, next steps and the correct (mock) tool.
 
-> ⚠️ Prototype with synthetic data. No real Atos systems are connected.
+> ⚠️ Prototype with synthetic data. No real Atos systems are connected. Matching is rule-based; there is no AI inside the product.
 
 | | |
 | --- | --- |
 | **Course** | Werkzeuge und Methoden der Softwareentwicklung · DHBW Mannheim |
 | **Lecturer** | Dr.-Ing. Pablo Antonino |
-| **Team** | Imara (project manager) · Malik · Mehmet · Annika |
-| **Status** | v2 (fix for issue #1, commit `37b137b`) on `main` since 09.12.2026 · review, tags and AC-02 still open — see [release decision](docs/submission/RELEASE_DECISION.md) |
+| **Team** | Imara Kullmann · Malik Logan · Mehmet Altun · Annika Krüger ([roles](#team)) |
+| **Demo version** | commit `1ba552c` on `main` (tag `v2-after-fix` after review) |
+| **Status** | v2 fixes issue #1 (15/15 automated tests) · open: review, tags, AC-02 session – see [release decision](docs/submission/RELEASE_DECISION.md) |
+
+## Quick start
+1. Open [`prototype/index.html`](prototype/index.html) in any browser – no installation, no server.
+2. Type a request, e.g. *"I need a new laptop"*, and click **Find process**.
+3. Check the result in the **Evidence** tab: *Run all 10 requests* (AC-01) and the regression check.
 
 ## Core workflow
 **Describe → Interpret → Match → Review → Continue**
@@ -21,53 +27,75 @@ Employees describe a workplace need in everyday language. Atos Compass matches i
 ## Acceptance criteria
 | ID | Criterion | How we check it |
 | --- | --- | --- |
-| AC-01 | ≥ 9/10 labelled requests open the correct process ID with all required fields | Robot Framework in GitHub Actions (`tests/`) |
-| AC-02 | ≥ 4/5 first-time users find the correct next action in ≤ 60 s without help | Usability session with 5 users ([run instruction](docs/verification/run-instruction.pdf)) |
+| AC-01 | ≥ 9/10 labelled requests open the correct process ID with all required fields | Robot Framework suite (TC-01 – TC-15), run by GitHub Actions on every push and pull request |
+| AC-02 | ≥ 4/5 first-time users find the correct next action (confirm P01) in ≤ 60 s without help | Usability session with 5 users (TC-16): [protocol](docs/verification/usability-AC-02.md) |
 
-## Run the prototype
-Open [`prototype/index.html`](prototype/index.html) in any browser – no installation needed.
-| Version | Revision | Status |
+## Versions
+| Version | Revision | Result |
 | --- | --- | --- |
-| v1 – before the fix | commit `697324a` (tag `Beforebug` = `73a663a`, tag `v1-before-fix` to be created) | 4 known defects D-1 – D-4 |
-| v2 – after the fix | commit `37b137b` on `main` (tag `v2-after-fix` after review) | D-1 – D-4 fixed |
-| **Demo version** | commit `1ba552c` (fix + regression view + refactor), tag `v2-after-fix` after review | see [`RELEASE_DECISION.md`](docs/submission/RELEASE_DECISION.md) |
+| v1 – before the fix | commit `697324a` (= tag `Beforebug` `73a663a`) · tag `v1-before-fix` to be created | 11 passed / 4 failed – known defects D-1 – D-4 |
+| v2 – the fix | commit `37b137b` | 15/15 passed |
+| **v2 – demo version** | commit **`1ba552c`** (fix + regression view + refactor) · tag `v2-after-fix` after review | 15/15 passed |
 
-To run an older version: `git checkout <tag or commit>` and open `prototype/index.html` again.
+Run another version: `git checkout <tag or commit>`, then open `prototype/index.html` again.
 
-## Verify
-Requirements: Python 3.12, Git. From the repository root:
+## Verify (reproduce the test results)
+Requirements: Python 3.12 and Git. From the repository root:
 ```bash
 pip install -r requirements.txt          # Robot Framework 7.5.1 + Playwright 1.63.0
 python -m playwright install chromium    # on Linux CI: --with-deps chromium
 robot --outputdir results tests/
 ```
-Open `results/report.html` for the result.
+Open `results/report.html` (summary) or `results/log.html` (every step, with screenshots).
 
 | Revision | Expected result |
 | --- | --- |
 | v1 (`697324a`) | 15 tests, 11 passed, 4 failed (TC-10 – TC-13 = known defects of issue #1) |
-| v2 (`37b137b` fix, `1ba552c` demo version = current `main`) | 15 tests, 15 passed |
+| v2 (`1ba552c`, current `main`) | 15 tests, 15 passed |
 
-TC-16 (AC-02) is a manual usability session and is not part of the automated suite.
-GitHub Actions ([workflow](.github/workflows/robot-tests.yml)) runs the same command on every push and pull request; the report is attached to each run under *Artifacts*. Details: [`tests/README.md`](tests/README.md).
+A failing test makes `robot` exit with a non-zero code. TC-16 (AC-02) is a manual session and not part of the automated suite.
 
-## Evidence & known issues
-- 🐞 [Issue #1](../../issues/1) – Confident wrong match: generic keywords outweigh specific ones (fixed in v2, see [ADR-01](docs/adr/ADR-01-keyword-weighting.md))
-- 📁 Screenshots and reports: [`Evidence/`](Evidence/) (`v1/` before, `v2/` after the fix)
-- ✅ Verification (Lecture 4): [`docs/verification/`](docs/verification/) – verification suite PDF, traceability matrix, run instruction, AC-02 session
-- 🧭 Design decision: [`docs/adr/`](docs/adr/)
+**How the two tools work together:** Robot Framework checks the behaviour of the prototype in a real browser (Playwright, Chromium). GitHub Actions ([workflow](.github/workflows/robot-tests.yml)) runs exactly the command above on every push and pull request, fails the job if a test fails and stores the report as an artifact on that commit. Details: [`tests/README.md`](tests/README.md).
+
+## Traceability: from criterion to evidence
+**AC-01 → Issue #1 → [ADR-01](docs/adr/ADR-01-keyword-weighting.md) → commits `37b137b` … `1ba552c` → CI run → [Evidence record](docs/submission/EVIDENCE_RECORD.md)**
+
+- 🐞 [Issue #1](../../issues/1) – Confident wrong match: a context keyword ("access to", "home office") outweighed the object ("vpn", "laptop")
+- 🧭 Design decision and rejected alternative: [`docs/adr/`](docs/adr/)
+- 📁 Reports and screenshots before/after: [`Evidence/`](Evidence/) (`v1/` before, `v2/` after the fix)
+- ✅ Verification (Lecture 4): [`docs/verification/`](docs/verification/) – verification suite, traceability matrix, run instruction, AC-02 protocol
 - 📦 Submission: [`docs/submission/`](docs/submission/) – evidence record, AI use, contribution summary, release decision
 - 🎤 Demo: [`docs/presentation/`](docs/presentation/)
-- 📄 Assignment 1 (project brief + reflections): [`docs/Assignment-1/`](docs/Assignment-1/)
-- 🗂️ Team plan and to-do: [`docs/PROJEKTPLAN_TODO.md`](docs/PROJEKTPLAN_TODO.md)
+- 📄 Assignment 1 (project brief and reflections): [`docs/Assignment-1/`](docs/Assignment-1/)
+
+## Repository structure
+```
+prototype/                 prototype (index.html) with synthetic process data P01 – P10
+tests/                     Robot Framework suite + Playwright browser library
+.github/workflows/         GitHub Actions: runs tests/ on every push and pull request
+requirements.txt           pinned tool versions
+Evidence/                  test reports and screenshots per version
+docs/                      verification, ADR, submission documents, presentation, team plan
+archive/                   earlier drafts and the old Selenium suite (not used)
+```
 
 ## Known limitations
-- Synthetic data only; matching is rule-based keyword scoring (no AI at runtime).
+- Synthetic data only; matching is rule-based keyword scoring.
 - Only three generic context keywords ("access to", "home office", "hours") are down-weighted; new generic phrases can cause wrong matches again.
-- The header logo path `assets/atos-logo-white.png` does not exist, so a text fallback is shown.
+- Synonyms such as "computer", "PC", "Rechner" or "MacBook" are not recognised; users then need the category list.
+- The header logo path `assets/atos-logo-white.png` does not exist, so the text "Atos" is shown instead.
 - Automated tests run in Chromium only; TC-08 and TC-15 inject test data in memory.
 
-## Next steps
-1. Review the v2 change (`697324a..1ba552c`, #20), set tags `v1-before-fix` and `v2-after-fix`
-2. Run the usability check (AC-02) with 5 participants on `v2-after-fix`
-3. Final submission 15.12.2026, 18:00 (course shared folder) · demo 16.12.2026
+## Team
+| Member | Area |
+| --- | --- |
+| Imara Kullmann | Versioning, engineering documentation, release and submission |
+| Malik Logan | Matching logic, regression checks, code quality |
+| Mehmet Altun | Robot Framework, GitHub Actions, test evidence |
+| Annika Krüger | Usability validation (AC-02), presentation, demo |
+
+Who did what, including how AI assistants were used: [`CONTRIBUTION_SUMMARY.md`](docs/submission/CONTRIBUTION_SUMMARY.md) · [`AI_USAGE.md`](docs/submission/AI_USAGE.md) · team plan (German): [`docs/PROJEKTPLAN_TODO.md`](docs/PROJEKTPLAN_TODO.md)
+
+## Dates
+- Final submission: **15.12.2026, 18:00** (course shared folder)
+- Demo: **16.12.2026** (15 min + 5 min Q&A)
