@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atos Compass – Prototype</title>
+<title>Atos Compass – Prototype v2</title>
 <style>
 /* Atos brand: Atos Blue #0073e6, Deep Blue #00005c, Light Blue #3dc7ff, Light Atos #cde4ff, white */
 :root{--blue:#0073e6;--deep:#00005c;--lb:#3dc7ff;--bgl:#cde4ff;--tx:#00005c;--mu:#4a4f7a;--bd:#c3d3ea;--bg:#f3f7fd;--ok:#2d7a1a;--red:#c0143c;--pink:#ef5e82;--org:#f56a00}
@@ -81,6 +81,8 @@ footer b{color:var(--blue)}
 <section id="vEv" class="hide">
  <div class="card"><h2>1 · Functional check</h2><p class="sub">10 labelled requests with expected process IDs. Pass if at least 9/10 IDs are correct and all required fields appear (process name, prerequisites, steps, destination).</p>
   <button class="pri" id="runTests" type="button">Run all 10 requests</button><div id="testOut" style="margin-top:14px"></div></div>
+ <div class="card"><h2>1b · Regression check: risk cases</h2><p class="sub">Defects D-1 – D-4 from the verification suite (TC-10 – TC-13) plus matrix cases A, C, F and earlier adverse cases. Must all pass on every revision.</p>
+  <button class="pri" id="runReg" type="button">Run regression cases</button><div id="regOut" style="margin-top:14px"></div></div>
  <div class="card"><h2>2 · Quality check: interaction capability</h2><p class="sub">Five first-time users, same task, same home screen. Pass if at least 4/5 find the correct next step within 60 seconds without help.</p>
   <div class="banner info"><b>Written task for participants:</b> “You need a laptop for a new project. Use Atos Compass to find the correct next action.”</div>
   <div class="row" style="align-items:center"><div class="timer" id="timer">0.0 s</div>
@@ -91,77 +93,112 @@ footer b{color:var(--blue)}
   <div id="usOut" style="margin-top:14px"></div></div>
 </section>
 </main>
-<footer><b>Atos Compass</b> · Prototype with synthetic data · No real systems connected</footer>
+<footer><b>Atos Compass</b> · Prototype v2 (fixes D-1 – D-4) · Synthetic data · No real systems connected</footer>
 <div id="modal" class="modal hide" role="dialog" aria-modal="true"></div>
 <script>
+/* ------------------------------------------------------------------
+   Synthetic process records (dummy data)
+   v2 change: keywords are split into two classes
+     strong = the object of the request (laptop, VPN, password …) → 3 points
+     ctx    = context / side topic (home office, access to, hours …) → 1 point
+   Root cause of D-1/D-2 was that multi-word context phrases (3 pts)
+   outweighed single object words (2 pts).
+------------------------------------------------------------------- */
+const W_STRONG=3, W_CTX=1;
 const PROCESSES = [
  {id:"P01",category:"IT Hardware",name:"Request a laptop or hardware",
   prerequisites:["Approval from your line manager","Cost centre number","Valid employee ID"],
   steps:["Open the Hardware Shop in the mock service portal","Select device type and enter your cost centre","Attach manager approval and submit the order","Collect the device at the IT pickup point after the confirmation email"],
   tool:"Atos Hardware Shop (mock)",contact:"IT Service Desk – hardware team",
-  kw:["laptop","notebook","hardware","new device","monitor","docking","headset","keyboard","mouse","computer kaputt","neuer laptop","bildschirm"]},
+  strong:["laptop","notebook","hardware","new device","new computer","new pc","monitor","docking","docking station","headset","keyboard","mouse","neuer laptop","bildschirm"],
+  ctx:["computer","pc","device","order"]},
  {id:"P02",category:"Password & Access",name:"Reset password or MFA",
   prerequisites:["Your employee ID","Access to your registered phone or recovery email"],
   steps:["Open the self-service password page","Verify your identity with the one-time code","Choose a new password following the password policy","Re-register the authenticator app if MFA was lost"],
   tool:"Self-Service Password Portal (mock)",contact:"IT Service Desk",
-  kw:["password","passwort","reset","locked out","locked","forgot","mfa","authenticator","two factor","2fa","cannot log in","can't log in","login","gesperrt","kennwort"]},
+  strong:["password","passwort","kennwort","mfa","authenticator","two factor","2fa","locked out","cannot log in","can't log in","cant log in","reset password","gesperrt","account locked"],
+  ctx:["reset","forgot","locked","login","log in"]},
  {id:"P03",category:"Software Access",name:"Request software or application access",
   prerequisites:["Business justification","Line manager approval","Completed security awareness training"],
   steps:["Open the Access Request catalogue","Search for the application, e.g. Salesforce or Power BI","Enter the business justification and select your manager as approver","Wait for approval; access is provisioned automatically"],
   tool:"Access Request Catalogue (mock)",contact:"Application owner via catalogue",
-  kw:["software","application","app access","salesforce","power bi","licence","license","install","access to","permission","berechtigung","zugriff","tool access"]},
+  strong:["software","application","app access","salesforce","power bi","licence","license","tool access","jira","sap"],
+  ctx:["access to","access","install","permission","berechtigung","zugriff"]},
  {id:"P04",category:"Leave",name:"Request vacation or leave",
   prerequisites:["Remaining leave balance","Agreement with your team on coverage"],
   steps:["Open the HR self-service leave module","Select leave type and dates","Check the team calendar for overlaps","Submit the request to your line manager for approval"],
   tool:"HR Self-Service – Leave (mock)",contact:"Line manager / HR Service",
-  kw:["vacation","holiday","leave","day off","time off","urlaub","days off","sick","annual leave","freinehmen","free nehmen","sabbatical"]},
+  strong:["vacation","holiday","leave","day off","days off","time off","urlaub","annual leave","sick leave","sabbatical","freinehmen","frei nehmen"],
+  ctx:["sick","weeks off"]},
  {id:"P05",category:"Expenses",name:"Submit an expense claim",
   prerequisites:["Itemised receipts (scan or photo)","Project or cost centre number","Trip or event date"],
   steps:["Open the Expense Tool","Create a new report and add each receipt","Assign the cost centre and a short description","Submit for manager approval; reimbursement follows with the next payroll"],
   tool:"Expense Tool (mock)",contact:"Finance Service Centre",
-  kw:["expense","expenses","receipt","reimburse","reimbursement","refund","claim","spent","paid for","spesen","erstattung","taxi","meal","pay back"]},
+  strong:["expense","receipt","reimburse","reimbursement","refund","claim","money back","pay back","spesen","erstattung"],
+  ctx:["taxi","meal","spent","paid for","costs"]},
  {id:"P06",category:"Business Travel",name:"Book a business trip",
   prerequisites:["Approved travel request","Project code","Valid passport or ID for the destination"],
   steps:["Open the Travel Booking tool","Enter destination, dates and project code","Choose train/flight and hotel from the corporate offers","Submit for approval; tickets arrive by email"],
   tool:"Corporate Travel Portal (mock)",contact:"Travel Desk",
-  kw:["business trip","travel","flight","train ticket","hotel","book a trip","dienstreise","customer visit","conference","trade fair","messe","fly to","reise"]},
+  strong:["business trip","travel","flight","train","train ticket","hotel","book a trip","dienstreise","customer visit","trade fair","messe","fly to","reise"],
+  ctx:["visit a customer","conference","trip"]},
  {id:"P07",category:"Working Time",name:"Record working hours",
   prerequisites:["Project or activity code","Assigned working-time model"],
   steps:["Open the Time Tracking tool","Select the week and add hours per project code","Check for missing days or overtime flags","Submit the timesheet before the weekly deadline"],
   tool:"Time Tracking (mock)",contact:"Line manager / HR Service",
-  kw:["timesheet","working hours","hours","time tracking","overtime","book my time","arbeitszeit","zeiterfassung","clock","track my time","stunden","worked"]},
+  strong:["timesheet","working hours","work hours","time tracking","overtime","book my time","book my hours","log my hours","track my time","arbeitszeit","zeiterfassung"],
+  ctx:["hours","stunden","worked","clock"]},
  {id:"P08",category:"Remote Access",name:"Set up VPN or remote access",
   prerequisites:["Company laptop with current security patches","Active MFA registration"],
   steps:["Open the Remote Access request form","Confirm your device and location","Install the VPN client from the software centre","Sign in with your account and MFA code to test the connection"],
   tool:"Remote Access Portal (mock)",contact:"IT Service Desk – network team",
-  kw:["vpn","remote access","work from home","home office","connect from home","remote work","outside the office","homeoffice","from home"]},
+  strong:["vpn","remote access","company network","connect from home","remote desktop"],
+  ctx:["work from home","home office","homeoffice","from home","remote work","outside the office"]},
  {id:"P09",category:"IT Support",name:"Report an IT incident",
   prerequisites:["Short description of the problem","Error message or screenshot if available","Affected device name"],
   steps:["Open the IT Support portal and choose 'Report an incident'","Describe the problem and attach screenshots","Select urgency and affected service","Note the ticket number and follow the status updates"],
   tool:"IT Support Portal (mock)",contact:"IT Service Desk",
-  kw:["not working","broken","error","crash","outlook","teams not","slow","freezes","incident","ticket","problem with","störung","funktioniert nicht","defect","bug"]},
+  strong:["not working","doesn't work","does not work","broken","error","crash","crashing","freeze","freezing","outlook","teams not","incident","defect","bug","won't turn on","wont turn on","doesn't turn on","does not turn on","not turning on","won't start","doesn't start","no power","stoerung","storung","funktioniert nicht","kaputt"],
+  ctx:["slow","ticket","problem","problem with"]},
  {id:"P10",category:"Learning",name:"Book a training or course",
   prerequisites:["Agreed development goal","Manager approval for external courses"],
   steps:["Open the Learning Platform","Search the catalogue by topic or certificate","Select a session and confirm the time commitment","Submit; manager approval is requested automatically"],
   tool:"Learning Platform (mock)",contact:"Learning & Development",
-  kw:["training","course","certification","certificate","learning","workshop","webinar","upskill","schulung","weiterbildung","learn","exam"]}
+  strong:["training","course","certification","certificate","workshop","webinar","upskill","schulung","weiterbildung","exam"],
+  ctx:["learning","learn"]}
 ];
-function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();}
+/* Topics that are clearly outside the 10 categories → explicit no-match text */
+const OUT_OF_SCOPE=["canteen","cafeteria","lunch","parking","parking space","menu","kantine","parkplatz"];
+
+function norm(s){return (s||"").replace(/[’‘`´]/g,"'").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();}
+/* v2: whole-word / whole-phrase match only (no free substring hits like "hours" in "opening hours"
+   matched via loose rules). Simple plural/past suffixes are allowed: laptop→laptops, crash→crashes. */
+function kwRe(k){const n=norm(k).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return new RegExp("(?:^| )"+n+"(?:s|es|ed)?(?= |$)");}
+PROCESSES.forEach(p=>{p._s=p.strong.map(k=>[k,kwRe(k)]);p._c=p.ctx.map(k=>[k,kwRe(k)]);});
+const _oos=OUT_OF_SCOPE.map(kwRe);
+
+function scoreProcess(p,t){
+  const strongHits=p._s.filter(([,re])=>re.test(t)).map(([k])=>k);
+  const ctxHits=p._c.filter(([,re])=>re.test(t)).map(([k])=>k);
+  return {p,score:strongHits.length*W_STRONG+ctxHits.length*W_CTX,strongHits,ctxHits,hits:strongHits.concat(ctxHits)};
+}
 function matchRequest(text){
-  const t=" "+norm(text)+" ";
-  if(norm(text).length<3) return {status:"empty",ranking:[]};
-  const ranking=PROCESSES.map(p=>{
-    let score=0,hits=[];
-    p.kw.forEach(k=>{const n=norm(k);
-      if(t.includes(" "+n+" ")||(n.length>=5&&t.includes(n))){score+=n.includes(" ")?3:2;hits.push(k);}
-    });
-    return {p,score,hits};
-  }).sort((a,b)=>b.score-a.score);
+  const t=norm(text);
+  if(t.length<3) return {status:"empty",ranking:[]};
+  const ranking=PROCESSES.map(p=>scoreProcess(p,t)).sort((a,b)=>b.score-a.score);
   const top=ranking[0],second=ranking[1];
-  if(top.score<2) return {status:"nomatch",ranking};
-  if(top.score-second.score<1) return {status:"ambiguous",ranking};
-  const confidence=Math.min(0.99,0.5+0.1*top.score-0.05*second.score);
-  return {status:"match",best:top.p,hits:top.hits,confidence,ranking};
+  /* Rule 1 (fixes D-3): a verified record needs at least one OBJECT keyword.
+     Context words alone ("hours", "access to", "home office") never decide. */
+  if(!top.strongHits.length){
+    const oos=_oos.some(re=>re.test(t));
+    return {status:"nomatch",outOfScope:oos,ranking};
+  }
+  /* Rule 2: ambiguous only if the runner-up also has an object keyword and is close. */
+  if(second.strongHits.length && top.score-second.score<2) return {status:"ambiguous",ranking};
+  /* Rule 3 (matrix case C): other processes with their own object keyword = further concerns. */
+  const further=ranking.slice(1).filter(x=>x.strongHits.length).map(x=>x.p);
+  const confidence=Math.min(0.99,0.4+0.1*top.score-0.05*second.score);
+  return {status:"match",best:top.p,hits:top.hits,strongHits:top.strongHits,ctxHits:top.ctxHits,confidence,further,ranking};
 }
 const TESTS=[
  ["T01","I need a new laptop for my project","P01"],
@@ -175,6 +212,19 @@ const TESTS=[
  ["T09","Outlook keeps crashing and shows an error","P09"],
  ["T10","I would like to attend a certification training","P10"]
 ];
+/* Regression cases: expected = process ID, "nomatch" or "ambiguous"; optional further = IDs that must be hinted */
+const REGRESSION=[
+ ["TC-10 / D-1","I need access to the VPN","P08"],
+ ["TC-11 / D-2","I need a new laptop for home office","P01"],
+ ["TC-12 / D-3","What are the canteen opening hours?","nomatch"],
+ ["TC-13 / D-4","my computer won't turn on","P09"],
+ ["Matrix A","outlook not working on my laptop","P09"],
+ ["Matrix C","Outlook crashes, I need a new laptop and VPN","P09",["P01","P08"]],
+ ["Matrix F","Can I get a parking space?","nomatch"],
+ ["TC-02","I need to claim my travel costs","ambiguous"],
+ ["TC-03","help","nomatch"],
+ ["TC-09","Passwort gesperrt","P02"]
+];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -184,7 +234,7 @@ function show(v){["Home","Cat","Ev"].forEach(k=>{$("v"+k).classList.toggle("hide
 $("nHome").onclick=()=>show("Home");$("nCat").onclick=()=>show("Cat");$("nEv").onclick=()=>show("Ev");
 $("examples").innerHTML='<span class="small" style="align-self:center">Try:</span>'+["I need a new laptop","I forgot my password","I want to book vacation","Outlook is not working"].map(x=>`<span class="chip" tabindex="0" role="button">${x}</span>`).join("");
 $("examples").querySelectorAll(".chip").forEach(c=>{const go=()=>{$("q").value=c.textContent;submit();};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}}});
-function catChips(){return `<div class="chips">${PROCESSES.map(p=>`<span class="chip" tabindex="0" role="button" data-id="${p.id}">${esc(p.category)}</span>`).join("")}</div>`;}
+function catChips(list){return `<div class="chips">${(list||PROCESSES).map(p=>`<span class="chip" tabindex="0" role="button" data-id="${p.id}">${esc(p.category)}</span>`).join("")}</div>`;}
 function bindCat(root){root.querySelectorAll("[data-id]").forEach(c=>{const go=()=>{show("Home");renderRecord(PROCESSES.find(p=>p.id===c.dataset.id),null,true);};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}}});}
 $("catGrid").innerHTML=PROCESSES.map(p=>`<div class="kv"><span class="badge">${p.id}</span><b style="display:inline">${esc(p.category)}</b><div style="margin:8px 0">${esc(p.name)}</div><button class="sec" type="button" data-id="${p.id}">Open record</button></div>`).join("");
 bindCat($("catGrid"));
@@ -194,15 +244,22 @@ function submit(){
   const out=$("result");
   if(r.status==="match"){setFlow(3);renderRecord(r.best,r);return;}
   current=null;
-  const msg={empty:"Please enter a request first.",nomatch:"No verified match found for this request. Please rephrase it or select a category below. Atos Compass never invents instructions.",ambiguous:"Your request fits more than one process ("+(r.ranking?r.ranking.slice(0,2).map(x=>esc(x.p.category)).join(" / "):"")+"). Please rephrase it more specifically or select a category below."}[r.status];
+  const noMatch=r.outOfScope
+    ?"This topic is outside the ten process categories of Atos Compass. No verified match found. Atos Compass never invents instructions."
+    :"No verified match found for this request. Please rephrase it or select a category below. Atos Compass never invents instructions.";
+  const msg={empty:"Please enter a request first.",nomatch:noMatch,ambiguous:"Your request fits more than one process ("+(r.ranking?r.ranking.slice(0,2).map(x=>esc(x.p.category)).join(" / "):"")+"). Please rephrase it more specifically or select a category below."}[r.status];
   out.innerHTML=`<div class="card"><div class="banner warn">${msg}</div><h3>Select a category</h3>${catChips()}</div>`;bindCat(out);
 }
 function renderRecord(p,r,direct){
   current=p;setFlow(4);
+  const matchedOn=r?r.strongHits.map(esc).join("”, “")+"”"+(r.ctxHits.length?` <span class="small">(context: ${r.ctxHits.map(esc).join(", ")})</span>`:""):"";
+  const further=r&&r.further&&r.further.length
+    ?`<div class="banner warn" id="further" style="margin-top:14px"><b>Your request seems to contain further concerns.</b> This record covers only “${esc(p.category)}”. Open the others separately:<div style="margin-top:8px">${catChips(r.further)}</div></div>`:"";
   $("result").innerHTML=`<div class="card" id="rec">
    <div><span class="badge">${p.id}</span><span class="badge deep">${esc(p.category)}</span></div>
    <h2 style="margin-top:10px">${esc(p.name)}</h2>
-   ${r?`<div class="small">Interpreted intent: <b>${esc(p.category)}</b> · matched on “${r.hits.map(esc).join("”, “")}” · confidence ${Math.round(r.confidence*100)}%<div class="conf"><i style="width:${Math.round(r.confidence*100)}%"></i></div></div>`:`<div class="small">Opened from category list.</div>`}
+   ${r?`<div class="small">Interpreted intent: <b>${esc(p.category)}</b> · matched on “${matchedOn} · confidence ${Math.round(r.confidence*100)}%<div class="conf"><i style="width:${Math.round(r.confidence*100)}%"></i></div></div>`:`<div class="small">Opened from category list.</div>`}
+   ${further}
    <div class="banner info" style="margin-top:14px">Verified record – this content comes from the synthetic database, not from generated text.</div>
    <div class="grid">
     <div class="kv"><b>Prerequisites</b><ul>${p.prerequisites.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
@@ -212,6 +269,7 @@ function renderRecord(p,r,direct){
    <div class="row" style="margin-top:16px"><button class="pri" id="confirm" type="button">Confirm &amp; open tool</button><button class="sec" id="notMine" type="button">Not what I meant</button></div></div>`;
   $("confirm").onclick=()=>confirmAction(p);
   $("notMine").onclick=()=>{$("result").innerHTML=`<div class="card"><div class="banner warn">Okay – rephrase your request or select a category.</div>${catChips()}</div>`;bindCat($("result"));setFlow(1);$("q").focus();};
+  if($("further"))bindCat($("further"));
   $("rec").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function confirmAction(p){
@@ -236,6 +294,18 @@ $("runTests").onclick=()=>{
   const allF=TESTS.every(t=>{const r=matchRequest(t[1]);return r.best&&REQ.every(f=>r.best[f]&&r.best[f].length)});
   const verdict=ok>=9&&allF;
   $("testOut").innerHTML=`<table><tr><th>ID</th><th>Request</th><th>Expected</th><th>Selected</th><th>Process name</th><th>Fields</th><th>Result</th></tr>${rows}</table><p><b>${ok}/10 correct IDs</b> – Decision: <span class="${verdict?"pass":"fail"}">${verdict?"PASS":"FAIL"}</span></p>`;
+};
+/* Evidence: regression (risk cases) */
+function runRegression(){
+  return REGRESSION.map(([id,q,exp,fur])=>{const r=matchRequest(q);
+    const got=r.status==="match"?r.best.id:r.status;
+    const gotFur=r.further?r.further.map(p=>p.id):[];
+    const pass=got===exp&&(!fur||fur.every(f=>gotFur.includes(f)));
+    return {id,q,exp:exp+(fur?" + hint "+fur.join(", "):""),got:got+(gotFur.length?" + hint "+gotFur.join(", "):""),pass};});
+}
+$("runReg").onclick=()=>{
+  const res=runRegression();const ok=res.filter(x=>x.pass).length;
+  $("regOut").innerHTML=`<table><tr><th>Case</th><th>Request</th><th>Expected</th><th>Observed</th><th>Result</th></tr>${res.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.q)}</td><td>${esc(x.exp)}</td><td>${esc(x.got)}</td><td class="${x.pass?"pass":"fail"}">${x.pass?"PASS":"FAIL"}</td></tr>`).join("")}</table><p><b>${ok}/${res.length} passed</b> – Decision: <span class="${ok===res.length?"pass":"fail"}">${ok===res.length?"PASS":"FAIL"}</span></p>`;
 };
 /* Evidence: usability */
 let t0=null,tick=null;const runs=[];
