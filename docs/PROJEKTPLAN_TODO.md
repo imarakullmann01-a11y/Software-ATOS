@@ -38,10 +38,10 @@ Bewertung (S. 9): 20 % Problem & Scope · **35 % Verifikation & Evidenz** · 25 
 |---|---|---|---|
 | P1 | **`.github/workflows/robot-tests.yml` ist leer** | Datei hat 0 Zeichen; die Actions-Runs zu `c6f0db5` und `dfef05c` sind beide *failure* | „GitHub Actions runs the same tests on every push“ im README stimmt nicht. Tool 2 liefert keine Evidenz. |
 | P2 | **Zwei verschiedene Testsuiten, keine läuft im Repo** | `Tests/` nutzt SeleniumLibrary und erwartet `${EXECDIR}/index.html`, die Datei liegt aber in `prototyp1/`. Die neue Suite (16 TCs, Playwright, `CompassBrowser.py`) steckt nur in `07.12.26/Compass_Verification_Suite.zip`. | Kein reproduzierbarer Lauf aus dem Repo heraus |
-| P3 | **Keine Git-Tags** | `git tag` ist leer. `v1-before-fix` wird in README und PDF genannt, existiert aber nicht. | Abgabe verlangt Tag/Commit; Vorher/Nachher nicht referenzierbar |
+| P3 | **Tag heißt anders als in den Dokumenten** | Es gibt nur den Tag `Beforebug` (Commit `73a663a`, enthält genau die getestete `index.html`). README, Run Instruction und Verification Suite nennen aber `v1-before-fix`. | Reviewer findet die genannte Version nicht → Tag `v1-before-fix` auf denselben Commit zusätzlich setzen |
 | P4 | **Fix für Issue #1 fehlt** (D-1 VPN→P03, D-2 Laptop+Home-Office→P08) | `matchRequest()` in `prototyp1/index.html`: Mehrwort-Keyword = 3 Punkte, Einzelwort = 2 | Kern der Bewertung („meaningful change“) fehlt |
 | P5 | D-3 („hours“ als Teilstring → P07) und D-4 („computer won't turn on“ → kein Treffer) offen | Verification Suite S. 3 | Optional, aber gute Regressionstests |
-| P6 | `docs/run-instruction.md` fehlt | wird in `Tests/workflow.robot` referenziert | AC-02-Session (TC-16) hat keine Aufgabenkarte |
+| P6 | Run Instruction nur als `prototyp1/workflow.pdf` | `Tests/workflow.robot` verweist auf `docs/run-instruction.md`, die Datei gibt es nicht. Inhalt (inkl. Aufgabenkarte für 5 Nutzer) steckt in `prototyp1/workflow.pdf`. | Verweis anpassen oder PDF nach `docs/run-instruction.pdf` verschieben |
 | P7 | Platzhalter-Dateien | `Tests/decdedd`, `Evidence/ewlelwkew`, `07.12.26/results/ss`, `07.12.26/tests/dwdw`, `docs/Assignment-1/Assignment-1/read.me/hh` | wirkt unordentlich, verwirrt Reviewer |
 | P8 | Nachweise nur als ZIP | `log.html`/`report.html` und Screenshots liegen im ZIP | Reviewer kann Evidenz nicht direkt verlinken |
 | P9 | Keine KI-Dokumentation, kein ADR, keine Release-Entscheidung | – | 20 % „AI use & engineering judgment“ gefährdet |
@@ -116,10 +116,10 @@ Legende: ⏰ = Deadline · 🔗 = hängt ab von · ✔ = Definition of Done
 ### 👩‍💼 Imara: Projektleitung, Versionen, Evidenz & Abgabe
 
 **Heute/morgen (07.–08.12.)**
-- [ ] **I-1 Tag `v1-before-fix` setzen**, bevor jemand `index.html` ändert. ⏰ 08.12.
-  `git checkout main && git pull && git tag -a v1-before-fix -m "Prototype v1, Midpoint 07.12., index.html sha256 da958ba0e516" && git push origin v1-before-fix`
+- [ ] **I-1 Tag `v1-before-fix` setzen** (zusätzlich zu `Beforebug`, gleicher Commit, damit die Dokumente stimmen). ⏰ 10.12.
+  `git tag -a v1-before-fix 73a663a -m "Prototype v1, Midpoint 07.12., index.html sha256 da958ba0e516" && git push origin v1-before-fix`
   ✔ Tag ist auf GitHub unter *Releases/Tags* sichtbar.
-- [ ] **I-2 Repo aufräumen:** Platzhalter löschen (`Tests/decdedd`, `Evidence/ewlelwkew`, `07.12.26/results/ss`, `07.12.26/tests/dwdw`, `docs/Assignment-1/Assignment-1/read.me/hh`). ✔ `git ls-files` zeigt nur sinnvolle Dateien.
+- [ ] **I-2 Repo aufräumen:** Platzhalter löschen (`Tests/decdedd`, `Evidence/ewlelwkew`, `07.12.26/results/ss`, `07.12.26/tests/dwdw`, `docs/Assignment-1/Assignment-1/read.me/hh`, `prototyp_v1` (leer, seit 09.12.)). ✔ `git ls-files` zeigt nur sinnvolle Dateien.
 - [ ] **I-3 Issue #1 sauber ausformulieren:** Titel „Confident wrong match: context keyword outweighs object keyword“, mit Expected/Observed/Steps/Severity (L4 S. 11, Defect Report), Link auf TC-10/TC-11 und auf die Screenshots. Malik zuweisen.
 - [ ] **I-4 Team-Regeln festlegen:** Ab jetzt **keine Uploads direkt auf `main`** mehr. Jede Änderung kommt über Branch + Pull Request, damit CI läuft und Traceability entsteht (L1 S. 15).
 
@@ -182,7 +182,7 @@ Legende: ⏰ = Deadline · 🔗 = hängt ab von · ✔ = Definition of Done
 
 ### 👥 Annika: Usability-Validierung (AC-02), Folien & Demo
 
-- [ ] **A-1 `docs/run-instruction.md` schreiben** (fehlt, wird aber referenziert): Aufgabenkarte für Testpersonen („Sie brauchen einen neuen Laptop. Finden Sie heraus, was zu tun ist.“), Startzustand (Startseite, Timer über „Start timing“ im Evidence-Tab), Regeln (keine Hilfe, max. 60 s), was als Erfolg zählt (P01 bestätigt), Datenschutz (nur Kürzel, keine Namen).
+- [ ] **A-1 Run Instruction prüfen** (existiert als `prototyp1/workflow.pdf`): nach `docs/` verschieben, Verweis in den Tests anpassen, Tag-Namen prüfen, ergänzen um: Aufgabenkarte für Testpersonen („Sie brauchen einen neuen Laptop. Finden Sie heraus, was zu tun ist.“), Startzustand (Startseite, Timer über „Start timing“ im Evidence-Tab), Regeln (keine Hilfe, max. 60 s), was als Erfolg zählt (P01 bestätigt), Datenschutz (nur Kürzel, keine Namen).
 - [ ] **A-2 5 Erstnutzer organisieren** (Kommilitonen, die Kompass nie gesehen haben), Moderator = Annika, Protokoll = Imara oder Mehmet. ⏰ spätestens **12.12.**
 - [ ] **A-3 Session durchführen** auf `v2-after-fix`. Pro Person Zeit, Erfolg ja/nein, Beobachtung, Zitat. Ergebnis ≥ 4/5 → AC-02 **PASS**, sonst **FAIL** und Finding für die nächste Iteration.
   *Wichtig:* Die Aufgabenkarte ist eine Laptop-Anfrage. Wenn D-2 nicht behoben wäre, würde das den Test verfälschen. Das ist ein weiterer Grund, warum der Fix vorher kommt.
