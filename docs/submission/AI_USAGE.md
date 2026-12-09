@@ -13,8 +13,8 @@ Robot Framework suite or by manual review.
 ## Imara (project lead)
 - **AI generated:** project plan and task split (`docs/PROJEKTPLAN_TODO.md`), repository restructure
   and templates (PR #2), GitHub Actions workflow `robot-tests.yml`, ADR/evidence drafts (ATOS-07) — Claude Code.
-- **Revised / rejected:** **missing** — e.g. a suggestion that was changed after review
-  (candidate: the proposal to tag the *current* `main` as `v1-before-fix` was rejected because `main` already contained v2; the tag belongs on 697324a).
+- **Revised / rejected:** **missing** — Imara adds one real suggestion she changed or rejected
+  (prompt, AI output, her decision, reason).
 - **Verified by:** CI run 48277801734 reproduced the expected v1 result (11 passed / 4 failed); PR #2 reviewed before merge.
 
 ## Malik (driver, fix issue #1)
