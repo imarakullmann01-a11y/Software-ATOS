@@ -1,33 +1,79 @@
 # Traceability matrix (AC → method → test case → verdict per revision → evidence)
 
-## Run summary
+## Revisions under test
 
-| Criterion | Method | Cases | v1-before-fix | v2-after-fix | Evidence |
-| --- | --- | --- | --- | --- | --- |
-| AC-01 (functional suite) | Dynamic testing, system + component | TC-01 – TC-13 | 9/13 passed; TC-10 – TC-13 failed | 13/13 passed | [v1 run 1 report](../../Evidence/v1/run1/report.html), [v1 run 2 report](../../Evidence/v1/run2/report.html), [v2 run 1 report](../../Evidence/v2/run1/report.html), [v2 run 2 report](../../Evidence/v2/run2/report.html) |
-| AC-02 (automated decision checks) | Dynamic testing, component | TC-14 – TC-15 | 2/2 passed | 2/2 passed | Reports linked above |
-| AC-02 (first-time user usability) | Manual usability study | TC-16 | NOT RUN | NOT RUN | [AC-02 session record](./usability-AC-02.md) |
-| Full automated suite | Robot Framework | TC-01 – TC-15 | 11 passed, 4 failed | 15 passed, 0 failed | Reports and logs linked above; screenshots under each run's `screens/` |
+| Label | Commit | `prototype/index.html` sha256 | Note |
+| --- | --- | --- | --- |
+| **v1** (before fix) | `697324a` = tag `v1-before-fix` | `da958ba0e516…80490370` | source of `Evidence/v1/run1` + `run2` |
+| **v2** (after fix) | `37b137b` | `9d3e4e69472e…1ab8ac` | fix for issue #1 (ADR-01): context keywords weigh 1, whole-word match only, P09 + "won't turn on" |
+| v2 demo candidate | `1ba552c` | `8650cb78b350…18a80d8d` | fix + regression view + refactor; source of `Evidence/v2/demo-1ba552c` and `Evidence/v2/run2` |
+| current `main` | `b03e01f` (prototype) | `13e7c19a6383…16f5b74795` | + logo path (#26) + UI refactor (#27); matching logic unchanged; CI [48320954946](https://github.com/imarakullmann01-a11y/Software-ATOS/actions/runs/48320954946): 15/15 |
 
-## Regression cases (D-1 – D-4)
+The test suite (`tests/`) is the same for all revisions. Only the prototype changed.
+Tag `v2-after-fix` is set on the final demo commit after the review in #20.
 
-| Test / AC | Input | Expected result | Actual v1 (run 1 and run 2) | Actual v2 (run 1 and run 2) | Screenshot evidence |
-| --- | --- | --- | --- | --- | --- |
-| TC-10 / AC-01 / D-1 | `I need access to the VPN` | Open P08, Remote Access | FAIL: opened P03, Software Access | PASS: opened P08 | [v1](../../Evidence/v1/run1/screens/TC-10_Risk_VPN_access_request_issue_1.png) · [v2](../../Evidence/v2/run2/screens/TC-10_Risk_VPN_access_request_issue_1.png) |
-| TC-11 / AC-01 / D-2 | `I need a new laptop for home office` | Open P01, IT Hardware | FAIL: opened P08, Remote Access | PASS: opened P01 | [v1](../../Evidence/v1/run1/screens/TC-11_Risk_two_topics_laptop_for_home_office.png) · [v2](../../Evidence/v2/run2/screens/TC-11_Risk_two_topics_laptop_for_home_office.png) |
-| TC-12 / AC-01 / D-3 | `What are the canteen opening hours?` | No verified match; do not show a record | FAIL: incorrectly opened P07, Working Time | PASS: no verified match found | [v1](../../Evidence/v1/run1/screens/TC-12_Risk_out-of-scope_question_must_not_match.png) · [v2](../../Evidence/v2/run2/screens/TC-12_Risk_out-of-scope_question_must_not_match.png) |
-| TC-13 / AC-01 / D-4 | `my computer won't turn on` | Open P09, IT Support | FAIL: no record shown | PASS: opened P09 | [v1](../../Evidence/v1/run1/screens/TC-13_Risk_clear_incident_without_a_listed_keyword.png) · [v2](../../Evidence/v2/run2/screens/TC-13_Risk_clear_incident_without_a_listed_keyword.png) |
+**Setup for every automated run:** `pip install -r requirements.txt`, `python -m playwright install chromium`,
+`robot --outputdir <folder> tests/` (details: [`tests/README.md`](../../tests/README.md)). Test data is the
+synthetic process list inside `prototype/index.html` (P01 – P10) plus the inputs in the table below.
 
-Both historical v1 runs report the same 11/15 result and the same four regression failures. The v2 run 1 and the independent local v2 run 2 each report 15/15 passed. The v1 evidence is retained unchanged.
+## Summary per acceptance criterion
 
-## Reproducibility
+| Criterion | Method | Level | Why the method fits | Cases | v1 `697324a` | v2 `37b137b` / `1ba552c` | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AC-01 | Dynamic testing (automated, Robot Framework) | System + component | AC-01 is a pass/fail rule on observable output (correct process ID and fields) and must be re-checked on every change | TC-01 – TC-09 | PASS 9/9 | PASS 9/9 | `Evidence/v1/run1`, `run2` · `Evidence/v2/run1`, `run2`, `demo-1ba552c` |
+| AC-01 (risk) | Dynamic testing (automated) | System | regression cases for the found defects D-1 – D-4 (issue #1) | TC-10 – TC-13 | **FAIL 4/4** | **PASS 4/4** | screenshots, see Part A |
+| AC-02 (rule) | Dynamic testing (automated) | System + component | checks that timing and the 4-of-5 / 60 s decision rule are computed correctly | TC-14 – TC-15 | PASS 2/2 | PASS 2/2 | as above |
+| AC-02 (users) | Manual usability session | System | "first-time users find P01 in 60 s" can only be measured with real people | TC-16 | **NOT RUN** | **NOT RUN** | [`usability-AC-02.md`](./usability-AC-02.md) |
 
-The independent v2 run 2 was executed on Windows on 2026-12-09 with Python 3.13.7, Robot Framework 7.5.1, Playwright 1.63.0 and Chromium 153.0.8010.12. The tested `prototype/index.html` SHA-256 was `8650CB78B35052A86CA2B7A958785C8761541FD667F0E7E3A2BA152818A80D8D`.
+Totals of the automated suite: **v1 15 tests, 11 passed, 4 failed** (run1 and run2) ·
+**v2 15 tests, 15 passed, 0 failed** (run1, run2, demo-1ba552c).
 
-Command:
+## Part A – Automated evidence (Robot Framework, TC-01 – TC-15)
 
-```powershell
-robot --outputdir Evidence/v2/run2 tests/
-```
+| Run | Revision | Who / where | Result | Folder |
+| --- | --- | --- | --- | --- |
+| v1 run1 | `697324a` | 07.12.2026 | 11 passed, 4 failed | [`Evidence/v1/run1`](../../Evidence/v1/run1/report.html) |
+| v1 run2 | `697324a` | 07.12.2026 | 11 passed, 4 failed | [`Evidence/v1/run2`](../../Evidence/v1/run2/report.html) |
+| v2 run1 | `37b137b` | 09.12.2026, Linux container | 15 passed | [`Evidence/v2/run1`](../../Evidence/v2/run1/report.html) |
+| v2 run2 | `1ba552c` (prototype sha256 `8650cb78…`) | 09.12.2026, Mehmet, own Windows machine, Python 3.13.7, Robot 7.5.1, Playwright 1.63.0 | 15 passed | [`Evidence/v2/run2`](../../Evidence/v2/run2/report.html) |
+| demo | `1ba552c` | 09.12.2026, Linux container | 15 passed | [`Evidence/v2/demo-1ba552c`](../../Evidence/v2/demo-1ba552c/report.html) |
 
-The run produced 15 screenshots, `report.html`, `log.html` and `output.xml` in `Evidence/v2/run2/`. Use a new run directory for subsequent evidence; do not overwrite historical runs.
+| Test | AC | Input | Expected | v1 run1 / run2 | v2 run1 | v2 run2 | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TC-01 | AC-01 | "I need a new laptop" | P01 record, confidence 70 %, prerequisites, steps, destination; *Confirm* opens Atos Hardware Shop (mock) | PASS / PASS | PASS | PASS | `screens/TC-01_…png` |
+| TC-02 | AC-01 | "I need to claim my travel costs" | ambiguous: "Expenses / Business Travel", no record, 10 category chips | PASS / PASS | PASS | PASS | `screens/TC-02_…png` |
+| TC-03 | AC-01 | "help" | no match, "never invents instructions", no record, 10 chips | PASS / PASS | PASS | PASS | `screens/TC-03_…png` |
+| TC-04 | AC-01 | "" · "ab" · "abc" | "Please enter a request first." twice, then "No verified match found" | PASS / PASS | PASS | PASS | `screens/TC-04_…png` |
+| TC-05 | AC-01 | category P06 | P06 record, "Opened from category list", no confidence | PASS / PASS | PASS | PASS | `screens/TC-05_…png` |
+| TC-06 | AC-01 | "I need a new laptop" → *Not what I meant* | record closed, 10 chips, step "1 DESCRIBE" active | PASS / PASS | PASS | PASS | `screens/TC-06_…png` |
+| TC-07 | AC-01 | 10 labelled requests | 10/10 correct IDs, Decision PASS, no FAIL cells | PASS / PASS | PASS | PASS | `screens/TC-07_…png` |
+| TC-08 | AC-01 | 1 then 2 expected IDs set to P99 (in memory) | 9/10 → PASS · 8/10 → FAIL | PASS / PASS | PASS | PASS | `screens/TC-08_…png` |
+| TC-09 | AC-01 | "Passwort gesperrt" | P02 | PASS / PASS | PASS | PASS | `screens/TC-09_…png` |
+| **TC-10** (D-1) | AC-01 | "I need access to the VPN" | **P08** | **FAIL – opened P03** / same | **PASS – P08** | **PASS** | [v1](../../Evidence/v1/run1/screens/TC-10_Risk_VPN_access_request_issue_1.png) · [v2 run1](../../Evidence/v2/run1/screens/TC-10_Risk_VPN_access_request_issue_1.png) · [v2 run2](../../Evidence/v2/run2/screens/TC-10_Risk_VPN_access_request_issue_1.png) |
+| **TC-11** (D-2) | AC-01 | "I need a new laptop for home office" | **P01** | **FAIL – opened P08** / same | **PASS – P01** | **PASS** | [v1](../../Evidence/v1/run1/screens/TC-11_Risk_two_topics_laptop_for_home_office.png) · [v2 run1](../../Evidence/v2/run1/screens/TC-11_Risk_two_topics_laptop_for_home_office.png) · [v2 run2](../../Evidence/v2/run2/screens/TC-11_Risk_two_topics_laptop_for_home_office.png) |
+| **TC-12** (D-3) | AC-01 | "What are the canteen opening hours?" | **No verified match found** | **FAIL – P07 record shown** ("hours") / same | **PASS – no match** | **PASS** | [v1](../../Evidence/v1/run1/screens/TC-12_Risk_out-of-scope_question_must_not_match.png) · [v2 run1](../../Evidence/v2/run1/screens/TC-12_Risk_out-of-scope_question_must_not_match.png) · [v2 run2](../../Evidence/v2/run2/screens/TC-12_Risk_out-of-scope_question_must_not_match.png) |
+| **TC-13** (D-4) | AC-01 | "my computer won't turn on" | **P09** | **FAIL – no record shown** / same | **PASS – P09** | **PASS** | [v1](../../Evidence/v1/run1/screens/TC-13_Risk_clear_incident_without_a_listed_keyword.png) · [v2 run1](../../Evidence/v2/run1/screens/TC-13_Risk_clear_incident_without_a_listed_keyword.png) · [v2 run2](../../Evidence/v2/run2/screens/TC-13_Risk_clear_incident_without_a_listed_keyword.png) |
+| TC-14 | AC-02 | timed run, "I need a laptop for a new project" → *Confirm* | "Selected P01 (correct)", 1/1, "4 to go" | PASS / PASS | PASS | PASS | `screens/TC-14_…png` |
+| TC-15 | AC-02 | injected runs 59.9 / 60.0 / 60.1 s, helped, wrong | 2/5 FAIL · 4/5 PASS · 3/5 FAIL | PASS / PASS | PASS | PASS | `screens/TC-15_…png` |
+
+`screens/` means the `screens/` folder of each run listed above. Sources of the "actual" values:
+`output.xml` of each run. Failure messages for v1 are quoted from the Robot log, e.g.
+`"I need access to the VPN" opened P03, expected P08`. TC-08 and TC-15 inject data in memory;
+they verify the decision rules, not real user sessions.
+
+## Part B – Manual evidence (TC-16, AC-02 with five first-time users)
+
+| Test | AC | Input | Expected | Actual v1 | Actual v2 | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| TC-16 | AC-02 | task card "You need a laptop for a new project…", 5 first-time users | ≥ 4/5 confirm P01 within 60.0 s without help | **NOT RUN** | **NOT RUN** | protocol: [`usability-AC-02.md`](./usability-AC-02.md) |
+
+TC-16 is **not part of the automated suite** and has **not been carried out**. TC-14 and TC-15 only
+check that the timing and the decision rule work. `usability-AC-02-simulated-pilot.md` and the
+persona walkthrough in issue #12 are simulations with fictional personas and estimated times – they
+are **not evidence** for TC-16 or AC-02. AC-02 stays **OPEN** until the real session has taken place
+and its results are recorded here.
+
+## Open
+
+- TC-16 / AC-02: real session with five first-time users (#12)
+- Review of the demo diff against AC-01 (#20), then tag `v2-after-fix`
