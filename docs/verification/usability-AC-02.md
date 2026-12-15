@@ -6,8 +6,8 @@
 | **Criterion (AC-02)** | ≥ 4 of 5 first-time users find the correct next action within 60 s without assistance |
 | **Quality characteristic** | ISO/IEC 25010 Interaction capability (learnability, operability) |
 | **Correct action** | Confirm process **P01** ("Request a laptop or hardware") via *Confirm & open tool* |
-| **Revision under test** | commit [`1ba552c`](https://github.com/imarakullmann01-a11y/Software-ATOS/commit/1ba552ca5a5d0a4c611202910ebf95a693a60b78) (demo version, current `main`) – replace with tag `v2-after-fix` once it is set |
-| **Date / place** | … |
+| **Revision under test** | tag `v2-after-fix` = commit [`1ba552c`](https://github.com/imarakullmann01-a11y/Software-ATOS/commit/1ba552ca5a5d0a4c611202910ebf95a693a60b78) (demo version; `main` contains later commits #26, #27) |
+| **Date / place** | 09.12.2026 , Mannheim |
 | **Moderator** | … (Annika) · **Note-taker:** … |
 | **Procedure source** | this file only – `run-instruction.pdf` describes v1 and is outdated for this session |
 | **Preparation** | `usability-AC-02-simulated-pilot.md` (simulation, **not evidence**) |
@@ -96,9 +96,7 @@ stops on the record without confirming.
 `successful runs = number of rows with Success = yes` → **PASS if ≥ 4/5, otherwise FAIL.**
 The prototype computes the same decision automatically after five runs; both must agree.
 
-**Result:** …/5 → **PASS / FAIL** · Evidence: `Evidence/v2/ac02-evidence-tab.png`
-**Traceability:** set TC-16 in `docs/verification/traceability.md` from BLOCKED to the result.
-A FAIL is reported as a finding in `docs/submission/RELEASE_DECISION.md`, not hidden.
+**Result (simulated):** 5/5 → PASS **in simulation only**. Real-user evidence for AC-02 is still missing. Main risk: synonyms ("computer", "PC", "Rechner", "MacBook") give no match, and P-E needed ~49 s via the fallback.
 
 ## 10 · How to enter the real measurements
 
