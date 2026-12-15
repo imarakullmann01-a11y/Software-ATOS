@@ -55,6 +55,7 @@ Robot Framework suite or by manual review.
   Malik did not check CI himself; it is green: [run 48288480065](https://github.com/imarakullmann01-a11y/Software-ATOS/actions/runs/48288480065) on 1ba552c.
 - **Engineering judgment visible:** Malik corrected his own first commit description, which understated the change.
 - Earlier drafts in `archive/malik-drafts-2026-12-09/` (v2 draft only added `.hide{display:none!important}`, still 11/4) were not used.
+  
 **Original prompts**
   Prompt 1: Develop the Application
 Build the application.
