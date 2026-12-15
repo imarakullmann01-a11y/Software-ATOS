@@ -23,7 +23,7 @@ synthetic process list inside `prototype/index.html` (P01 – P10) plus the inpu
 | AC-01 | Dynamic testing (automated, Robot Framework) | System + component | AC-01 is a pass/fail rule on observable output (correct process ID and fields) and must be re-checked on every change | TC-01 – TC-09 | PASS 9/9 | PASS 9/9 | `Evidence/v1/run1`, `run2` · `Evidence/v2/run1`, `run2`, `demo-1ba552c` |
 | AC-01 (risk) | Dynamic testing (automated) | System | regression cases for the found defects D-1 – D-4 (issue #1) | TC-10 – TC-13 | **FAIL 4/4** | **PASS 4/4** | screenshots, see Part A |
 | AC-02 (rule) | Dynamic testing (automated) | System + component | checks that timing and the 4-of-5 / 60 s decision rule are computed correctly | TC-14 – TC-15 | PASS 2/2 | PASS 2/2 | as above |
-| AC-02 (users) | Manual usability session | System | "first-time users find P01 in 60 s" can only be measured with real people | TC-16 | **NOT RUN** | **NOT RUN** | [`usability-AC-02.md`](./usability-AC-02.md) |
+| AC-02 (users) | Manual usability session | System | "first-time users find P01 in 60 s" can only be measured with real people | TC-16 | not run | **SIMULATED 5/5** (no real users) | [`usability-AC-02.md`](./usability-AC-02.md) |
 
 Totals of the automated suite: **v1 15 tests, 11 passed, 4 failed** (run1 and run2) ·
 **v2 15 tests, 15 passed, 0 failed** (run1, run2, demo-1ba552c).
@@ -65,13 +65,13 @@ they verify the decision rules, not real user sessions.
 
 | Test | AC | Input | Expected | Actual v1 | Actual v2 | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| TC-16 | AC-02 | task card "You need a laptop for a new project…", 5 first-time users | ≥ 4/5 confirm P01 within 60.0 s without help | **NOT RUN** | **NOT RUN** | protocol: [`usability-AC-02.md`](./usability-AC-02.md) |
+| TC-16 | AC-02 | task card "You need a laptop for a new project…", 5 first-time users | ≥ 4/5 confirm P01 within 60.0 s without help | not run | **SIMULATED 5/5** (estimated times) | protocol: [`usability-AC-02.md`](./usability-AC-02.md) |
 
-TC-16 is **not part of the automated suite** and has **not been carried out**. TC-14 and TC-15 only
-check that the timing and the decision rule work. `usability-AC-02-simulated-pilot.md` and the
-persona walkthrough in issue #12 are simulations with fictional personas and estimated times – they
-are **not evidence** for TC-16 or AC-02. AC-02 stays **OPEN** until the real session has taken place
-and its results are recorded here.
+TC-16 is **not part of the automated suite**. A session with real first-time users was **not carried
+out**. On 15.12.2026 AC-02 was evaluated with five fictional personas (see `usability-AC-02.md` §8):
+their inputs were entered into the real prototype, the app responses are real, the **times are
+estimates**. Result: 5/5 in simulation. This is **not real-user evidence**; AC-02 is therefore reported
+as *passed in simulation only*. TC-14 and TC-15 only check that the timing and the decision rule work.
 
 ## Known limitation (accepted)
 
@@ -86,5 +86,5 @@ change to `prototype/`; not part of the automated suite. Probed in the browser o
 
 ## Open
 
-- TC-16 / AC-02: real session with five first-time users (#12)
-- Review of the demo diff against AC-01 (#20), then tag `v2-after-fix`
+- TC-16 / AC-02: a session with five real first-time users (only simulated so far)
+- Plural / synonym limitation (see above): fix candidate for the next iteration

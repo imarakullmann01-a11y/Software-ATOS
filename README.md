@@ -14,6 +14,7 @@ Employees describe a workplace need in everyday language. Atos Compass matches i
 | **Status** | v2 fixes issue #1 (15/15 automated tests) · see [release decision](docs/submission/RELEASE_DECISION.md) |
 
 ## Quick start
+0. To see exactly the demo version: `git checkout v2-after-fix` (`main` also contains the later logo fix #26 and UI refactor #27; matching is unchanged).
 1. Open [`prototype/index.html`](prototype/index.html) in any browser – no installation, no server.
 2. Type a request, e.g. *"I need a new laptop"*, and click **Find process**.
 3. Check the result in the **Evidence** tab: *Run all 10 requests* (AC-01) and the regression check.
@@ -28,7 +29,7 @@ Employees describe a workplace need in everyday language. Atos Compass matches i
 | ID | Criterion | How we check it |
 | --- | --- | --- |
 | AC-01 | ≥ 9/10 labelled requests open the correct process ID with all required fields | Robot Framework suite (TC-01 – TC-15), run by GitHub Actions on every push and pull request |
-| AC-02 | ≥ 4/5 first-time users find the correct next action (confirm P01) in ≤ 60 s without help | Usability session with 5 users (TC-16): [protocol](docs/verification/usability-AC-02.md) |
+| AC-02 | ≥ 4/5 first-time users find the correct next action (confirm P01) in ≤ 60 s without help Usability session (TC-16), **simulated with 5 fictional personas, not real users**: [protocol](docs/verification/usability-AC-02.md) |
 
 ## Versions
 | Version | Revision | Result |
@@ -94,7 +95,7 @@ archive/                   earlier drafts and the old Selenium suite (not used)
 | Mehmet Altun | Robot Framework, GitHub Actions, test evidence |
 | Annika Krüger | Usability validation (AC-02), presentation, demo |
 
-Who did what, including how AI assistants were used: [`CONTRIBUTION_SUMMARY.md`](docs/submission/CONTRIBUTION_SUMMARY.md) · [`AI_USAGE.md`](docs/submission/AI_USAGE.md) · team plan (German): [`docs/PROJEKTPLAN_TODO.md`](docs/PROJEKTPLAN_TODO.md)
+Who did what, including how AI assistants were used: [`CONTRIBUTION_SUMMARY.md`](docs/submission/CONTRIBUTION_SUMMARY.md) · [`AI_USAGE.md`](docs/submission/AI_USAGE.md) · old team plan (German, archived): [`archive/planning/PROJEKTPLAN_TODO.md`](archive/planning/PROJEKTPLAN_TODO.md)
 
 ## Dates
 - Final submission: **15.12.2026, 18:00** (course shared folder)
