@@ -101,6 +101,7 @@ The prototype computes the same decision automatically after five runs; both mus
 **Result (simulated):** 5/5 → PASS **in simulation only**. Real-user evidence for AC-02 is still missing. Main risk: synonyms ("computer", "PC", "Rechner", "MacBook") give no match, and P-E needed ~49 s via the fallback.
 
 ## 10 · How to enter the real measurements
+*These steps apply to a future real session; §8 currently contains only the simulation.*
 
 1. Copy the time, path, help flag and result of each run from the Evidence tab and your notes into §8.
 2. Fill in the header fields (revision commit ID, date, moderator, note-taker) and §9.
