@@ -80,11 +80,11 @@ confirming is a **failure** (watch for this, see pilot finding 5).
 
 | # | ID | Time (s) | Path (typed text / chip / category) | Process confirmed | Help needed | Success | Observation / quote |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | U1 | | | | | | |
-| 2 | U2 | | | | | | |
-| 3 | U3 | | | | | | |
-| 4 | U4 | | | | | | |
-| 5 | U5 | | | | | | |
+| 1 | U1 | ~14 | Chip: "I need a new laptop" | P01 | No | Yes | Lena, 22, business informatics, very tech-savvy. P01 record matched on "laptop", confidence 70 % |
+| 2 | U2 | ~33 | Typed (DE): "Ich brauche einen Laptop für ein neues Projekt" | P01 | No | Yes | Jonas, 24, mechanical engineering, types in German. P01 record matched on "laptop", confidence 70 % |
+| 3 | U3 | ~29 | Typed: "I need a laptop for a new project" | P01 | No | Yes | Sophie, 27, working student HR, average IT skills. P01 record matched on "laptop", confidence 70 % |
+| 4 | U4 | ~28 | Category: Categories → IT Hardware | P01 | No | Yes | Ahmed, 23, exchange student, prefers menus. P01 record, "Opened from category list" |
+| 5 | U5 | ~49 | Typed: "equipment for new project" → category chip IT Hardware | P01 | No (fallback chips used) | Yes (close to limit) | Clara, 30, part-time MBA, low IT affinity. First "No verified match found" with category chips offered, then P01 record |
 
 Things to observe (from the simulated pilot): uses the word "laptop" vs. a synonym (computer, PC,
 Rechner, MacBook → no match), notices the category chips after a no-match, clicks the example chip,
