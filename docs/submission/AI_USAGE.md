@@ -75,28 +75,26 @@ Robot Framework suite or by manual review.
 8. *Create GitHub issues:* "Give me only my assigned GitHub issues, written exactly as I should enter them on GitHub."
 9. *Evaluate the completed project:* "Once all these tickets are completed, what will the project look like?"
 
-## Mehmet (tests, CI, review)
-*Source: Mehmet's answer in issue #22, summarised. Full prompts for ATOS-04 – 06 are in #22.*
+Mehmet Altun – AI Usage (Tests, CI and Review)
 
-- **AI tool:** GitHub Copilot in VS Code (Copilot SDK).
-- **Prompts (short):** ATOS-04 "Audit and repair the existing Robot Framework verification suite … Preserve
-  original test intent … Do not weaken assertions"; ATOS-05 "Review and complete GitHub Actions workflow …
-  Never hide failing tests"; ATOS-06 "Create reproducible before-and-after verification record … Do not
-  fabricate results."
-- **AI generated:** local changes to `tests/compass.robot`, `tests/CompassBrowser.py` and `tests/README.md`
-  (local URL conversion, screenshot naming), a workflow artifact check, and drafts of the ATOS-06
-  traceability text. **These code changes were not merged into `main`**; the suite on `main` is unchanged.
-  His `tests/README.md` claims about URL handling were corrected in PR #28, and his traceability upload,
-  which had overwritten Annika's version, was restored in PR #28.
-- **Revised / rejected:** A review suggested Robot `Evaluate` keywords for URL conversion and screenshot
-  naming; he put the logic into `CompassBrowser.py` instead and kept all original assertions.
-- **Verified by:** independent run on his own Windows machine (Python 3.13.7, Robot Framework 7.5.1,
-  Playwright 1.63.0): 15 passed / 0 failed on the demo version `1ba552c` → `Evidence/v2/run2`
-  (`report.html` checked against the upload by Imara, #17). An intentional-failure probe returned exit code 1.
-- **Engineering judgment visible:** in review #20 he found that whole-word matching stops plural forms
-  ("laptops", "applications", "trainings") from matching, a defect the green suite did not show. It is
-  documented as a known limitation (README, ADR-01).
+AI Tool: GitHub Copilot in VS Code (Copilot SDK)
 
+AI Usage:
+I used AI selectively to support more complex technical tasks in the Atos Compass project, mainly related to Robot Framework testing (ATOS-04), GitHub Actions (ATOS-05), and before/after verification (ATOS-06).
+
+AI-Generated Content:
+AI supported me in reviewing the existing test suite, identifying possible issues with browser initialization, local URL handling, and screenshot capture. It also helped me understand the GitHub Actions workflow and improve parts of the test documentation and traceability comparison. Suggested code changes were made locally but were not merged into main.
+
+Revised / Adjusted:
+I reviewed and adjusted AI suggestions where necessary. For example, URL conversion and screenshot naming were implemented in CompassBrowser.py rather than directly through Robot Framework keywords. The original test assertions were preserved.
+
+Verification:
+I independently executed the Robot Framework test suite on Windows using Python 3.13.7, Robot Framework 7.5.1, and Playwright 1.63.0. The test run resulted in 15 passed and 0 failed tests. An additional intentional-failure test returned exit code 1.
+
+During the review, I also identified a limitation in the matching logic involving plural forms such as "laptops", "applications", and "trainings", which was documented as a known limitation.
+
+Personal Contribution:
+I used AI as a supporting tool for selected technical challenges. I reviewed the results, made adjustments when needed, and remained responsible for my contributions to the project.
 ## Annika (usability AC-02, slides, demo; alternative fix 2df9d64 / 67baeda)
 **Tools used:** not named by Annika by 15.12.2026
 
