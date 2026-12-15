@@ -7,15 +7,15 @@ that fired. AI tools were used only **during development** (planning, code draft
 documentation). Every AI output listed below was reviewed by a team member and verified with the
 Robot Framework suite or by manual review.
 
-> Entries marked **missing** must be filled in by the named member with the real prompt, the real
-> AI output and their own decision. Nothing on this page may be invented.
+> Each section is based on the member's own statement (issue #21 for Malik, #22 for Mehmet, Annika's
+> own text). Nothing on this page is invented; where a detail was not provided, this is stated.
 
 ## Imara (versioning, documentation, release)
 - **AI tools:** Claude (claude.ai chat, 23.11.–15.12.2026) and Claude Code (repository work).
 - **AI generated:**
-  - Project plan, task split and repository structure (`docs/PROJEKTPLAN_TODO.md`, PR #2), GitHub Actions
+  - Project plan, task split and repository structure (`archive/planning/PROJEKTPLAN_TODO.md`, PR #2), GitHub Actions
     workflow `robot-tests.yml`, ADR/evidence drafts (ATOS-07) — Claude Code.
-  - Midpoint material: run instruction (`docs/verification/run-instruction.pdf`), text of issue #1,
+  - Midpoint material: run instruction (`archive/planning/run-instruction.pdf`), text of issue #1,
     first Robot/Selenium test draft (now in `archive/`) — Claude chat.
   - Lecture 4: drafts for the matrix exercise (slide 21) and a review of our verification suite
     (missing criteria from the project brief, missing commit ID, debatable expectation in TC-13).
@@ -74,14 +74,31 @@ Robot Framework suite or by manual review.
 7. *Distribute tasks equally:* "Distribute the tasks equally based on workload. Everyone is working with GitHub. Our goal is to achieve the highest possible grade."
 8. *Create GitHub issues:* "Give me only my assigned GitHub issues, written exactly as I should enter them on GitHub."
 9. *Evaluate the completed project:* "Once all these tickets are completed, what will the project look like?"
-    
+
 ## Mehmet (tests, CI, review)
-- **AI generated:** **missing** (Robot suite `tests/compass.robot`, `tests/CompassBrowser.py`?)
-- **Revised / rejected:** **missing**
-- **Verified by:** **missing**
+*Source: Mehmet's answer in issue #22, summarised. Full prompts for ATOS-04 – 06 are in #22.*
+
+- **AI tool:** GitHub Copilot in VS Code (Copilot SDK).
+- **Prompts (short):** ATOS-04 "Audit and repair the existing Robot Framework verification suite … Preserve
+  original test intent … Do not weaken assertions"; ATOS-05 "Review and complete GitHub Actions workflow …
+  Never hide failing tests"; ATOS-06 "Create reproducible before-and-after verification record … Do not
+  fabricate results."
+- **AI generated:** local changes to `tests/compass.robot`, `tests/CompassBrowser.py` and `tests/README.md`
+  (local URL conversion, screenshot naming), a workflow artifact check, and drafts of the ATOS-06
+  traceability text. **These code changes were not merged into `main`**; the suite on `main` is unchanged.
+  His `tests/README.md` claims about URL handling were corrected in PR #28, and his traceability upload,
+  which had overwritten Annika's version, was restored in PR #28.
+- **Revised / rejected:** A review suggested Robot `Evaluate` keywords for URL conversion and screenshot
+  naming; he put the logic into `CompassBrowser.py` instead and kept all original assertions.
+- **Verified by:** independent run on his own Windows machine (Python 3.13.7, Robot Framework 7.5.1,
+  Playwright 1.63.0): 15 passed / 0 failed on the demo version `1ba552c` → `Evidence/v2/run2`
+  (`report.html` checked against the upload by Imara, #17). An intentional-failure probe returned exit code 1.
+- **Engineering judgment visible:** in review #20 he found that whole-word matching stops plural forms
+  ("laptops", "applications", "trainings") from matching, a defect the green suite did not show. It is
+  documented as a known limitation (README, ADR-01).
 
 ## Annika (usability AC-02, slides, demo; alternative fix 2df9d64 / 67baeda)
-**Tools used:** [TOOL, e.g. Claude / ChatGPT / GitHub Copilot]
+**Tools used:** not named by Annika by 15.12.2026
 
 **What the AI generated**
 - Parts of the presentation slides (first drafts of structure and wording)
@@ -101,13 +118,14 @@ workflow already defined in the repository). In those cases I kept the simpler s
 or rewrote the content myself so that I could explain and check every part.
 
 **Verified by:** Automated tests and manual testing of the
-changes for ATOS-10 to ATOS-12 [and other issues]. I checked the presentation and
+changes for ATOS-10 to ATOS-12 and ATOS-04 to ATOS-06. I checked the presentation and
 the script for correctness against the repository and our documentation.
 
 
 
 
 ## Rules we followed
-1. No AI output is merged without a human reading the diff.
+1. No AI output goes into the repository without a team member reading it. Some documentation commits
+   went directly to `main` without a pull request; code changes to `prototype/` went through pull requests.
 2. Every code change is checked by the automated suite before and after.
 3. AI suggestions that conflict with the evidence are rejected and documented here.

@@ -7,9 +7,9 @@
 | **Quality characteristic** | ISO/IEC 25010 Interaction capability (learnability, operability) |
 | **Correct action** | Confirm process **P01** ("Request a laptop or hardware") via *Confirm & open tool* |
 | **Revision under test** | tag `v2-after-fix` = commit [`1ba552c`](https://github.com/imarakullmann01-a11y/Software-ATOS/commit/1ba552ca5a5d0a4c611202910ebf95a693a60b78) (demo version; `main` contains later commits #26, #27) |
-| **Date / place** | 09.12.2026 , Mannheim |
-| **Moderator** | … (Annika) · **Note-taker:** … |
-| **Procedure source** | this file only – `run-instruction.pdf` describes v1 and is outdated for this session |
+| **Date / place** | 09.12.2026, Mannheim (simulation) |
+| **Moderator** | Annika (simulation) · **Note-taker:** – (no real session) |
+| **Procedure source** | this file only – `archive/planning/run-instruction.pdf` describes v1 and is outdated for this session |
 | **Preparation** | `usability-AC-02-simulated-pilot.md` (simulation, **not evidence**) |
 
 ## Quality scenario (Lecture 2)
@@ -80,8 +80,6 @@ confirming is a **failure** (watch for this, see pilot finding 5).
 ## 8 · Simulated runs (fictional personas – NOT real participants)
 
 | # | ID | Est. time (s) | Path (typed text / chip / category) | Process confirmed | Help needed | Success | Persona / observation |
-
-| # | ID | Time (s) | Path (typed text / chip / category) | Process confirmed | Help needed | Success | Observation / quote |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | U1 | ~14 | Chip: "I need a new laptop" | P01 | No | Yes | Lena, 22, business informatics, very tech-savvy. P01 record matched on "laptop", confidence 70 % |
 | 2 | U2 | ~33 | Typed (DE): "Ich brauche einen Laptop für ein neues Projekt" | P01 | No | Yes | Jonas, 24, mechanical engineering, types in German. P01 record matched on "laptop", confidence 70 % |

@@ -1,6 +1,6 @@
 # Final presentation (15 min demo + 5 min Q&A, 16.12.2026)
 
-Put here: `slides.pdf`, the demo script and the link to the fallback recording.
+Slides: [`slides.pptx`](slides.pptx) (12 slides). The demo uses tag `v2-after-fix` (`1ba552c`).
 
 | Block | Time | Content | Speaker |
 | --- | --- | --- | --- |

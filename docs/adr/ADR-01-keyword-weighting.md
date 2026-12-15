@@ -53,5 +53,5 @@ The core problem: the **context** of a request ("access to", "home office") outw
 - 37b137b also removed the out-of-scope text, the "further concerns" hint, the in-page regression panel "1b" and the embedded logo that 67baeda had added (confirmed by Malik in #21); a new regression view followed in a291c7b;
   the logo path `assets/atos-logo-white.png` did not exist (same as in v1); fixed in #26. The out-of-scope text and "further concerns" hint were never in v1 – nothing was removed relative to v1.
 - Demo version: `1ba552c` (regression view a291c7b + refactor 1ba552c on top of the fix, same matching results; confirmed by Malik in #23).
-- Open: a second team member must review the diff `697324a..1ba552c` (#20) before tag `v2-after-fix` is set on `1ba552c`.
-- Open: whether AI generated either fix is recorded in `AI_USAGE.md` (ATOS-08).
+- Done: the diff `697324a..1ba552c` was reviewed by Mehmet (#20); tag `v2-after-fix` is set on `1ba552c`.
+- Done: AI use for the fix (GitHub Copilot, Malik) and for the alternative is recorded in `AI_USAGE.md` (ATOS-08).

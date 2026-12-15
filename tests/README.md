@@ -70,5 +70,5 @@ TC-10 – TC-13 stay in the suite as regression tests.
 - TC-08 and TC-15 change data in memory via JavaScript to reach the 9/10 and
   60 s / 4-of-5 boundaries. They check the decision rule, not real user sessions.
 - TC-16 (5-participant usability session, AC-02) is **manual and not part of this suite**.
-  Protocol: `docs/verification/usability-AC-02.md` (`run-instruction.pdf` describes v1 and is
+  Protocol: `docs/verification/usability-AC-02.md` (`archive/planning/run-instruction.pdf` describes v1 and is
   outdated). Simulated personas are not evidence.
