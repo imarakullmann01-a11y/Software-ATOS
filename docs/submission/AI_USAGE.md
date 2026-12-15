@@ -75,7 +75,7 @@ Robot Framework suite or by manual review.
 8. *Create GitHub issues:* "Give me only my assigned GitHub issues, written exactly as I should enter them on GitHub."
 9. *Evaluate the completed project:* "Once all these tickets are completed, what will the project look like?"
 
-Mehmet Altun – AI Usage (Tests, CI and Review)
+**Mehmet Altun – AI Usage (Tests, CI and Review)**
 
 AI Tool: GitHub Copilot in VS Code (Copilot SDK)
 
