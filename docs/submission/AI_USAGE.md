@@ -11,11 +11,32 @@ Robot Framework suite or by manual review.
 > AI output and their own decision. Nothing on this page may be invented.
 
 ## Imara (versioning, documentation, release)
-- **AI generated:** project plan and task split (`docs/PROJEKTPLAN_TODO.md`), repository restructure
-  and templates (PR #2), GitHub Actions workflow `robot-tests.yml`, ADR/evidence drafts (ATOS-07) — Claude Code.
-- **Revised / rejected:** **missing** — Imara adds one real suggestion she changed or rejected
-  (prompt, AI output, her decision, reason).
-- **Verified by:** CI run 48277801734 reproduced the expected v1 result (11 passed / 4 failed); PR #2 reviewed before merge.
+- **AI tools:** Claude (claude.ai chat, 23.11.–15.12.2026) and Claude Code (repository work).
+- **AI generated:**
+  - Project plan, task split and repository structure (`docs/PROJEKTPLAN_TODO.md`, PR #2), GitHub Actions
+    workflow `robot-tests.yml`, ADR/evidence drafts (ATOS-07) — Claude Code.
+  - Midpoint material: run instruction (`docs/verification/run-instruction.pdf`), text of issue #1,
+    first Robot/Selenium test draft (now in `archive/`) — Claude chat.
+  - Lecture 4: drafts for the matrix exercise (slide 21) and a review of our verification suite
+    (missing criteria from the project brief, missing commit ID, debatable expectation in TC-13).
+- **Example prompt (07.12.2026, translated from German):** "Do the task based on what we know,
+  in detail for our project; question it critically and ask me follow-up questions."
+- **Revised / rejected:** For the matrix exercise (Lecture 4, slide 21) the AI first produced a matrix
+  that split our single text field into "content" × "language". I **rejected** it after the lecturer
+  made clear he wanted X and Y as input classes like on slides 14–19. A second AI version
+  (request length × number of processes) was also not used. The team kept Annika's version
+  (X = intended process, Y = number of processes with a keyword hit) and I used the AI only to
+  **review** it. From that review I accepted two corrections: case C expected "ask back" instead of
+  a hint the prototype cannot show, and case D accepts P09 *or* P01 because P01 contains the keyword
+  "computer kaputt". I also removed the claim that the matrix "covers the boundary analysis",
+  because it only covers values just outside the valid range.
+- **Verified by:** Every AI statement about prototype behaviour was checked by running the request
+  against `matchRequest()` before it went into a document. The results matched the Robot runs
+  (v1: TC-10 – TC-13 fail, CI run 48277801734: 11 passed / 4 failed). Requirements were checked
+  against the slides (L4 slide 21, L5 slide 14) and the lecturer's feedback in class, not against the
+  AI's summary of them.
+- **Engineering judgment visible:** I did not accept the first, formally correct answer when it did not
+  match what the lecturer asked for, and I kept the team's own matrix instead of replacing it with the AI's.
 
 ## Malik (driver, fix issue #1)
 *Source: Malik's answer in issue #21 (09.12.2026), summarised.*
