@@ -55,6 +55,27 @@ Robot Framework suite or by manual review.
   Malik did not check CI himself; it is green: [run 48288480065](https://github.com/imarakullmann01-a11y/Software-ATOS/actions/runs/48288480065) on 1ba552c.
 - **Engineering judgment visible:** Malik corrected his own first commit description, which understated the change.
 - Earlier drafts in `archive/malik-drafts-2026-12-09/` (v2 draft only added `.hide{display:none!important}`, still 11/4) were not used.
+**Original prompts**
+  Prompt 1: Develop the Application
+Build the application.
+Prompt 2: Provide Project Files
+Give me the ZIP file.
+Prompt 3: Troubleshooting
+Nothing works. Find the error and give me the Git commit message. I can't click on anything.
+Prompt 4: Integrate Atos Design
+Now integrate the Atos design. You already have the Atos logos, branding, and colors.
+Prompt 5: Create Git Commit
+Give me a Git commit message.
+Prompt 6: Create Development Tickets
+The ZIP file contains the current state of the project, and the PDF contains the evaluation criteria.
+We are working on this project as a team. Create precise development tickets for the solution so that each team member can independently give their assigned ticket to an AI and have it implemented.
+Do you need any additional information before creating the tickets?
+Prompt 7: Distribute Tasks Equally
+Distribute the tasks equally based on workload. Everyone is working with GitHub. Our goal is to achieve the highest possible grade.
+Prompt 8: Create GitHub Issues
+Give me only my assigned GitHub issues, written exactly as I should enter them on GitHub.
+Prompt 9: Evaluate the Completed Project
+Once all these tickets are completed, what will the project look like?
 
 ## Mehmet (tests, CI, review)
 - **AI generated:** **missing** (Robot suite `tests/compass.robot`, `tests/CompassBrowser.py`?)
