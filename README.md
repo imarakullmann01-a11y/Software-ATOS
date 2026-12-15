@@ -10,8 +10,8 @@ Employees describe a workplace need in everyday language. Atos Compass matches i
 | **Course** | Werkzeuge und Methoden der Softwareentwicklung · DHBW Mannheim |
 | **Lecturer** | Dr.-Ing. Pablo Antonino |
 | **Team** | Imara Kullmann · Malik Logan · Mehmet Altun · Annika Krüger ([roles](#team)) |
-| **Demo version** | commit `1ba552c` on `main` (tag `v2-after-fix` after review) |
-| **Status** | v2 fixes issue #1 (15/15 automated tests) · open: review, tags, AC-02 session – see [release decision](docs/submission/RELEASE_DECISION.md) |
+| **Demo version** | tag `v2-after-fix` = commit `1ba552c` (reviewed in #20) |
+| **Status** | v2 fixes issue #1 (15/15 automated tests) · see [release decision](docs/submission/RELEASE_DECISION.md) |
 
 ## Quick start
 1. Open [`prototype/index.html`](prototype/index.html) in any browser – no installation, no server.
@@ -33,9 +33,9 @@ Employees describe a workplace need in everyday language. Atos Compass matches i
 ## Versions
 | Version | Revision | Result |
 | --- | --- | --- |
-| v1 – before the fix | commit `697324a` (= tag `Beforebug` `73a663a`) · tag `v1-before-fix` to be created | 11 passed / 4 failed – known defects D-1 – D-4 |
+| v1 – before the fix | tag `v1-before-fix` = commit `697324a` | 11 passed / 4 failed – known defects D-1 – D-4 |
 | v2 – the fix | commit `37b137b` | 15/15 passed |
-| **v2 – demo version** | commit **`1ba552c`** (fix + regression view + refactor) · tag `v2-after-fix` after review | 15/15 passed |
+| **v2 – demo version** | tag **`v2-after-fix`** = commit **`1ba552c`** (fix + regression view + refactor) | 15/15 passed |
 
 Run another version: `git checkout <tag or commit>`, then open `prototype/index.html` again.
 
@@ -51,7 +51,7 @@ Open `results/report.html` (summary) or `results/log.html` (every step, with scr
 | Revision | Expected result |
 | --- | --- |
 | v1 (`697324a`) | 15 tests, 11 passed, 4 failed (TC-10 – TC-13 = known defects of issue #1) |
-| v2 (`1ba552c`, current `main`) | 15 tests, 15 passed |
+| v2 (tag `v2-after-fix` = `1ba552c`) | 15 tests, 15 passed |
 
 A failing test makes `robot` exit with a non-zero code. TC-16 (AC-02) is a manual session and not part of the automated suite.
 
