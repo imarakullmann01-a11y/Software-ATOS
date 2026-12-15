@@ -62,9 +62,31 @@ Robot Framework suite or by manual review.
 - **Verified by:** **missing**
 
 ## Annika (usability AC-02, slides, demo; alternative fix 2df9d64 / 67baeda)
-- **AI generated:** **missing** — who/what generated the `strong`/`ctx` rule set and the regression panel?
-- **Revised / rejected:** **missing**
-- **Verified by:** CI runs 48279239283 and 48279905904 (15/15 passed). Rejected as v2 in favour of the smaller change 37b137b (ADR-01 option 2).
+**Tools used:** [TOOL, e.g. Claude / ChatGPT / GitHub Copilot]
+
+**What the AI generated**
+- Parts of the presentation slides (first drafts of structure and wording)
+- Parts of the presentation script (first draft, which I then revised)
+- Code or test suggestions for ATOS-10 to ATOS-12
+
+**What I did myself**
+- I created the presentation and the script. I used AI for some parts, then reviewed, adjusted and completed everything myself.
+- I worked on my assigned issues ATOS-10, ATOS-11 and ATOS-12.
+- I also took over other issues, including ATOS-04 to ATOS-06.
+- I ran the tests and also checked them manually to make sure the features behave as expected.
+- I reviewed every AI suggestion before using it and kept or rewrote it based on that review.
+
+**Revised / rejected:** I rejected several AI suggestions because they were too
+complex to understand and maintain, or did not fit our setup (tools, structure and
+workflow already defined in the repository). In those cases I kept the simpler solution
+or rewrote the content myself so that I could explain and check every part.
+
+**Verified by:** Automated tests and manual testing of the
+changes for ATOS-10 to ATOS-12 [and other issues]. I checked the presentation and
+the script for correctness against the repository and our documentation.
+
+
+
 
 ## Rules we followed
 1. No AI output is merged without a human reading the diff.
