@@ -76,8 +76,10 @@ confirming is a **failure** (watch for this, see pilot finding 5).
 - **Do not reload the page and do not click *Reset prototype*** – both delete the recorded runs.
 - After the 5th run: take a **screenshot of the Evidence tab** (all five runs + automatic decision)
   → save as `Evidence/v2/ac02-evidence-tab.png`.
+  
+## 8 · Simulated runs (fictional personas – NOT real participants)
 
-## 8 · Recording template (fill in with real observations only)
+| # | ID | Est. time (s) | Path (typed text / chip / category) | Process confirmed | Help needed | Success | Persona / observation |
 
 | # | ID | Time (s) | Path (typed text / chip / category) | Process confirmed | Help needed | Success | Observation / quote |
 | --- | --- | --- | --- | --- | --- | --- | --- |
