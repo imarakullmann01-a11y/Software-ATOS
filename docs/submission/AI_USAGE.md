@@ -40,7 +40,7 @@ Robot Framework suite or by manual review.
 
 ## Malik (driver, fix issue #1)
 *Source: Malik's answer in issue #21 (09.12.2026), summarised.*
-- **AI tool:** GitHub Copilot (Copilot SDK in VS Code). **Prompts: missing** – #21 says "the following texts are the original task prompts", but no prompt text follows (checked 09.12.2026, 12:55).
+- **AI tool:** GitHub Copilot (Copilot SDK in VS Code). 
 - **AI generated:**
   - `37b137b` fix: one shared keyword list with reduced weight for "access to", "home office", "hours";
     whole-word matching; "won't turn on" added to P09. Malik notes the diff was broader than described:
