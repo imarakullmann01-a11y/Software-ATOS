@@ -15,7 +15,7 @@ Status: final, 15.12.2026
 | Demo version tested | `1ba552c`: local 15/15 (`Evidence/v2/demo-1ba552c`) · [CI run 48288480065](https://github.com/imarakullmann01-a11y/Software-ATOS/actions/runs/48288480065): 15/15 |
 | Reproduced by | second team member on his own Windows machine: 15/15 (`Evidence/v2/run2`) |
 | Alternative checked | 67baeda (Annika): 15/15, [CI run 48279905904](https://github.com/imarakullmann01-a11y/Software-ATOS/actions/runs/48279905904) · `Evidence/v2/alt-annika-67baeda` – rejected, see ADR-01 |
-| AC-02 | not yet demonstrated – see `docs/verification/usability-AC-02.md` |
+| AC-02 | simulated 5/5 (fictional personas, estimated times, approved by lecturer) – not a real user test · `docs/verification/usability-AC-02.md` |
 | Limitation | only Chromium tested; TC-08/TC-15 inject data in memory; only three context keywords down-weighted; plurals and synonyms (PC, Rechner) not matched |
 | Note on `main` | `main` contains later commits (#26 logo path, #27 refactor). The demo and all evidence refer to tag `v2-after-fix`, not to `main`. |
 
