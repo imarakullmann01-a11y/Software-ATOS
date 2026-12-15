@@ -79,23 +79,23 @@ Robot Framework suite or by manual review.
 AI Usage Statement
 
 
-AI Tool: GitHub Copilot in VS Code (Copilot SDK)
+**AI Tool: GitHub Copilot in VS Code (Copilot SDK)
 
-AI Usage:
+**AI Usage:
 I used AI selectively to support more complex technical tasks in the Atos Compass project, mainly related to Robot Framework testing (ATOS-04), GitHub Actions (ATOS-05), and before/after verification (ATOS-06).
 
-AI-Generated Content:
-AI supported me in reviewing the existing test suite, identifying possible issues with browser initialization, local URL handling, and screenshot capture. It also helped me understand the GitHub Actions workflow and improve parts of the test documentation and traceability comparison. Suggested code changes were made locally but were not merged into main.
+**AI-Generated Content:
+AI  supported me in reviewing the existing test suite, identifying possible issues with browser initialization, local URL handling, and screenshot capture. It also helped me understand the GitHub Actions workflow and improve parts of the test documentation and traceability comparison. Suggested code changes were made locally but were not merged into main.
 
-Revised / Adjusted:
+**Revised / Adjusted:
 I reviewed and adjusted AI suggestions where necessary. For example, URL conversion and screenshot naming were implemented in CompassBrowser.py rather than directly through Robot Framework keywords. The original test assertions were preserved.
 
-Verification:
+**Verification:
 I independently executed the Robot Framework test suite on Windows using Python 3.13.7, Robot Framework 7.5.1, and Playwright 1.63.0. The test run resulted in 15 passed and 0 failed tests. An additional intentional-failure test returned exit code 1.
 
-During the review, I also identified a limitation in the matching logic involving plural forms such as "laptops", "applications", and "trainings", which was documented as a known limitation.
+**During the review, I also identified a limitation in the matching logic involving plural forms such as "laptops", "applications", and "trainings", which was documented as a known limitation.
 
-Personal Contribution:
+**Personal Contribution:
 I used AI as a supporting tool for selected technical challenges. I reviewed the results, made adjustments when needed, and remained responsible for my contributions to the project.
 ## Annika (usability AC-02, slides, demo; alternative fix 2df9d64 / 67baeda)
 **Tools used:** not named by Annika by 15.12.2026
