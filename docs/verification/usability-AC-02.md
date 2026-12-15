@@ -1,4 +1,5 @@
 # AC-02 usability session (TC-16) – protocol and results
+> **Status 15.12.2026: SIMULATED, not a real user test.** With the lecturer's approval, AC-02 was evaluated with five fictional personas (see `usability-AC-02-simulated-pilot.md`). Their inputs were entered into the real prototype; the app responses are real, the **times are estimates**. A session with real first-time users was not run.
 
 | Field | Value |
 | --- | --- |
