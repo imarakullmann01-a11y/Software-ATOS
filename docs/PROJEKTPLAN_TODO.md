@@ -1,4 +1,4 @@
-# Atos Compass – Projektplan, Lücken-Analyse und To-do bis zur Demo
+# Old, not used anymore Atos Compass – Projektplan, Lücken-Analyse und To-do bis zur Demo
 
 **Stand:** 09.12.2026, 12:15 (Tracker aktualisiert) · Plan erstellt 07.12.2026 (Midpoint) · **Abgabe:** 15.12.2026, 18:00 Uhr (Course Shared Folder) · **Demo:** 16.12.2026
 **Team:** Imara (Versionen, Doku, Release) · Malik · Mehmet · Annika
